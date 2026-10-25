@@ -136,7 +136,6 @@ ${clientMessage}`;
                   <a href="tel:+919747168484" className="text-xs text-text-muted block hover:text-primary transition-colors font-medium">
                     +91 97471 68484 (India)
                   </a>
-
                 </div>
               </div>
 
@@ -252,7 +251,7 @@ ${clientMessage}`;
 
               <div>
                 <label htmlFor="form-service" className="block text-[10px] font-bold text-text-muted uppercase tracking-wider mb-2 font-mono">
-                  Service Division
+                  Service Divisions
                 </label>
                 <select
                   id="form-service"
