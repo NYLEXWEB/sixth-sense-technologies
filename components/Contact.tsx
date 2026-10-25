@@ -136,9 +136,7 @@ ${clientMessage}`;
                   <a href="tel:+919747168484" className="text-xs text-text-muted block hover:text-primary transition-colors font-medium">
                     +91 97471 68484 (India)
                   </a>
-                  <a href="tel:+966574603514" className="text-xs text-text-muted block hover:text-primary transition-colors font-medium mt-1">
-                    +966 57 460 3514 (Saudi Arabia)
-                  </a>
+
                 </div>
               </div>
 
