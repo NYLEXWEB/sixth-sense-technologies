@@ -23,6 +23,7 @@ export interface ServiceItem {
   image: string;
   featured?: boolean;
   badge?: string;
+  highlights?: string[];
 }
 
 export const servicesList: ServiceItem[] = [
@@ -40,11 +41,12 @@ export const servicesList: ServiceItem[] = [
     title: "Gate Automation",
     description: "Smart gate automation solutions for homes and businesses, integrated with access control and security systems.",
     icon: LayoutGrid,
-    glowColor: "rgba(15, 108, 189, 0.16)",
-    iconColor: "text-primary",
+    glowColor: "rgba(15, 108, 189, 0.28)",
+    iconColor: "text-white",
     image: "/images/smart-gate-automation-access-control.jpg",
     featured: true,
-    badge: "Main Service"
+    badge: "Main Service",
+    highlights: ["Home & Business", "Access Control Sync"]
   },
   {
     title: "Smart WiFi Cameras",

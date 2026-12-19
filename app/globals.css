@@ -109,28 +109,28 @@ body, main, section:not(#certification):not(#software), footer {
 }
 
 /* Headings and Important Labels */
-h1:not(#certification *):not(#software *):not(.bg-text-dark *),
-h2:not(#certification *):not(#software *):not(.bg-text-dark *),
-h3:not(#certification *):not(#software *):not(.bg-text-dark *),
-h4:not(#certification *):not(#software *):not(.bg-text-dark *),
-h5:not(#certification *):not(#software *):not(.bg-text-dark *),
-h6:not(#certification *):not(#software *):not(.bg-text-dark *),
-.text-text-dark:not(#certification *):not(#software *):not(.bg-text-dark *),
-.text-slate-900:not(#certification *):not(#software *):not(.bg-text-dark *),
-.text-slate-800:not(#certification *):not(#software *):not(.bg-text-dark *),
-.text-slate-700:not(#certification *):not(#software *):not(.bg-text-dark *) {
+h1:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
+h2:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
+h3:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
+h4:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
+h5:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
+h6:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
+.text-text-dark:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
+.text-slate-900:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
+.text-slate-800:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
+.text-slate-700:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *) {
   color: #111827 !important;
 }
 
 /* Descriptions, Body Text, and Labels */
-p:not(#certification *):not(#software *):not(.bg-text-dark *),
-span:not(#certification *):not(#software *):not(.bg-text-dark *):not(button span):not(a span),
-li:not(#certification *):not(#software *):not(.bg-text-dark *),
-label:not(#certification *):not(#software *):not(.bg-text-dark *),
-.text-text-muted:not(#certification *):not(#software *):not(.bg-text-dark *),
-.text-slate-600:not(#certification *):not(#software *):not(.bg-text-dark *),
-.text-slate-500:not(#certification *):not(#software *):not(.bg-text-dark *),
-.text-slate-400:not(#certification *):not(#software *):not(.bg-text-dark *) {
+p:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
+span:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *):not(.service-featured-badge *):not(button span):not(a span),
+li:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
+label:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
+.text-text-muted:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
+.text-slate-600:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
+.text-slate-500:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
+.text-slate-400:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *) {
   color: #4B5563 !important;
 }
 
@@ -390,26 +390,108 @@ button span, a span {
   color: #15803d !important;
 }
 
-/* Simple, professional highlight for featured service card */
-#services .bento-card.service-featured {
-  border: 1.5px solid rgba(15, 108, 189, 0.45) !important;
-  box-shadow: 0 8px 28px rgba(15, 108, 189, 0.10), 0 1px 3px rgba(15, 108, 189, 0.08) !important;
+/* Refined Services section & Premium Dark Featured Card (Gate Automation) */
+#services .service-card {
+  background: #ffffff !important;
+  border: 1px solid #E5E7EB !important;
+  border-radius: 24px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03) !important;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-#services .bento-card.service-featured:hover {
-  border-color: #0F6CBD !important;
-  box-shadow: 0 16px 38px rgba(15, 108, 189, 0.16), 0 2px 6px rgba(15, 108, 189, 0.10) !important;
+#services .service-card:hover {
+  border-color: rgba(15, 108, 189, 0.3) !important;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06) !important;
+  transform: translateY(-3px);
+}
+
+#services .service-card h3 {
+  color: #0f172a !important;
+}
+
+#services .service-card p {
+  color: #4b5563 !important;
+}
+
+#services .service-card-index {
+  font-family: var(--font-inter), system-ui, sans-serif !important;
+  font-variant-numeric: lining-nums tabular-nums !important;
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  color: #334155 !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+
+#services .service-dark-card {
+  background: #0d1424 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 26px;
+  box-shadow: 0 12px 28px rgba(11, 18, 32, 0.14) !important;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+#services .service-dark-card:hover {
+  border-color: rgba(56, 152, 236, 0.45) !important;
+  box-shadow: 0 16px 34px rgba(11, 18, 32, 0.2) !important;
+  transform: translateY(-3px);
+}
+
+#services .service-dark-card h3 {
+  color: #ffffff !important;
+}
+
+#services .service-dark-card p {
+  color: #cbd5e1 !important;
+}
+
+#services .service-dark-card .service-dark-chip {
+  font-family: var(--font-inter), system-ui, sans-serif !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #f1f5f9 !important;
+}
+
+#services .service-dark-card .service-dark-cta {
+  font-family: var(--font-inter), system-ui, sans-serif !important;
+  background-color: #0F6CBD !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+#services .service-dark-card .service-dark-cta:hover {
+  background-color: #167cd4 !important;
+}
+
+#services .service-dark-card .service-dark-cta span {
+  color: #ffffff !important;
+}
+
+#services .service-dark-card .service-card-index {
+  background-color: rgba(13, 20, 36, 0.78) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #f8fafc !important;
 }
 
 .service-featured-badge {
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif !important;
   background-color: #0F6CBD !important;
   color: #ffffff !important;
-  letter-spacing: 0.06em !important;
+  letter-spacing: 0.07em !important;
+  box-shadow: none !important;
 }
 
-.service-featured-badge span {
+.service-featured-badge span,
+.service-featured-badge svg {
   color: #ffffff !important;
+}
+
+.service-meta-counter {
+  font-family: var(--font-inter), system-ui, sans-serif !important;
+  font-variant-numeric: lining-nums tabular-nums !important;
+  color: #475569 !important;
+}
+
+.service-meta-counter strong {
+  color: #0f172a !important;
 }
 
 
