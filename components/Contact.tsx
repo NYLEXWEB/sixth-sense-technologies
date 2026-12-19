@@ -71,6 +71,7 @@ ${clientMessage}`;
 
   const servicesOptions = [
     "CCTV Integration",
+    "Gate Automation",
     "CCTV Maintenance & Repair",
     "Smart WiFi Camera Setup",
     "Structured IT Networking",
@@ -131,11 +132,20 @@ ${clientMessage}`;
                 <div className="w-10 h-10 rounded-xl bg-white border border-border-light flex items-center justify-center text-primary shrink-0 shadow-sm">
                   <Phone className="w-4.5 h-4.5" />
                 </div>
-                <div>
-                  <h4 className="text-xs font-extrabold text-text-dark uppercase tracking-wider mb-1 font-mono">Phone Helpline</h4>
-                  <a href="tel:+919747168484" className="text-xs text-text-muted block hover:text-primary transition-colors font-medium">
-                    +91 97471 68484 (India)
-                  </a>
+                <div className="min-w-0">
+                  <h4 className="text-xs font-extrabold text-text-dark uppercase tracking-wider mb-1.5 font-mono">Phone Helpline</h4>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-contact text-xs font-semibold text-text-muted">India:</span>
+                    <a
+                      href="tel:+919747168484"
+                      className="phone-value text-[14px] leading-snug transition-colors"
+                    >
+                      +91 97471 68484
+                    </a>
+                    <span className="contact-pill-primary inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold leading-none">
+                      Call / WhatsApp
+                    </span>
+                  </div>
                 </div>
               </div>
 
@@ -143,12 +153,36 @@ ${clientMessage}`;
                 <div className="w-10 h-10 rounded-xl bg-white border border-border-light flex items-center justify-center text-[#25D366] shrink-0 shadow-sm hover:border-[#25D366]/35 transition-colors">
                   <FaWhatsapp className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="min-w-0 space-y-2.5">
                   <h4 className="text-xs font-extrabold text-text-dark uppercase tracking-wider mb-1 font-mono">WhatsApp Connect</h4>
-                  <a href="https://wa.me/919747168484" className="text-xs text-text-muted block hover:text-primary transition-colors font-medium">
-                    +91 97471 68484
-                  </a>
-              
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-contact text-xs font-semibold text-text-muted">India:</span>
+                    <a
+                      href="https://wa.me/919747168484"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="phone-value text-[14px] leading-snug transition-colors"
+                    >
+                      +91 97471 68484
+                    </a>
+                    <span className="contact-pill-primary inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold leading-none">
+                      Call / WhatsApp
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-contact text-xs font-semibold text-text-muted">Gulf / Saudi Arabia:</span>
+                    <a
+                      href="https://wa.me/966510716234"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="phone-value text-[14px] leading-snug transition-colors"
+                    >
+                      +966 51 071 6234
+                    </a>
+                    <span className="contact-pill-wa inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold leading-none">
+                      WhatsApp only
+                    </span>
+                  </div>
                 </div>
               </div>
 

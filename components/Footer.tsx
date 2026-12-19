@@ -69,6 +69,44 @@ export default function Footer() {
             <p className="text-xs text-text-muted leading-relaxed max-w-sm font-medium">
               Senixglobal is an international technology company providing digital infrastructure and security integrations. Operating in India as Sixth Sense Technologies.
             </p>
+            {/* Direct Contact Numbers */}
+            <div className="space-y-2.5 pt-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <Phone className="w-3.5 h-3.5 text-primary shrink-0" />
+                <span className="font-contact text-xs font-semibold text-text-muted">India:</span>
+                <a href="tel:+919747168484" className="phone-value text-[13px] transition-colors">
+                  +91 97471 68484
+                </a>
+                <a
+                  href="https://wa.me/919747168484"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-pill-primary inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold leading-none hover:opacity-85 transition-opacity"
+                >
+                  Call / WhatsApp
+                </a>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <FaWhatsapp className="w-3.5 h-3.5 text-[#16A34A] shrink-0" />
+                <span className="font-contact text-xs font-semibold text-text-muted">Gulf / Saudi Arabia:</span>
+                <a
+                  href="https://wa.me/966510716234"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="phone-value text-[13px] transition-colors"
+                >
+                  +966 51 071 6234
+                </a>
+                <a
+                  href="https://wa.me/966510716234"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-pill-wa inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold leading-none hover:opacity-85 transition-opacity"
+                >
+                  WhatsApp only
+                </a>
+              </div>
+            </div>
             {/* Social Icons */}
             <div className="flex items-center gap-2.5 pt-2">
               <a

@@ -108,6 +108,34 @@ export default function Hero() {
                 Free Site Survey
               </a>
             </div>
+
+            {/* Direct Regional Contacts */}
+            <div className="flex flex-wrap items-center gap-2.5 mt-5">
+              <a
+                href="tel:+919747168484"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/95 border border-slate-200/90 shadow-sm hover:border-primary/40 transition-colors"
+              >
+                <Phone className="w-3.5 h-3.5 text-primary shrink-0" />
+                <span className="font-contact text-[11px] font-semibold text-slate-600">India:</span>
+                <span className="phone-value text-[12px]">+91 97471 68484</span>
+                <span className="contact-pill-primary inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold leading-none">
+                  Call / WA
+                </span>
+              </a>
+              <a
+                href="https://wa.me/966510716234"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/95 border border-slate-200/90 shadow-sm hover:border-[#16A34A]/40 transition-colors"
+              >
+                <FaWhatsapp className="w-3.5 h-3.5 text-[#16A34A] shrink-0" />
+                <span className="font-contact text-[11px] font-semibold text-slate-600">Gulf / Saudi:</span>
+                <span className="phone-value text-[12px]">+966 51 071 6234</span>
+                <span className="contact-pill-wa inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold leading-none">
+                  WhatsApp only
+                </span>
+              </a>
+            </div>
           </motion.div>
 
           {/* Right Glowing Ring Overlay Column (Hidden on mobile) */}

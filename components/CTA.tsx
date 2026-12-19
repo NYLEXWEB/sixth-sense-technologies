@@ -28,22 +28,37 @@ export default function CTA() {
           </p>
 
           {/* CTA Actions */}
-          <div className="flex flex-wrap justify-center gap-4 relative z-10">
+          <div className="flex flex-wrap justify-center gap-3 sm:gap-4 relative z-10">
             <a
               href="tel:+919747168484"
-              className="flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-secondary-bg text-text-dark text-xs font-bold transition-all shadow-md hover:scale-[1.02] cursor-pointer"
+              className="font-contact flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-secondary-bg border border-border-light text-text-dark text-[13px] font-semibold transition-all shadow-sm hover:shadow-md hover:scale-[1.02] cursor-pointer"
             >
-              <Phone className="w-4 h-4 fill-current" />
-              Call: +91 97471 68484
+              <Phone className="w-4 h-4 text-primary shrink-0" />
+              <span className="font-contact">India:</span>
+              <span className="phone-value text-[13px]">+91 97471 68484</span>
+              <span className="text-[11px] font-medium opacity-75">(Call)</span>
             </a>
             <a
               href="https://wa.me/919747168484?text=Hi%2C%20I%20would%20like%20to%20get%20a%20free%20quote%20for%20security%20system%20installation."
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-6 py-3 rounded-full bg-success-green hover:bg-[#20ba56] text-white text-xs font-bold transition-all shadow-md hover:scale-[1.02] cursor-pointer"
+              className="font-contact flex items-center gap-2 px-6 py-3 rounded-full bg-success-green hover:bg-[#15803d] text-white text-[13px] font-semibold transition-all shadow-sm hover:shadow-md hover:scale-[1.02] cursor-pointer"
             >
-              <FaWhatsapp className="w-4.5 h-4.5" />
-              Chat on WhatsApp
+              <FaWhatsapp className="w-4.5 h-4.5 shrink-0" />
+              <span className="phone-value-light text-[13px]">India WhatsApp</span>
+            </a>
+            <a
+              href="https://wa.me/966510716234?text=Hi%2C%20I%20would%20like%20to%20inquire%20about%20your%20security%20and%20automation%20solutions."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-contact flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-slate-50 border border-[#16A34A]/35 text-text-dark text-[13px] font-semibold transition-all shadow-sm hover:shadow-md hover:scale-[1.02] cursor-pointer"
+            >
+              <FaWhatsapp className="w-4.5 h-4.5 text-[#16A34A] shrink-0" />
+              <span className="font-contact">Gulf / Saudi:</span>
+              <span className="phone-value text-[13px]">+966 51 071 6234</span>
+              <span className="contact-pill-wa inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold leading-none">
+                WhatsApp only
+              </span>
             </a>
           </div>
 

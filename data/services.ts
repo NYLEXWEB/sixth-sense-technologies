@@ -21,6 +21,8 @@ export interface ServiceItem {
   glowColor: string;
   iconColor: string;
   image: string;
+  featured?: boolean;
+  badge?: string;
 }
 
 export const servicesList: ServiceItem[] = [
@@ -32,6 +34,17 @@ export const servicesList: ServiceItem[] = [
     glowColor: "rgba(15, 108, 189, 0.12)",
     iconColor: "text-primary",
     image: "/images/best-cctv-dealer-thiruvananthapuram-security-catalog.png"
+  },
+  // Smart Gate Automation (Main Service)
+  {
+    title: "Gate Automation",
+    description: "Smart gate automation solutions for homes and businesses, integrated with access control and security systems.",
+    icon: LayoutGrid,
+    glowColor: "rgba(15, 108, 189, 0.16)",
+    iconColor: "text-primary",
+    image: "/images/smart-gate-automation-access-control.jpg",
+    featured: true,
+    badge: "Main Service"
   },
   {
     title: "Smart WiFi Cameras",
@@ -80,15 +93,6 @@ export const servicesList: ServiceItem[] = [
     glowColor: "rgba(14, 165, 233, 0.12)",
     iconColor: "text-sky-500",
     image: "/images/smart-video-door-phone-intercom-displays.png"
-  },
-  // Smart Home Automation
-  {
-    title: "Gate Automation",
-    description: "Heavy-duty automatic sliding and swing gates. Sensor-driven safety, remote fob triggers, and integration with intercom systems.",
-    icon: LayoutGrid,
-    glowColor: "rgba(79, 70, 229, 0.12)",
-    iconColor: "text-indigo-600",
-    image: "/images/heavy-duty-swing-sliding-gate-automation-motor.png"
   },
   // Enterprise Software
   {

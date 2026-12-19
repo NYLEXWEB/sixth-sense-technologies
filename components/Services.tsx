@@ -115,7 +115,9 @@ export default function Services() {
               return (
                 <div
                   key={idx}
-                  className="bento-card flex flex-col justify-between group overflow-hidden h-[420px] w-[285px] sm:w-[350px] shrink-0 bg-white relative snap-start"
+                  className={`bento-card flex flex-col justify-between group overflow-hidden h-[420px] w-[285px] sm:w-[350px] shrink-0 bg-white relative snap-start ${
+                    service.featured ? "service-featured" : ""
+                  }`}
                 >
                   {/* Card Image */}
                   <div className="relative w-full h-44 overflow-hidden bg-slate-50 shrink-0 select-none">
@@ -126,7 +128,13 @@ export default function Services() {
                       sizes="350px"
                       className="object-cover transition-transform duration-750 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/10 to-transparent opacity-50 transition-opacity" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/15 to-transparent opacity-60 transition-opacity" />
+                    {service.featured && service.badge && (
+                      <div className="service-featured-badge absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase shadow-md">
+                        <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                        <span>{service.badge}</span>
+                      </div>
+                    )}
                   </div>
 
                   {/* Card Details */}
@@ -139,7 +147,11 @@ export default function Services() {
                     <div>
                       {/* Icon & Title */}
                       <div className="flex items-center gap-3.5 mb-3.5">
-                        <div className={`w-9 h-9 rounded-xl bg-[#f8f9fb] border border-border-light flex items-center justify-center ${service.iconColor} shadow-sm shrink-0 group-hover:scale-105 transition-transform`}>
+                        <div className={`w-9 h-9 rounded-xl ${
+                          service.featured
+                            ? "bg-primary/10 border border-primary/25"
+                            : "bg-[#f8f9fb] border border-border-light"
+                        } flex items-center justify-center ${service.iconColor} shadow-sm shrink-0 group-hover:scale-105 transition-transform`}>
                           <Icon className="w-4.5 h-4.5 shrink-0" />
                         </div>
                         <h3 className="text-base font-black text-text-dark tracking-tight leading-none">

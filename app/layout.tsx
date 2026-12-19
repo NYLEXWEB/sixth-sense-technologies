@@ -48,16 +48,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://sensixglobal.com",
   },
-  icons: {
-    icon: [
-      { url: "/favicon.ico" },
-      { url: "/favicon.ico", sizes: "16x16", type: "image/x-icon" },
-      { url: "/favicon.ico", sizes: "32x32", type: "image/x-icon" },
-    ],
-    apple: [
-      { url: "/favicon.ico", sizes: "180x180", type: "image/x-icon" },
-    ],
-  },
   verification: {
     google: "google-site-verification-placeholder",
   },

@@ -41,8 +41,24 @@ export default function Home() {
         "url": "https://sensixglobal.com",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://sensixglobal.com/favicon.ico"
+          "url": "https://sensixglobal.com/icon-512.png"
         },
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "telephone": "+919747168484",
+            "contactType": "customer service",
+            "areaServed": "IN",
+            "availableLanguage": ["en", "ml"]
+          },
+          {
+            "@type": "ContactPoint",
+            "url": "https://wa.me/966510716234",
+            "contactType": "WhatsApp support",
+            "areaServed": "SA",
+            "availableLanguage": ["en", "ar", "ml"]
+          }
+        ],
         "sameAs": [
           "https://facebook.com/sixthsensetechnologies",
           "https://instagram.com/sixthsense_technologies"
@@ -228,8 +244,8 @@ export default function Home() {
                   "@type": "Offer",
                   "itemOffered": {
                     "@type": "Service",
-                    "name": "Driveway Gate Automation",
-                    "description": "Heavy-duty automatic sliding and swing gates. Sensor-driven safety, remote fob triggers, and integration with intercom systems."
+                    "name": "Gate Automation",
+                    "description": "Smart gate automation solutions for homes and businesses, integrated with access control and security systems."
                   }
                 }
               ]
