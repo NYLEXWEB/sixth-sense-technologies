@@ -64,7 +64,7 @@ function RightCap({
 
 function buildOutlinePath(w: number, h: number) {
   const s = h / 46;
-  const sw = 1.5;
+  const sw = 0.9;
   const top = sw / 2;
   const bot = h - sw / 2;
   const r = (bot - top) / 2;
@@ -147,10 +147,10 @@ export default function BrandButton(props: BrandButtonProps) {
           <path
             d={buildOutlinePath(measuredWidth, height)}
             fill="#FFFFFF"
-            stroke="#07549E"
-            strokeWidth="1.5"
+            stroke="rgba(7, 84, 158, 0.55)"
+            strokeWidth="0.9"
             strokeLinejoin="miter"
-            className="transition-colors duration-200 group-hover:fill-[#F5F9FF]"
+            className="transition-all duration-200 group-hover:fill-[#F5F9FF] group-hover:stroke-[#07549E]"
           />
           <path
             d={buildGemPath(measuredWidth, height)}
