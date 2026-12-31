@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
 
 const easeCurve = [0.22, 1, 0.36, 1] as const;
 
@@ -14,47 +14,80 @@ const revealProps = {
   transition: { duration: 0.5, ease: easeCurve },
 };
 
-const galleryItems = [
+interface GalleryItem {
+  num: string;
+  src: string;
+  title: string;
+  category: string;
+  location: string;
+  region: "Kerala" | "GCC";
+  spanClass: string;
+  aspectClass: string;
+}
+
+const galleryItems: GalleryItem[] = [
   {
+    num: "01",
     src: "/images/driveway-surveillance-bullet-security-camera-kowdiar.webp",
     title: "Driveway Surveillance",
     category: "CCTV Installation",
     location: "Kowdiar, Thiruvananthapuram",
+    region: "Kerala",
+    spanClass: "lg:col-span-7",
+    aspectClass: "aspect-[16/10] lg:aspect-[16/9.5]",
   },
   {
+    num: "02",
     src: "/images/heavy-duty-automatic-driveway-swing-gate-muscat.png",
     title: "Automatic Driveway Gate",
     category: "Gate Automation",
     location: "Muscat, Oman",
+    region: "GCC",
+    spanClass: "lg:col-span-5",
+    aspectClass: "aspect-[4/3] lg:aspect-[5/4.18]",
   },
   {
+    num: "03",
     src: "/images/smart-intercom-villa-gate-video-door-phone-sasthamangalam.webp",
     title: "Villa Gate Intercom",
     category: "Video Door Phone",
     location: "Sasthamangalam, Thiruvananthapuram",
+    region: "Kerala",
+    spanClass: "lg:col-span-4",
+    aspectClass: "aspect-[4/3] lg:aspect-[4/4.2]",
   },
   {
+    num: "04",
     src: "/images/biometric-entrance-gateway-access-control-trivandrum.webp",
     title: "Biometric Entrance Gateway",
     category: "Access Control & Biometrics",
     location: "Technopark, Thiruvananthapuram",
+    region: "Kerala",
+    spanClass: "lg:col-span-4",
+    aspectClass: "aspect-[4/3] lg:aspect-[4/4.2]",
   },
   {
-    src: "/images/enterprise-structured-server-rack-networking-pulimoodu.webp",
-    title: "Structured Server Rack",
-    category: "IT Infrastructure",
-    location: "Pulimood, Thiruvananthapuram",
-  },
-  {
+    num: "05",
     src: "/images/smart-home-automation-wall-controller-panel-dubai.png",
     title: "Wall Controller Panel",
     category: "Home Automation",
     location: "Dubai, UAE",
+    region: "GCC",
+    spanClass: "lg:col-span-4",
+    aspectClass: "aspect-[4/3] lg:aspect-[4/4.2]",
   },
 ];
 
+type FilterKey = "All" | "Kerala" | "GCC";
+
 export default function StitchGallery() {
+  const [regionFilter, setRegionFilter] = useState<FilterKey>("All");
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
+
+  const visibleItems = useMemo(() => {
+    if (regionFilter === "All") return galleryItems;
+    return galleryItems.filter((item) => item.region === regionFilter);
+  }, [regionFilter]);
 
   useEffect(() => {
     if (activeIdx === null) return;
@@ -62,22 +95,37 @@ export default function StitchGallery() {
       if (e.key === "Escape") setActiveIdx(null);
       if (e.key === "ArrowRight")
         setActiveIdx((prev) =>
-          prev === null ? null : (prev + 1) % galleryItems.length
+          prev === null ? null : (prev + 1) % visibleItems.length
         );
       if (e.key === "ArrowLeft")
         setActiveIdx((prev) =>
           prev === null
             ? null
-            : (prev - 1 + galleryItems.length) % galleryItems.length
+            : (prev - 1 + visibleItems.length) % visibleItems.length
         );
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeIdx]);
+  }, [activeIdx, visibleItems.length]);
+
+  const filters: { key: FilterKey; label: string; count: number }[] = [
+    { key: "All", label: "All Projects", count: galleryItems.length },
+    {
+      key: "Kerala",
+      label: "Thiruvananthapuram",
+      count: galleryItems.filter((i) => i.region === "Kerala").length,
+    },
+    {
+      key: "GCC",
+      label: "GCC Region",
+      count: galleryItems.filter((i) => i.region === "GCC").length,
+    },
+  ];
 
   return (
-    <section id="gallery" className="py-16 md:py-20 px-5 md:px-8">
+    <section id="gallery" className="py-16 md:py-24 px-5 md:px-8">
       <div className="max-w-[1440px] mx-auto">
+        {/* Aligned Kicker Left + 2-Line Centered Gradient Heading */}
         <motion.div
           {...revealProps}
           className="mb-8 md:mb-10 flex flex-col items-center md:grid md:grid-cols-[1fr_auto_1fr] md:items-center gap-3 md:gap-6"
@@ -95,55 +143,115 @@ export default function StitchGallery() {
           <div className="hidden md:block" aria-hidden="true" />
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-          {galleryItems.map((item, idx) => (
-            <motion.button
-              key={item.src}
-              type="button"
-              onClick={() => setActiveIdx(idx)}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: "some" }}
-              transition={{ duration: 0.45, delay: idx * 0.04, ease: easeCurve }}
-              className="stitch-card group relative text-left overflow-hidden rounded-[22px] aspect-[4/3] w-full cursor-pointer"
-            >
-              <Image
-                src={item.src}
-                alt={`${item.title} — ${item.location}`}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 390px"
-                className="object-cover stitch-card-img"
-              />
+        {/* Minimal Editorial Underline Filter Tabs */}
+        <div className="flex flex-wrap items-center justify-center gap-6 md:gap-8 border-b border-[#E3E7EE] mb-10 md:mb-12">
+          {filters.map((f) => {
+            const isActive = regionFilter === f.key;
+            return (
+              <button
+                key={f.key}
+                type="button"
+                onClick={() => {
+                  setRegionFilter(f.key);
+                  setActiveIdx(null);
+                }}
+                className={`relative pb-3.5 text-[13px] md:text-[14px] tracking-[0.01em] transition-colors cursor-pointer whitespace-nowrap ${isActive
+                  ? "text-[#111315] font-semibold"
+                  : "text-[#868E9C] hover:text-[#111315] font-medium"
+                  }`}
+              >
+                <span>{f.label}</span>
+                <span className="ml-1.5 text-[11px] tabular-nums-clean opacity-70">
+                  {String(f.count).padStart(2, "0")}
+                </span>
+                {isActive && (
+                  <motion.span
+                    layoutId="gallery-filter-underline"
+                    transition={{ duration: 0.28, ease: easeCurve }}
+                    className="absolute inset-x-0 -bottom-[1px] h-[2px] bg-[#07549E]"
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
 
-              {/* Frosted glassmorphism caption bar inside bottom of image */}
-              <div className="absolute inset-x-3 bottom-3 z-10 rounded-[16px] bg-white/78 backdrop-blur-md border border-white/70 shadow-[0_8px_24px_rgba(17,19,21,0.12)] px-3.5 py-2.5 flex items-center justify-between gap-2 transition-colors duration-200 group-hover:bg-white/88">
-                <div className="min-w-0">
-                  <div className="text-[14px] md:text-[15px] font-semibold text-[#111315] tracking-[-0.01em] truncate leading-tight">
-                    {item.title}
-                  </div>
-                  <div className="inline-flex items-center gap-1 text-[11px] md:text-[12px] text-[#3B4252] mt-0.5 truncate leading-tight">
-                    <MapPin className="w-3 h-3 text-[#07549E] shrink-0" />
-                    <span className="truncate">{item.location}</span>
+        {/* Asymmetric Editorial Spread (7/5 + 4/4/4) with Sharp Square Edges */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={regionFilter}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.28, ease: easeCurve }}
+            className={
+              regionFilter === "All"
+                ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-10"
+                : "grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-10"
+            }
+          >
+            {visibleItems.map((item, idx) => (
+              <button
+                key={item.src}
+                type="button"
+                onClick={() => setActiveIdx(idx)}
+                className={`group text-left cursor-pointer flex flex-col ${regionFilter === "All" ? item.spanClass : ""
+                  }`}
+              >
+                {/* Sharp Square-Cornered Borderless Photograph */}
+                <div
+                  className={`relative w-full overflow-hidden rounded-none bg-[#F5F7FA] ${
+                    regionFilter === "All"
+                      ? item.aspectClass
+                      : "aspect-[16/10]"
+                  }`}
+                >
+                  <Image
+                    src={item.src}
+                    alt={`${item.title} — ${item.location}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 760px"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                  />
+
+                  {/* Subtle hover-only inspect button */}
+                  <div className="absolute top-4 right-4 w-9 h-9 rounded-none bg-white/95 text-[#07549E] flex items-center justify-center opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-sm">
+                    <ArrowUpRight className="w-4 h-4" />
                   </div>
                 </div>
-                <span className="shrink-0 text-[10px] md:text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white/90 text-[#07549E] border border-[#E3E7EE]/80">
-                  {item.category.split(" ")[0]}
-                </span>
-              </div>
-            </motion.button>
-          ))}
-        </div>
+
+                {/* Printed-Monograph Style Hairline Caption Below */}
+                <div className="mt-3.5 pt-3 border-t border-[#E3E7EE] flex items-baseline justify-between gap-4">
+                  <div className="flex items-baseline gap-3 min-w-0">
+                    <span className="text-[11px] font-semibold tabular-nums-clean text-[#07549E] shrink-0">
+                      {item.num}
+                    </span>
+                    <h3 className="text-[16px] md:text-[17px] font-medium text-[#111315] group-hover:text-[#07549E] transition-colors tracking-[-0.015em] truncate">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <div className="text-[12px] text-[#525866] text-right shrink-0 truncate max-w-[46%]">
+                    <span className="hidden sm:inline text-[#868E9C]">
+                      {item.category} ·{" "}
+                    </span>
+                    <span>{item.location.split(",")[0]}</span>
+                  </div>
+                </div>
+              </button>
+            ))}
+          </motion.div>
+        </AnimatePresence>
       </div>
 
-      {/* Minimal Lightbox */}
+      {/* Minimal Architectural Lightbox (Square Corners) */}
       <AnimatePresence>
-        {activeIdx !== null && (
+        {activeIdx !== null && visibleItems[activeIdx] && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
-            className="fixed inset-0 z-50 bg-[#111315]/85 backdrop-blur-md flex items-center justify-center p-4 md:p-8"
+            className="fixed inset-0 z-50 bg-[#0B1220]/90 backdrop-blur-md flex items-center justify-center p-4 md:p-8"
             onClick={() => setActiveIdx(null)}
           >
             <button
@@ -160,7 +268,7 @@ export default function StitchGallery() {
               onClick={(e) => {
                 e.stopPropagation();
                 setActiveIdx(
-                  (activeIdx - 1 + galleryItems.length) % galleryItems.length
+                  (activeIdx - 1 + visibleItems.length) % visibleItems.length
                 );
               }}
               aria-label="Previous image"
@@ -173,7 +281,7 @@ export default function StitchGallery() {
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
-                setActiveIdx((activeIdx + 1) % galleryItems.length);
+                setActiveIdx((activeIdx + 1) % visibleItems.length);
               }}
               aria-label="Next image"
               className="absolute right-4 md:right-6 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer z-10"
@@ -182,35 +290,41 @@ export default function StitchGallery() {
             </button>
 
             <motion.div
-              key={activeIdx}
-              initial={{ opacity: 0, scale: 0.96 }}
+              key={visibleItems[activeIdx].src}
+              initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.2, ease: easeCurve }}
+              exit={{ opacity: 0, scale: 0.97 }}
+              transition={{ duration: 0.22, ease: easeCurve }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-4xl bg-white rounded-[24px] overflow-hidden shadow-2xl"
+              className="w-full max-w-5xl bg-white rounded-none overflow-hidden shadow-2xl"
             >
               <div className="relative aspect-[16/10] w-full bg-[#F5F7FA]">
                 <Image
-                  src={galleryItems[activeIdx].src}
-                  alt={galleryItems[activeIdx].title}
+                  src={visibleItems[activeIdx].src}
+                  alt={visibleItems[activeIdx].title}
                   fill
-                  sizes="(max-width: 1024px) 100vw, 896px"
+                  sizes="(max-width: 1024px) 100vw, 1024px"
                   className="object-cover"
                 />
               </div>
-              <div className="px-6 py-4 flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <div className="text-[16px] font-semibold text-[#111315]">
-                    {galleryItems[activeIdx].title}
-                  </div>
-                  <div className="text-[13px] text-[#525866]">
-                    {galleryItems[activeIdx].category} ·{" "}
-                    {galleryItems[activeIdx].location}
+              <div className="px-6 py-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#E3E7EE]">
+                <div className="flex items-baseline gap-3">
+                  <span className="text-[12px] font-semibold text-[#07549E] tabular-nums-clean">
+                    {visibleItems[activeIdx].num}
+                  </span>
+                  <div>
+                    <div className="text-[16px] font-medium text-[#111315]">
+                      {visibleItems[activeIdx].title}
+                    </div>
+                    <div className="text-[12.5px] text-[#525866]">
+                      {visibleItems[activeIdx].category} ·{" "}
+                      {visibleItems[activeIdx].location}
+                    </div>
                   </div>
                 </div>
                 <span className="text-[12px] font-medium text-[#868E9C] tabular-nums-clean">
-                  {activeIdx + 1} / {galleryItems.length}
+                  {String(activeIdx + 1).padStart(2, "0")} /{" "}
+                  {String(visibleItems.length).padStart(2, "0")}
                 </span>
               </div>
             </motion.div>

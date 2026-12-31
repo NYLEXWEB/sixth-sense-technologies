@@ -476,42 +476,56 @@ export default function StitchHome() {
 
           <motion.div
             {...revealProps}
-            className="rounded-[28px] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 shadow-[0_18px_50px_rgba(17,19,21,0.08)]"
+            className="rounded-[28px] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 bg-[#0B1220] shadow-[0_22px_54px_rgba(11,18,32,0.16)]"
           >
             {processSteps.map((step, idx) => (
               <div
                 key={step.num}
-                className={`group relative overflow-hidden p-6 md:p-7 min-h-[260px] lg:min-h-[300px] flex flex-col justify-between ${
-                  idx > 0 ? "border-t sm:border-t-0 lg:border-l border-white/25" : ""
+                className={`group relative overflow-hidden p-7 md:p-8 lg:p-9 min-h-[280px] lg:min-h-[320px] flex flex-col justify-between ${
+                  idx > 0 ? "border-t sm:border-t-0 lg:border-l border-white/12" : ""
                 } ${
-                  idx === 1 ? "sm:border-l border-white/25" : ""
+                  idx === 1 ? "sm:border-l border-white/12" : ""
                 } ${
-                  idx === 2 ? "sm:border-t lg:border-t-0 border-white/25" : ""
+                  idx === 2 ? "sm:border-t lg:border-t-0 border-white/12" : ""
                 } ${
-                  idx === 3 ? "sm:border-t sm:border-l lg:border-t-0 border-white/25" : ""
+                  idx === 3 ? "sm:border-t sm:border-l lg:border-t-0 border-white/12" : ""
                 }`}
               >
-                {/* Clean full-bleed background image inside unified block */}
+                {/* Quiet architectural background photo — subtly revealed on hover */}
                 <Image
                   src={step.image}
                   alt={step.alt}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 305px"
-                  className={`object-cover ${step.objectPosition} transition-transform duration-500 ease-out group-hover:scale-105`}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 355px"
+                  className={`object-cover ${step.objectPosition} grayscale-[35%] group-hover:grayscale-0 transition-all duration-700 ease-out group-hover:scale-105`}
                 />
-                {/* Uniform subtle tint so white text stays readable without fading the photo */}
-                <div className="absolute inset-0 bg-black/45 pointer-events-none" />
+                {/* Deep editorial scrim keeps typography 100% dominant; softens smoothly on hover */}
+                <div className="absolute inset-0 bg-[#0B1220]/78 group-hover:bg-[#0B1220]/58 transition-colors duration-500 pointer-events-none" />
 
-                <div className="relative z-10">
-                  <span className="inline-flex items-center justify-center px-2.5 py-1 rounded-full bg-white text-[#07549E] text-[11px] font-semibold tabular-nums-clean mb-5">
+                {/* Top row: refined oversized step numeral + gold precision rule */}
+                <div className="relative z-10 flex items-start justify-between">
+                  <span className="text-[44px] lg:text-[52px] font-light leading-none tracking-[-0.04em] text-white/30 group-hover:text-[#EBBC02] transition-colors duration-300 tabular-nums-clean">
                     {step.num}
                   </span>
-                  <h3 className="text-[18px] font-semibold text-white tracking-[-0.015em] mb-2">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/50 mt-2">
+                    Step {step.num}
+                  </span>
+                </div>
+
+                {/* Dominant foreground typography */}
+                <div className="relative z-10 pt-10">
+                  <div className="w-8 h-[2px] bg-[#EBBC02] mb-4 transition-all duration-500 group-hover:w-14" />
+                  <h3 className="text-[21px] lg:text-[23px] font-medium text-white tracking-[-0.02em] leading-tight mb-2.5">
                     {step.title}
                   </h3>
-                  <p className="text-[13px] md:text-[14px] text-white/90 leading-[1.6]">
+                  <p className="text-[13.5px] md:text-[14px] text-white/85 leading-[1.65]">
                     {step.description}
                   </p>
+                </div>
+
+                {/* Crisp bottom cobalt/gold progress bar on hover */}
+                <div className="absolute inset-x-0 bottom-0 h-[3px] bg-white/10">
+                  <div className="h-full w-0 group-hover:w-full bg-gradient-to-r from-[#07549E] to-[#EBBC02] transition-all duration-500 ease-out" />
                 </div>
               </div>
             ))}
