@@ -491,23 +491,23 @@ export default function StitchHome() {
                   idx === 3 ? "sm:border-t sm:border-l lg:border-t-0 border-white/12" : ""
                 }`}
               >
-                {/* Quiet architectural background photo — subtly revealed on hover */}
+                {/* Crisp full-color background photo */}
                 <Image
                   src={step.image}
                   alt={step.alt}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 355px"
-                  className={`object-cover ${step.objectPosition} grayscale-[35%] group-hover:grayscale-0 transition-all duration-700 ease-out group-hover:scale-105`}
+                  className={`object-cover ${step.objectPosition} transition-transform duration-700 ease-out group-hover:scale-105`}
                 />
-                {/* Deep editorial scrim keeps typography 100% dominant; softens smoothly on hover */}
-                <div className="absolute inset-0 bg-[#0B1220]/78 group-hover:bg-[#0B1220]/58 transition-colors duration-500 pointer-events-none" />
+                {/* Lighter balanced scrim — photos stay vibrant while text stays razor-sharp */}
+                <div className="absolute inset-0 bg-[#0B1220]/42 group-hover:bg-[#0B1220]/28 transition-colors duration-500 pointer-events-none" />
 
-                {/* Top row: refined oversized step numeral + gold precision rule */}
+                {/* Top row: crisp architectural step numeral */}
                 <div className="relative z-10 flex items-start justify-between">
-                  <span className="text-[44px] lg:text-[52px] font-light leading-none tracking-[-0.04em] text-white/30 group-hover:text-[#EBBC02] transition-colors duration-300 tabular-nums-clean">
+                  <span className="text-[44px] lg:text-[52px] font-light leading-none tracking-[-0.04em] text-white/60 group-hover:text-[#EBBC02] transition-colors duration-300 tabular-nums-clean drop-shadow-[0_1px_6px_rgba(0,0,0,0.4)]">
                     {step.num}
                   </span>
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/50 mt-2">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/80 mt-2 drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]">
                     Step {step.num}
                   </span>
                 </div>
@@ -515,10 +515,10 @@ export default function StitchHome() {
                 {/* Dominant foreground typography */}
                 <div className="relative z-10 pt-10">
                   <div className="w-8 h-[2px] bg-[#EBBC02] mb-4 transition-all duration-500 group-hover:w-14" />
-                  <h3 className="text-[21px] lg:text-[23px] font-medium text-white tracking-[-0.02em] leading-tight mb-2.5">
+                  <h3 className="text-[21px] lg:text-[23px] font-medium text-white tracking-[-0.02em] leading-tight mb-2.5 drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)]">
                     {step.title}
                   </h3>
-                  <p className="text-[13.5px] md:text-[14px] text-white/85 leading-[1.65]">
+                  <p className="text-[13.5px] md:text-[14px] text-white/95 leading-[1.65] drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]">
                     {step.description}
                   </p>
                 </div>

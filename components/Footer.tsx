@@ -29,10 +29,10 @@ const socialStyles = {
 export default function Footer() {
   return (
     <footer className="bg-white border-t border-[#E3E7EE]">
-      <div className="max-w-[1440px] mx-auto px-5 md:px-8 py-14 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8">
+      <div className="max-w-[1440px] mx-auto px-5 md:px-8 py-10 md:py-11">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           {/* Column 1: Logo & Address */}
-          <div className="md:col-span-5 space-y-4">
+          <div className="md:col-span-4 space-y-3">
             <Link href="/" className="inline-block" aria-label="Sixth Sense Technologies">
               <Image
                 src="/stitch/logo-full.png"
@@ -51,15 +51,15 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Column 2: All 7 Services */}
-          <div className="md:col-span-3 space-y-3">
+          {/* Column 2: All 7 Services in Compact 2-Column Grid */}
+          <div className="md:col-span-4 space-y-3">
             <h3 className="text-[13px] font-semibold text-[#111315]">Services</h3>
-            <ul className="space-y-2">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
               {BUSINESS_INFO.serviceRoutes.map((service) => (
                 <li key={service.href}>
                   <Link
                     href={service.href}
-                    className="text-[13px] text-[#525866] hover:text-[#07549E] transition-colors"
+                    className="text-[13px] text-[#525866] hover:text-[#07549E] transition-colors whitespace-nowrap"
                   >
                     {service.name}
                   </Link>
@@ -126,7 +126,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright & Credit Bar */}
-        <div className="mt-12 pt-6 border-t border-[#E3E7EE]/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px] text-[#525866]">
+        <div className="mt-8 pt-5 border-t border-[#E3E7EE]/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px] text-[#525866]">
           <p>
             &copy; {new Date().getFullYear()} {BUSINESS_INFO.name}. All rights reserved.
           </p>
