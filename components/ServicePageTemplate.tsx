@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Phone, ChevronDown, ArrowUpRight } from "lucide-react";
+import { Phone, ChevronDown, ArrowUpRight, ChevronRight, Home } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -55,7 +55,36 @@ export default function ServicePageTemplate({ slug }: ServicePageTemplateProps) 
       <main className="flex-1 w-full bg-white">
         {/* 1. Asymmetric Service Hero */}
         <section className="pt-28 md:pt-36 pb-14 md:pb-20 px-5 md:px-8">
-          <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="max-w-[1440px] mx-auto">
+            {/* Clean Breadcrumb */}
+            <nav
+              aria-label="Breadcrumb"
+              className="mb-6 md:mb-8 flex flex-wrap items-center gap-1.5 text-[13px] font-medium text-[#525866]"
+            >
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1.5 hover:text-[#07549E] transition-colors"
+              >
+                <Home className="w-3.5 h-3.5 shrink-0" />
+                <span>Home</span>
+              </Link>
+              <ChevronRight className="w-3.5 h-3.5 text-[#868E9C] shrink-0" />
+              <Link
+                href="/#services"
+                className="hover:text-[#07549E] transition-colors"
+              >
+                Services
+              </Link>
+              <ChevronRight className="w-3.5 h-3.5 text-[#868E9C] shrink-0" />
+              <span
+                aria-current="page"
+                className="text-[#111315] font-semibold"
+              >
+                {service.serviceName}
+              </span>
+            </nav>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Copy */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -126,6 +155,7 @@ export default function ServicePageTemplate({ slug }: ServicePageTemplateProps) 
                 />
               </div>
             </motion.div>
+            </div>
           </div>
         </section>
 
