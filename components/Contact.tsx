@@ -102,7 +102,7 @@ ${clientMessage}`;
             Schedule a Technical Audit
           </h2>
           <p className="text-text-muted text-sm sm:text-base leading-relaxed max-w-xl font-medium">
-            Have a project or want to request a Free Site Visit &amp; Quotation? Send a message directly to our team or call/WhatsApp us.
+            Have a project or want to request a consultation &amp; quotation? Send a message directly to our team or call/WhatsApp us.
           </p>
           <div className="flex flex-wrap gap-3 mt-6">
             <a

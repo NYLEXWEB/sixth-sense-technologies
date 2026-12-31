@@ -32,11 +32,11 @@ const revealProps = {
 const processSteps = [
   {
     num: "01",
-    title: "Free Site Visit",
+    title: "Site Assessment",
     description:
       "Physical inspection of entry points, cabling routes, and power availability across Thiruvananthapuram.",
     image: "/stitch/process-01-site-visit.jpg",
-    alt: "Field engineers conducting a free site visit at a Kerala residence",
+    alt: "Field engineers conducting a site assessment at a Kerala residence",
     objectPosition: "object-[center_20%]",
   },
   {
@@ -79,7 +79,7 @@ const heroTickerItems = [
   { label: "Home Automation" },
   { label: "Access Control & Biometrics" },
   { label: "IT Infrastructure" },
-  { label: "Free Site Visit & Quotation" },
+  { label: "Consultation & Quotation" },
   { label: "Thiruvananthapuram & GCC · Senixglobal" },
   { label: "Open 9:00 AM – 9:00 PM" },
 ];
@@ -246,7 +246,7 @@ export default function StitchHome() {
             {/* Signature 6S Brand Buttons */}
             <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
               <BrandButton href="#contact" variant="primary">
-                <span>Book Free Site Visit</span>
+                <span>Get a Quotation</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
               </BrandButton>
 
@@ -729,7 +729,7 @@ export default function StitchHome() {
       {/* 9. FREQUENTLY ASKED QUESTIONS */}
       <StitchFAQ />
 
-      {/* 10. FREE SITE VISIT & QUOTATION SECTION */}
+      {/* 10. CONSULTATION & QUOTATION SECTION */}
       <section
         id="contact"
         className="py-16 md:py-24 px-5 md:px-8 bg-gradient-to-b from-white via-[#F2F7FF]/75 to-white"
@@ -743,7 +743,7 @@ export default function StitchHome() {
                 Book Your Assessment
               </span>
               <h2 className="text-[30px] sm:text-[38px] font-semibold tracking-[-0.025em] leading-[1.1] text-[#111315]">
-                Free Site Visit &amp; Quotation
+                Request a Quotation
               </h2>
               <p className="mt-3 text-[14px] leading-[1.6] text-[#525866]">
                 Serving Statue, Pulimood, Pattom, Kowdiar, Kazhakkoottam, Vattiyoorkavu, Manacaud, Thiruvananthapuram, and nearby areas.
@@ -827,7 +827,7 @@ export default function StitchHome() {
             <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#07549E] via-[#07549E] to-[#EBBC02]" />
             <SiteVisitForm
               defaultService="CCTV Installation"
-              submitLabel="Request Free Site Visit"
+              submitLabel="Request Quotation"
               rightMeta={BUSINESS_INFO.email}
             />
           </motion.div>

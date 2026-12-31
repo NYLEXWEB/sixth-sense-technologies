@@ -105,7 +105,7 @@ export default function Hero() {
                 className="flex items-center gap-2.5 px-6 py-3 rounded-full bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold border border-slate-200/80 shadow-sm hover:scale-[1.02] transition-all"
               >
                 <Calendar className="w-4 h-4 text-primary shrink-0" />
-                Free Site Visit &amp; Quotation
+                Request a Quotation
               </a>
             </div>
 

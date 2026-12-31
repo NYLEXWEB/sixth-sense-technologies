@@ -120,7 +120,7 @@ export default function Services() {
             </p>
           </div>
           <div className="font-contact text-xs font-semibold text-text-muted shrink-0">
-            Free Site Visit &amp; Quotation Available
+            Consultation &amp; Quotation Available
           </div>
         </div>
 

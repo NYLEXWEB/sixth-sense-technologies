@@ -24,7 +24,7 @@ export default function CTA() {
           </h2>
           
           <p className="text-white/60 text-xs sm:text-sm max-w-md mb-10 leading-relaxed font-medium relative z-10">
-            Get in touch with our certified engineers today. We provide free site visits and transparent quotations across Thiruvananthapuram.
+            Get in touch with our certified engineers today. We provide site assessments and transparent quotations across Thiruvananthapuram.
           </p>
 
           {/* CTA Actions */}

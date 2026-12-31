@@ -334,7 +334,7 @@ export default function ServicePageTemplate({ slug }: ServicePageTemplateProps) 
             >
               <div className="max-w-[760px]">
                 <h2 className="text-[26px] sm:text-[34px] font-semibold tracking-[-0.025em] text-[#111315]">
-                  Book a Free {service.serviceName} Site Visit
+                  Request a {service.serviceName} Quotation
                 </h2>
                 <p className="mt-2 text-[14px] text-[#525866] mb-7">
                   Working Hours: {BUSINESS_INFO.workingHours} · Pulimood, Thiruvananthapuram
@@ -344,7 +344,7 @@ export default function ServicePageTemplate({ slug }: ServicePageTemplateProps) 
                   defaultService={service.serviceName}
                   showServiceSelect={false}
                   compact
-                  submitLabel="Request Free Site Visit"
+                  submitLabel="Request Quotation"
                   messagePlaceholder={`Property type, location, and ${service.serviceName} requirements`}
                   rightMeta={BUSINESS_INFO.indiaPhone.display}
                 />

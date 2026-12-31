@@ -94,7 +94,7 @@ export const servicePagesData: Record<string, ServicePageData> = {
     secondaryImage: "/images/driveway-surveillance-bullet-security-camera-kowdiar.webp",
     secondaryImageAlt: "Outdoor bullet CCTV camera installed on a residential driveway in Kowdiar",
     whatsappText:
-      "Hi, I would like to inquire about CCTV Installation in Thiruvananthapuram and request a free site visit and quotation.",
+      "Hi, I would like to inquire about CCTV Installation in Thiruvananthapuram and request a quotation.",
     offeringsHeading: "What We Offer",
     offeringsSubheading:
       "Complete surveillance camera setups tailored to your property layout and monitoring needs.",
@@ -176,9 +176,9 @@ export const servicePagesData: Record<string, ServicePageData> = {
       badge: "Starting Package",
       headline: "4-Camera CCTV Package",
       priceDisplay: "Starting from ₹15,000",
-      note: "Final pricing depends on camera brand, resolution, storage capacity, cabling distance, and site requirements. Contact us for a custom quotation after a free site visit.",
+      note: "Final pricing depends on camera brand, resolution, storage capacity, cabling distance, and site requirements. Contact us for a custom quotation after a site assessment.",
       bullets: [
-        "Free site visit and camera placement assessment",
+        "Site assessment and camera placement planning",
         "Choice of Hikvision, CP Plus, Dahua, Honeywell, or Bosch",
         "DVR/NVR configuration and mobile app setup",
       ],
@@ -190,9 +190,9 @@ export const servicePagesData: Record<string, ServicePageData> = {
           "Our 4-Camera CCTV Package starts from ₹15,000. The final cost depends on the brand, camera type (IP or analog), number of cameras, storage size, and cabling length required for your property.",
       },
       {
-        question: "Do you provide free site visits and quotations?",
+        question: "Do you provide site assessments and quotations?",
         answer:
-          "Yes. We provide a free site visit in Thiruvananthapuram and our nearby service areas to inspect camera positions and share a clear quotation based on your requirements.",
+          "Yes. We provide site assessments in Thiruvananthapuram and our nearby service areas to inspect camera positions and share a clear quotation based on your requirements.",
       },
       {
         question: "Can I watch CCTV cameras live on my mobile?",
@@ -225,7 +225,7 @@ export const servicePagesData: Record<string, ServicePageData> = {
     secondaryImage: "/images/heavy-duty-swing-sliding-gate-automation-motor.png",
     secondaryImageAlt: "Heavy duty swing and sliding gate automation motor unit",
     whatsappText:
-      "Hi, I would like to inquire about Gate Automation in Thiruvananthapuram and request a free site visit and quotation.",
+      "Hi, I would like to inquire about Gate Automation in Thiruvananthapuram and request a quotation.",
     offeringsHeading: "What We Offer",
     offeringsSubheading:
       "Motorized gate solutions suited for residential villas, apartments, offices, and commercial premises.",
@@ -560,9 +560,9 @@ export const servicePagesData: Record<string, ServicePageData> = {
       confirmed: false,
       badge: "Custom Quotation",
       headline: "Contact Us for Pricing & Quotation",
-      note: "Video Door Phone pricing depends on the system type (analog or IP), screen size, number of indoor monitors, cabling distance, and optional door release integration. Request a free site visit for an accurate quote.",
+      note: "Video Door Phone pricing depends on the system type (analog or IP), screen size, number of indoor monitors, cabling distance, and optional door release integration. Contact us for a site assessment and accurate quote.",
       bullets: [
-        "Free site inspection to plan outdoor and indoor unit placement",
+        "Site inspection to plan outdoor and indoor unit placement",
         "Recommendations tailored to apartments, villas, or offices",
         "Clear quotation before any installation work begins",
       ],
@@ -680,7 +680,7 @@ export const servicePagesData: Record<string, ServicePageData> = {
       confirmed: false,
       badge: "Custom Quotation",
       headline: "Contact Us for Pricing & Quotation",
-      note: "Home automation costs depend on the number of rooms, switch points, compatible appliances, and chosen controllers. Contact us to arrange a free site visit and tailored quotation.",
+      note: "Home automation costs depend on the number of rooms, switch points, compatible appliances, and chosen controllers. Contact us to arrange a site assessment and tailored quotation.",
       bullets: [
         "On-site review of switchboards and wiring layout",
         "Flexible scope from individual rooms to full properties",
