@@ -5,10 +5,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone, ChevronDown, ArrowUpRight } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import StitchFloatingActions from "@/components/StitchFloatingActions";
 import SiteVisitForm from "@/components/SiteVisitForm";
+import BrandButton from "@/components/BrandButton";
 import { servicePagesData } from "@/data/servicePages";
 import { BUSINESS_INFO } from "@/data/business";
 
@@ -53,7 +55,7 @@ export default function ServicePageTemplate({ slug }: ServicePageTemplateProps) 
       <main className="flex-1 w-full bg-white">
         {/* 1. Asymmetric Service Hero */}
         <section className="pt-28 md:pt-36 pb-14 md:pb-20 px-5 md:px-8">
-          <div className="max-w-[1220px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Copy */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -87,30 +89,22 @@ export default function ServicePageTemplate({ slug }: ServicePageTemplateProps) 
                 {service.intro}
               </p>
 
-              <div className="flex flex-wrap gap-2.5 pt-2">
-                <a
+              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+                <BrandButton
                   href={BUSINESS_INFO.indiaPhone.telHref}
-                  className="stitch-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-[13px] font-semibold"
+                  variant="primary"
                 >
-                  <Phone className="w-3.5 h-3.5" />
+                  <Phone className="w-4 h-4 shrink-0" />
                   <span>Call Now (India)</span>
-                </a>
-                <a
-                  href={indiaWaHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="stitch-btn-secondary inline-flex items-center px-5 py-2.5 rounded-full text-[13px] font-medium"
-                >
-                  WhatsApp Us (India)
-                </a>
-                <a
-                  href={gulfWaHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="stitch-btn-secondary inline-flex items-center px-5 py-2.5 rounded-full text-[13px] font-medium"
-                >
-                  Gulf WhatsApp Only
-                </a>
+                </BrandButton>
+                <BrandButton href={indiaWaHref} variant="whatsapp">
+                  <FaWhatsapp className="w-4.5 h-4.5 shrink-0" />
+                  <span>WhatsApp Us (India)</span>
+                </BrandButton>
+                <BrandButton href={gulfWaHref} variant="outline">
+                  <FaWhatsapp className="w-4 h-4 text-[#25D366] shrink-0" />
+                  <span>Gulf WhatsApp Only</span>
+                </BrandButton>
               </div>
             </motion.div>
 
@@ -137,7 +131,7 @@ export default function ServicePageTemplate({ slug }: ServicePageTemplateProps) 
 
         {/* 2. What We Offer — 4 Clean Soft Cards */}
         <section className="py-12 md:py-20 px-5 md:px-8">
-          <div className="max-w-[1220px] mx-auto">
+          <div className="max-w-[1440px] mx-auto">
             <motion.div {...revealProps} className="mb-10 max-w-[620px]">
               <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#07549E] mb-2">
                 What We Offer
@@ -173,7 +167,7 @@ export default function ServicePageTemplate({ slug }: ServicePageTemplateProps) 
 
         {/* 3. Supported Brands (or Key Capabilities) + Areas We Serve */}
         <section className="py-8 md:py-12 px-5 md:px-8">
-          <div className="max-w-[1220px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
             {service.brands && service.brands.length > 0 ? (
               <motion.div
                 {...revealProps}
@@ -246,7 +240,7 @@ export default function ServicePageTemplate({ slug }: ServicePageTemplateProps) 
 
         {/* 4. Clean Hairline FAQ Accordion */}
         <section className="py-16 md:py-24 px-5 md:px-8">
-          <div className="max-w-[1220px] mx-auto">
+          <div className="max-w-[1440px] mx-auto">
             <motion.div {...revealProps} className="mb-8">
               <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#07549E] mb-2">
                 Frequently Asked Questions
@@ -303,7 +297,7 @@ export default function ServicePageTemplate({ slug }: ServicePageTemplateProps) 
 
         {/* 5. Embedded Site Visit Form Panel */}
         <section className="py-8 md:py-16 px-5 md:px-8">
-          <div className="max-w-[1220px] mx-auto">
+          <div className="max-w-[1440px] mx-auto">
             <motion.div
               {...revealProps}
               className="bg-[#F5F7FA] rounded-[28px] p-6 sm:p-10 md:p-12"
@@ -331,7 +325,7 @@ export default function ServicePageTemplate({ slug }: ServicePageTemplateProps) 
 
         {/* 6. Minimal Links to Other Services */}
         <section className="pt-8 pb-20 md:pb-24 px-5 md:px-8">
-          <div className="max-w-[1220px] mx-auto">
+          <div className="max-w-[1440px] mx-auto">
             <h3 className="text-[14px] font-semibold text-[#525866] mb-4">
               Explore other services
             </h3>

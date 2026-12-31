@@ -77,7 +77,7 @@ export default function StitchGallery() {
 
   return (
     <section id="gallery" className="py-16 md:py-20 px-5 md:px-8">
-      <div className="max-w-[1220px] mx-auto">
+      <div className="max-w-[1440px] mx-auto">
         <motion.div
           {...revealProps}
           className="mb-8 md:mb-10 flex flex-col items-center md:grid md:grid-cols-[1fr_auto_1fr] md:items-center gap-3 md:gap-6"

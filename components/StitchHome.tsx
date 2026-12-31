@@ -5,7 +5,6 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
-  ArrowDown,
   ArrowUpRight,
   Phone,
   Star,
@@ -18,6 +17,7 @@ import StitchGallery from "@/components/StitchGallery";
 import StitchGoogleReviews from "@/components/StitchGoogleReviews";
 import StitchGlobalFootprint from "@/components/StitchGlobalFootprint";
 import StitchFAQ from "@/components/StitchFAQ";
+import BrandButton from "@/components/BrandButton";
 
 const easeCurve = [0.22, 1, 0.36, 1] as const;
 
@@ -67,6 +67,22 @@ const processSteps = [
   },
 ];
 
+const heroTickerItems = [
+  { label: "15 Years of Experience", accent: true },
+  { label: "1000+ Customers", accent: true },
+  { label: "5.0 Google Rating (98 Reviews)", star: true },
+  { label: "CCTV Installation · From ₹15,000" },
+  { label: "Gate Automation · From ₹35,000" },
+  { label: "Smart Door Lock · From ₹4,500" },
+  { label: "Video Door Phone" },
+  { label: "Home Automation" },
+  { label: "Access Control & Biometrics" },
+  { label: "IT Infrastructure" },
+  { label: "Free Site Visit & Quotation" },
+  { label: "Thiruvananthapuram & GCC · Senixglobal" },
+  { label: "Open 9:00 AM – 9:00 PM" },
+];
+
 export default function StitchHome() {
   return (
     <main className="flex-1 w-full bg-white">
@@ -78,157 +94,121 @@ export default function StitchHome() {
         {/* Full-bleed Hero Background Photography */}
         <div className="absolute inset-0 z-0 pointer-events-none select-none">
           <Image
-            src="/stitch/hero-bg.jpg"
-            alt="Modern contemporary residence in Kerala secured with CCTV and automated sliding gate by Sixth Sense Technologies"
+            src="/stitch/hero-bg-v2.jpg"
+            alt="Modern residence showcasing outdoor CCTV camera, automatic sliding gate, and Smart Door Lock entrance by Sixth Sense Technologies"
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[72%_bottom] md:object-[78%_center] lg:object-right"
+            className="object-cover object-center"
           />
-          {/* Airy soft radial/vertical veil keeping centered hero text crisp over the villa */}
+          {/* Whisper-light central veil so CCTV + gate (left) and Smart Door Lock (right) stay sharp */}
           <div
             className="absolute inset-0 hidden md:block"
             style={{
               background:
-                "radial-gradient(ellipse 68% 62% at 50% 42%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.70) 58%, rgba(255,255,255,0.18) 100%)",
+                "radial-gradient(ellipse 46% 52% at 50% 44%, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.34) 68%, rgba(255,255,255,0.04) 100%)",
             }}
           />
           <div
             className="absolute inset-0 md:hidden"
             style={{
               background:
-                "linear-gradient(180deg, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.82) 52%, rgba(255,255,255,0.28) 82%, rgba(255,255,255,0.90) 100%)",
-            }}
-          />
-          {/* Subtle seamless white bottom transition into next section */}
-          <div
-            className="absolute inset-x-0 bottom-0 h-20"
-            style={{
-              background:
-                "linear-gradient(to top, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%)",
+                "linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.68) 54%, rgba(255,255,255,0.22) 82%, rgba(255,255,255,0.5) 100%)",
             }}
           />
         </div>
 
         {/* Hero Foreground Content */}
-        <div className="relative z-10 max-w-[1220px] w-full mx-auto px-5 md:px-8 pt-28 md:pt-32 pb-8 md:pb-10 flex-1 flex flex-col justify-between gap-8">
-          <div className="flex-1 flex items-center justify-center">
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: easeCurve }}
-              className="max-w-[700px] text-center flex flex-col items-center"
-            >
-              <div className="glass-pill-overlay inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[12px] font-medium text-[#111315] mb-5">
-                <span className="w-2 h-2 rounded-full bg-[#EBBC02] shrink-0" />
-                <span>Thiruvananthapuram &amp; GCC · Senixglobal</span>
-              </div>
-
-              <h1 className="heading-gradient-animated text-[36px] leading-[1.08] sm:text-[52px] lg:text-[64px] lg:leading-[1.05] tracking-[-0.03em]">
-                Smart security for modern spaces.
-              </h1>
-
-              <p className="mt-4 text-[15px] md:text-[17px] leading-[1.6] text-[#3B4252] max-w-[520px]">
-                CCTV, gate automation, Smart Door Locks, and IT infrastructure—installed with 15 years of field precision.
-              </p>
-
-              {/* Primary Pill CTAs */}
-              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-                <Link
-                  href="#contact"
-                  className="stitch-btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-full text-[13px] md:text-[14px] font-semibold"
-                >
-                  <span>Book Free Site Visit</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <a
-                  href={BUSINESS_INFO.indiaPhone.telHref}
-                  className="glass-pill-overlay inline-flex items-center gap-2 px-5 py-3 rounded-full text-[13px] md:text-[14px] font-medium text-[#111315] hover:bg-white transition-colors"
-                >
-                  <Phone className="w-4 h-4 text-[#07549E]" />
-                  <span>Call Now</span>
-                </a>
-                <a
-                  href={BUSINESS_INFO.indiaPhone.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-[13px] md:text-[14px] font-semibold transition-colors"
-                >
-                  <FaWhatsapp className="w-4.5 h-4.5 shrink-0" />
-                  <span>WhatsApp Us</span>
-                </a>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Desktop Bottom Glass Trust Pills */}
+        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 md:px-8 pt-28 md:pt-32 pb-10 flex-1 flex items-center justify-center">
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.12, ease: easeCurve }}
-            className="hidden md:flex items-center justify-between gap-3 pt-4"
+            transition={{ duration: 0.6, ease: easeCurve }}
+            className="max-w-[700px] text-center flex flex-col items-center"
           >
-            <div className="flex flex-wrap items-center gap-2.5">
-              <div className="glass-pill-overlay tabular-nums-clean inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px]">
-                <strong className="font-semibold text-[#111315]">
-                  {BUSINESS_INFO.trustStats.experience}
-                </strong>
-                <span className="text-[#525866]">of Experience</span>
-              </div>
-              <div className="glass-pill-overlay tabular-nums-clean inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px]">
-                <strong className="font-semibold text-[#111315]">
-                  {BUSINESS_INFO.trustStats.customers}
-                </strong>
-                <span className="text-[#525866]">Customers</span>
-              </div>
-              <div className="glass-pill-overlay tabular-nums-clean inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px]">
-                <Star className="w-3.5 h-3.5 text-[#EBBC02] fill-[#EBBC02]" />
-                <strong className="font-semibold text-[#111315]">
-                  {BUSINESS_INFO.trustStats.rating}
-                </strong>
-                <span className="text-[#525866]">
-                  Google Rating ({BUSINESS_INFO.trustStats.reviews} Reviews)
-                </span>
-              </div>
+            {/* Editorial Architectural Eyebrow (no cliché pill badge) */}
+            <div className="inline-flex items-center gap-3.5 mb-6 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#07549E]">
+              <span className="w-8 h-[1.5px] bg-[#EBBC02] shrink-0" aria-hidden="true" />
+              <span>
+                Thiruvananthapuram &amp; GCC
+                <span className="mx-2 text-[#868E9C] font-normal">/</span>
+                <span className="text-[#111315]">Senixglobal</span>
+              </span>
+              <span className="w-8 h-[1.5px] bg-[#EBBC02] shrink-0" aria-hidden="true" />
             </div>
 
-            <a
-              href="#services"
-              className="glass-pill-overlay inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-semibold text-[#111315] hover:bg-white transition-colors shrink-0"
-            >
-              <span>Explore 7 Solutions</span>
-              <ArrowDown className="w-3.5 h-3.5" />
-            </a>
+            <h1 className="heading-gradient-animated text-[36px] leading-[1.08] sm:text-[52px] lg:text-[64px] lg:leading-[1.05] tracking-[-0.03em]">
+              Smart security for modern spaces.
+            </h1>
+
+            <p className="mt-4 text-[15px] md:text-[17px] leading-[1.6] text-[#3B4252] max-w-[520px]">
+              CCTV, gate automation, Smart Door Locks, and IT infrastructure—installed with 15 years of field precision.
+            </p>
+
+            {/* Signature 6S Brand Buttons */}
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
+              <BrandButton href="#contact" variant="primary">
+                <span>Book Free Site Visit</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+              </BrandButton>
+
+              <BrandButton
+                href={BUSINESS_INFO.indiaPhone.telHref}
+                variant="outline"
+              >
+                <Phone className="w-4 h-4 text-[#07549E] shrink-0" />
+                <span>Call Now</span>
+              </BrandButton>
+
+              <BrandButton
+                href={BUSINESS_INFO.indiaPhone.whatsappHref}
+                variant="whatsapp"
+              >
+                <FaWhatsapp className="w-4.5 h-4.5 shrink-0" />
+                <span>WhatsApp Us</span>
+              </BrandButton>
+            </div>
           </motion.div>
+        </div>
 
-          {/* Mobile Trust Row */}
-          <div className="grid grid-cols-3 gap-2 md:hidden text-center pt-6">
-            <div className="glass-pill-overlay rounded-[16px] py-3 px-2 tabular-nums-clean">
-              <div className="text-[16px] font-semibold text-[#111315] leading-tight">
-                15 Yrs
+        {/* Full-Width Single-Line Auto-Scrolling Bottom Ticker Ribbon */}
+        <div className="hero-ticker-wrap relative z-10 w-full bg-[#0B1220]/95 backdrop-blur-md border-t border-white/10 py-3.5 overflow-hidden">
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-[#0B1220] to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-[#0B1220] to-transparent z-10" />
+
+          <div className="hero-ticker-track flex items-center w-max whitespace-nowrap">
+            {[...heroTickerItems, ...heroTickerItems].map((item, idx) => (
+              <div
+                key={`${item.label}-${idx}`}
+                className="inline-flex items-center gap-6 px-3 text-[12px] md:text-[13px] tracking-[0.04em] tabular-nums-clean"
+              >
+                <span className="inline-flex items-center gap-2 font-medium text-white/95">
+                  {item.star && (
+                    <Star className="w-3.5 h-3.5 text-[#EBBC02] fill-[#EBBC02] shrink-0" />
+                  )}
+                  <span
+                    className={
+                      item.accent
+                        ? "font-semibold text-white"
+                        : "text-white/85"
+                    }
+                  >
+                    {item.label}
+                  </span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="w-1.5 h-1.5 rounded-full bg-[#EBBC02] shrink-0"
+                />
               </div>
-              <div className="text-[11px] text-[#525866] mt-0.5">Experience</div>
-            </div>
-            <div className="glass-pill-overlay rounded-[16px] py-3 px-2 tabular-nums-clean">
-              <div className="text-[16px] font-semibold text-[#111315] leading-tight">
-                1000+
-              </div>
-              <div className="text-[11px] text-[#525866] mt-0.5">Customers</div>
-            </div>
-            <div className="glass-pill-overlay rounded-[16px] py-3 px-2 tabular-nums-clean">
-              <div className="text-[16px] font-semibold text-[#111315] leading-tight inline-flex items-center gap-1 justify-center">
-                <span>5.0</span>
-                <Star className="w-3.5 h-3.5 text-[#EBBC02] fill-[#EBBC02]" />
-              </div>
-              <div className="text-[11px] text-[#525866] mt-0.5">98 Reviews</div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* 2. SEVEN ENGINEERED SYSTEMS (BENTO GRID) */}
       <section id="services" className="py-16 md:py-24 px-5 md:px-8">
-        <div className="max-w-[1220px] mx-auto">
+        <div className="max-w-[1440px] mx-auto">
           <motion.div
             {...revealProps}
             className="mb-10 md:mb-12 flex flex-col items-center md:grid md:grid-cols-[1fr_auto_1fr] md:items-center gap-3 md:gap-6"
@@ -476,7 +456,7 @@ export default function StitchHome() {
 
       {/* 3. EXECUTION PROCESS */}
       <section id="process" className="py-16 md:py-24 px-5 md:px-8">
-        <div className="max-w-[1220px] mx-auto">
+        <div className="max-w-[1440px] mx-auto">
           <motion.div
             {...revealProps}
             className="mb-10 md:mb-12 flex flex-col items-center md:grid md:grid-cols-[1fr_auto_1fr] md:items-center gap-3 md:gap-6"
@@ -550,7 +530,7 @@ export default function StitchHome() {
 
       {/* 7. SENIXGLOBAL GCC — Floating Dark Showcase Card */}
       <section id="global" className="py-16 md:py-24 px-5 md:px-8">
-        <div className="max-w-[1220px] mx-auto">
+        <div className="max-w-[1440px] mx-auto">
           <motion.div
             {...revealProps}
             className="relative overflow-hidden rounded-[32px] bg-[#0B1220] p-6 sm:p-8 lg:p-12 shadow-[0_28px_70px_rgba(11,18,32,0.26)] border border-white/10"
@@ -613,7 +593,7 @@ export default function StitchHome() {
         id="contact"
         className="py-16 md:py-24 px-5 md:px-8 bg-gradient-to-b from-white via-[#F2F7FF]/75 to-white"
       >
-        <div className="max-w-[1220px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left info & color-coded contact cards */}
           <motion.div {...revealProps} className="lg:col-span-5 space-y-6">
             <div>
@@ -632,59 +612,68 @@ export default function StitchHome() {
             </div>
 
             <div className="space-y-3">
-              <a
-                href={BUSINESS_INFO.indiaPhone.telHref}
-                className="flex items-center justify-between gap-4 bg-[#EAF2FF]/75 hover:bg-[#EAF2FF] border border-[#07549E]/15 rounded-[20px] px-5 py-4 transition-colors group"
-              >
-                <div>
-                  <span className="block text-[12px] font-medium text-[#07549E]">
-                    Call Now (India)
-                  </span>
-                  <span className="block text-[16px] font-semibold text-[#111315] tabular-nums-clean mt-0.5">
-                    {BUSINESS_INFO.indiaPhone.display}
-                  </span>
-                </div>
-                <div className="w-10 h-10 rounded-full bg-[#07549E] text-white flex items-center justify-center shrink-0 shadow-[0_4px_12px_rgba(7,84,158,0.28)] group-hover:scale-105 transition-transform">
-                  <Phone className="w-4 h-4" />
-                </div>
-              </a>
+              {/* Row 1: India Call + India WhatsApp (flat, zero shadow, high-contrast executive tiles) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <a
+                  href={BUSINESS_INFO.indiaPhone.telHref}
+                  className="flex items-center gap-3.5 bg-[#07549E] hover:bg-[#054482] rounded-[20px] px-4 py-4 hover:-translate-y-0.5 transition-all group"
+                >
+                  <div className="w-10 h-10 rounded-full bg-white/15 text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                    <Phone className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="block text-[11px] font-semibold uppercase tracking-[0.06em] text-white/75">
+                      Call · India
+                    </span>
+                    <span className="block text-[15px] font-semibold text-white tabular-nums-clean truncate mt-0.5">
+                      {BUSINESS_INFO.indiaPhone.display}
+                    </span>
+                  </div>
+                </a>
 
-              <a
-                href={BUSINESS_INFO.indiaPhone.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between gap-4 bg-[#E9F9EF] hover:bg-[#DCF5E6] border border-[#25D366]/25 rounded-[20px] px-5 py-4 transition-colors group"
-              >
-                <div>
-                  <span className="block text-[12px] font-medium text-[#137333]">
-                    WhatsApp Us (India)
-                  </span>
-                  <span className="block text-[16px] font-semibold text-[#111315] tabular-nums-clean mt-0.5">
-                    {BUSINESS_INFO.indiaPhone.display}
-                  </span>
-                </div>
-                <div className="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow-[0_4px_12px_rgba(37,211,102,0.34)] group-hover:scale-105 transition-transform">
-                  <FaWhatsapp className="w-5 h-5" />
-                </div>
-              </a>
+                <a
+                  href={BUSINESS_INFO.indiaPhone.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3.5 bg-[#E8F8EE] hover:bg-[#D9F3E3] rounded-[20px] px-4 py-4 hover:-translate-y-0.5 transition-all group"
+                >
+                  <div className="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                    <FaWhatsapp className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="block text-[11px] font-semibold uppercase tracking-[0.06em] text-[#137333]">
+                      WhatsApp · India
+                    </span>
+                    <span className="block text-[15px] font-semibold text-[#111315] tabular-nums-clean truncate mt-0.5">
+                      {BUSINESS_INFO.indiaPhone.display}
+                    </span>
+                  </div>
+                </a>
+              </div>
 
+              {/* Row 2: Gulf / Saudi (WhatsApp Only, sleek flat dark contrast tile) */}
               <a
                 href={BUSINESS_INFO.gulfWhatsApp.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between gap-4 bg-[#E9F9EF] hover:bg-[#DCF5E6] border border-[#25D366]/25 rounded-[20px] px-5 py-4 transition-colors group"
+                className="flex items-center justify-between gap-3 bg-[#0B1220] hover:bg-[#131F35] rounded-[20px] px-4 py-4 hover:-translate-y-0.5 transition-all group"
               >
-                <div>
-                  <span className="block text-[12px] font-medium text-[#137333]">
-                    Gulf / Saudi · WhatsApp Only
-                  </span>
-                  <span className="block text-[16px] font-semibold text-[#111315] tabular-nums-clean mt-0.5">
-                    {BUSINESS_INFO.gulfWhatsApp.display}
-                  </span>
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                    <FaWhatsapp className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="block text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-400">
+                      Gulf / Saudi
+                    </span>
+                    <span className="block text-[15px] sm:text-[16px] font-semibold text-white tabular-nums-clean truncate mt-0.5">
+                      {BUSINESS_INFO.gulfWhatsApp.display}
+                    </span>
+                  </div>
                 </div>
-                <div className="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow-[0_4px_12px_rgba(37,211,102,0.34)] group-hover:scale-105 transition-transform">
-                  <FaWhatsapp className="w-5 h-5" />
-                </div>
+                <span className="shrink-0 px-3 py-1 rounded-full bg-[#EBBC02]/15 text-[#FCD34D] text-[11px] font-semibold">
+                  WhatsApp Only
+                </span>
               </a>
             </div>
           </motion.div>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { FaInstagram, FaFacebookF, FaYoutube, FaXTwitter } from "react-icons/fa6";
+import { ArrowUpRight } from "lucide-react";
 import { BUSINESS_INFO } from "@/data/business";
 
 const socialStyles = {
@@ -28,7 +29,7 @@ const socialStyles = {
 export default function Footer() {
   return (
     <footer className="bg-white border-t border-[#E3E7EE]">
-      <div className="max-w-[1220px] mx-auto px-5 md:px-8 py-14 md:py-16">
+      <div className="max-w-[1440px] mx-auto px-5 md:px-8 py-14 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8">
           {/* Column 1: Logo & Address */}
           <div className="md:col-span-5 space-y-4">
@@ -122,6 +123,27 @@ export default function Footer() {
               })}
             </div>
           </div>
+        </div>
+
+        {/* Bottom Copyright & Credit Bar */}
+        <div className="mt-12 pt-6 border-t border-[#E3E7EE]/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px] text-[#525866]">
+          <p>
+            &copy; {new Date().getFullYear()} {BUSINESS_INFO.name}. All rights reserved.
+          </p>
+          <p className="inline-flex items-center gap-1.5">
+            <span>Designed &amp; Developed by</span>
+            <a
+              href="https://nylex.online"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-0.5 font-semibold text-[#111315] hover:text-[#07549E] transition-colors group"
+            >
+              <span className="underline decoration-[#E3E7EE] underline-offset-4 group-hover:decoration-[#07549E] transition-colors">
+                Nylex
+              </span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#868E9C] group-hover:text-[#07549E] transition-colors" />
+            </a>
+          </p>
         </div>
       </div>
     </footer>

@@ -216,6 +216,15 @@ h3, h4 {
   animation-play-state: paused;
 }
 
+.hero-ticker-track {
+  animation: partner-marquee-left 34s linear infinite;
+  will-change: transform;
+}
+
+.hero-ticker-wrap:hover .hero-ticker-track {
+  animation-play-state: paused;
+}
+
 @keyframes heading-gradient-shift {
   0% {
     background-position: 0% 50%;
@@ -258,6 +267,7 @@ h3, h4 {
   .partner-marquee-left,
   .partner-marquee-right,
   .reviews-marquee-right,
+  .hero-ticker-track,
   .heading-gradient-animated {
     animation: none !important;
   }

@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X, Phone, ChevronDown, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { BUSINESS_INFO } from "@/data/business";
+import BrandButton from "@/components/BrandButton";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -102,10 +103,10 @@ export default function Navbar() {
     <>
       <header className="fixed top-4 md:top-5 left-0 right-0 z-50 flex justify-center px-4 md:px-6 pointer-events-none">
         <nav
-          className={`pointer-events-auto w-full max-w-[1220px] rounded-full px-3.5 md:px-5 py-2 md:py-2.5 flex items-center justify-between gap-4 transition-all duration-300 ${
+          className={`pointer-events-auto w-full max-w-[1440px] rounded-full px-3.5 md:px-5 py-2 md:py-2.5 flex items-center justify-between gap-4 bg-white border border-[#E3E7EE] transition-all duration-300 ${
             scrolled
-              ? "glass-capsule bg-white/95"
-              : "glass-capsule"
+              ? "shadow-[0_12px_34px_rgba(17,19,21,0.10)]"
+              : "shadow-[0_6px_22px_rgba(17,19,21,0.06)]"
           }`}
         >
           {/* Official Full Logo */}
@@ -239,31 +240,29 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Desktop Right Pills */}
-          <div className="hidden md:flex items-center gap-2 shrink-0">
+          {/* Desktop Right Buttons */}
+          <div className="hidden md:flex items-center gap-2.5 shrink-0">
             <a
               href={BUSINESS_INFO.indiaPhone.telHref}
               className="stitch-btn-secondary tabular-nums-clean inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-medium"
             >
-              <Phone className="w-3.5 h-3.5 text-[#07549E]" />
-              {BUSINESS_INFO.indiaPhone.display}
+              <Phone className="w-3.5 h-3.5 text-[#07549E] shrink-0" />
+              <span>{BUSINESS_INFO.indiaPhone.display}</span>
             </a>
-            <Link
-              href="/contact"
-              className="stitch-btn-primary inline-flex items-center justify-center px-5 py-2 rounded-full text-[13px] font-semibold"
-            >
+            <BrandButton href="/contact" variant="primary" size="sm">
               Free Site Visit
-            </Link>
+            </BrandButton>
           </div>
 
           {/* Mobile Right Controls */}
           <div className="flex md:hidden items-center gap-2 shrink-0">
-            <a
+            <BrandButton
               href={BUSINESS_INFO.indiaPhone.telHref}
-              className="stitch-btn-primary inline-flex items-center justify-center px-4 py-2 rounded-full text-[12px] font-semibold"
+              variant="primary"
+              size="sm"
             >
               Call Now
-            </a>
+            </BrandButton>
             <button
               type="button"
               onClick={() => setIsOpen((prev) => !prev)}
@@ -361,25 +360,23 @@ export default function Navbar() {
                 Contact
               </Link>
 
-              <div className="mt-4 pt-3 border-t border-[#ECEFF4] space-y-2">
-                <a
+              <div className="mt-4 pt-3 border-t border-[#ECEFF4] flex flex-col gap-2.5">
+                <BrandButton
                   href={BUSINESS_INFO.indiaPhone.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  variant="whatsapp"
+                  size="sm"
                   onClick={() => setIsOpen(false)}
-                  className="stitch-btn-secondary w-full inline-flex items-center justify-center py-2.5 rounded-full text-[13px] font-semibold"
                 >
                   WhatsApp Us (India)
-                </a>
-                <a
+                </BrandButton>
+                <BrandButton
                   href={BUSINESS_INFO.gulfWhatsApp.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  variant="dark"
+                  size="sm"
                   onClick={() => setIsOpen(false)}
-                  className="w-full inline-flex items-center justify-center py-2.5 rounded-full bg-[#F5F7FA] text-[#111315] text-[12px] font-medium"
                 >
                   Gulf / Saudi · WhatsApp Only
-                </a>
+                </BrandButton>
               </div>
             </div>
           </motion.div>

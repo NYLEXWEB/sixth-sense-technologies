@@ -4,6 +4,7 @@ import { useEffect, useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { Star, ArrowUpRight } from "lucide-react";
 import reviewsFallback from "@/data/google_reviews_cache.json";
+import BrandButton from "@/components/BrandButton";
 
 const easeCurve = [0.22, 1, 0.36, 1] as const;
 
@@ -114,7 +115,7 @@ export default function StitchGoogleReviews() {
 
   return (
     <section id="reviews" className="py-16 md:py-24 px-5 md:px-8">
-      <div className="max-w-[1220px] mx-auto">
+      <div className="max-w-[1440px] mx-auto">
         {/* Header: Kicker Left Aligned Inline with Centered 2-Line Heading */}
         <motion.div
           {...revealProps}
@@ -164,15 +165,16 @@ export default function StitchGoogleReviews() {
               </div>
             </div>
 
-            <a
-              href={GOOGLE_REVIEWS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="relative z-10 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-[#07549E] hover:bg-[#0967C2] text-white text-[13px] font-semibold shrink-0 shadow-[0_8px_22px_rgba(7,84,158,0.4)] hover:scale-[1.02] active:scale-[0.98] transition-all"
-            >
-              <span>Write a Review</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
+            <div className="relative z-10 shrink-0">
+              <BrandButton
+                href={GOOGLE_REVIEWS_URL}
+                variant="primary"
+                size="sm"
+              >
+                <span>Write a Review</span>
+                <ArrowUpRight className="w-4 h-4 shrink-0" />
+              </BrandButton>
+            </div>
           </div>
         </motion.div>
 

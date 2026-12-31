@@ -10,7 +10,7 @@ const easeCurve = [0.22, 1, 0.36, 1] as const;
 export default function StitchContactPage() {
   return (
     <main className="flex-1 w-full bg-white pt-28 md:pt-36 pb-20 md:pb-24 px-5 md:px-8">
-      <div className="max-w-[1220px] mx-auto">
+      <div className="max-w-[1440px] mx-auto">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}

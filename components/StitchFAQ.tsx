@@ -15,11 +15,11 @@ const revealProps = {
 };
 
 export default function StitchFAQ() {
-  const [openIdx, setOpenIdx] = useState<number | null>(0);
+  const [openIdx, setOpenIdx] = useState<number | null>(null);
 
   return (
     <section id="faq" className="py-16 md:py-24 px-5 md:px-8">
-      <div className="max-w-[1220px] mx-auto">
+      <div className="max-w-[1440px] mx-auto">
         {/* Header: Kicker Left Aligned Inline with Centered 2-Line Heading */}
         <motion.div
           {...revealProps}

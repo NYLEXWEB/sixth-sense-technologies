@@ -31,7 +31,7 @@ export default function StitchGlobalFootprint() {
 
   return (
     <section id="countries" className="py-16 md:py-24 px-5 md:px-8">
-      <div className="max-w-[1220px] mx-auto">
+      <div className="max-w-[1440px] mx-auto">
         {/* Clean Minimal Header */}
         <motion.div
           {...revealProps}

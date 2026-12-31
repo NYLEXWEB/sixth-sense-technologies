@@ -3,6 +3,7 @@
 import { useState, useId } from "react";
 import { CheckCircle2, ChevronDown } from "lucide-react";
 import { BUSINESS_INFO } from "@/data/business";
+import BrandButton from "@/components/BrandButton";
 
 interface SiteVisitFormProps {
   defaultService?: string;
@@ -190,13 +191,13 @@ export default function SiteVisitForm({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-        <button
+        <BrandButton
           type="submit"
           disabled={isSubmitting}
-          className="stitch-btn-primary inline-flex items-center justify-center px-7 py-3 rounded-full text-[13px] font-semibold cursor-pointer disabled:opacity-65 w-full sm:w-auto"
+          variant="primary"
         >
           {isSubmitting ? "Sending..." : submitLabel}
-        </button>
+        </BrandButton>
 
         {rightMeta && (
           <span className="text-[12px] text-[#525866] hidden sm:inline">
