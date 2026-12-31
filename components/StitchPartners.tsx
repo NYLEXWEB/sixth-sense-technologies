@@ -108,30 +108,30 @@ export default function StitchPartners() {
           })}
         </motion.div>
 
-        {/* Two-row opposite auto-scrolling marquee */}
-        <div className="partner-marquee-wrap bg-[#F5F7FA] rounded-[28px] py-6 md:py-8 space-y-4 overflow-hidden relative">
-          {/* Soft side fade masks */}
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-[#F5F7FA] to-transparent z-10" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-[#F5F7FA] to-transparent z-10" />
+        {/* Two-row opposite auto-scrolling marquee — pure borderless logos on white */}
+        <div className="partner-marquee-wrap py-4 md:py-6 space-y-8 md:space-y-10 overflow-hidden relative">
+          {/* Soft white edge fade masks */}
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-24 bg-gradient-to-r from-white to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-24 bg-gradient-to-l from-white to-transparent z-10" />
 
           {/* Row 1: scrolls LEFT */}
           <div className="overflow-hidden">
             <div
               key={`${activeTab}-row1`}
-              className="partner-marquee-left flex items-center gap-3.5 md:gap-4 w-max"
+              className="partner-marquee-left flex items-center gap-10 sm:gap-12 md:gap-14 w-max"
             >
               {row1.map((partner, idx) => (
                 <div
                   key={`r1-${partner.logo}-${idx}`}
                   title={partner.name}
-                  className="bg-white rounded-[16px] w-[144px] sm:w-[164px] h-[68px] md:h-[74px] px-4 py-3 flex items-center justify-center border border-[#E3E7EE]/80 hover:border-[#07549E]/35 transition-colors shrink-0"
+                  className="w-[128px] sm:w-[150px] h-[48px] md:h-[54px] flex items-center justify-center shrink-0 transition-transform duration-200 hover:scale-105"
                 >
                   <div className="relative w-full h-full">
                     <Image
                       src={partner.logo}
                       alt={`${partner.name} logo`}
                       fill
-                      sizes="164px"
+                      sizes="150px"
                       className="object-contain"
                     />
                   </div>
@@ -144,20 +144,20 @@ export default function StitchPartners() {
           <div className="overflow-hidden">
             <div
               key={`${activeTab}-row2`}
-              className="partner-marquee-right flex items-center gap-3.5 md:gap-4 w-max"
+              className="partner-marquee-right flex items-center gap-10 sm:gap-12 md:gap-14 w-max"
             >
               {row2.map((partner, idx) => (
                 <div
                   key={`r2-${partner.logo}-${idx}`}
                   title={partner.name}
-                  className="bg-white rounded-[16px] w-[144px] sm:w-[164px] h-[68px] md:h-[74px] px-4 py-3 flex items-center justify-center border border-[#E3E7EE]/80 hover:border-[#07549E]/35 transition-colors shrink-0"
+                  className="w-[128px] sm:w-[150px] h-[48px] md:h-[54px] flex items-center justify-center shrink-0 transition-transform duration-200 hover:scale-105"
                 >
                   <div className="relative w-full h-full">
                     <Image
                       src={partner.logo}
                       alt={`${partner.name} logo`}
                       fill
-                      sizes="164px"
+                      sizes="150px"
                       className="object-contain"
                     />
                   </div>

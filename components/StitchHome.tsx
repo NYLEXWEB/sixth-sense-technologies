@@ -480,23 +480,30 @@ export default function StitchHome() {
             </h2>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <motion.div
+            {...revealProps}
+            className="rounded-[28px] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 shadow-[0_18px_50px_rgba(17,19,21,0.08)]"
+          >
             {processSteps.map((step, idx) => (
-              <motion.div
+              <div
                 key={step.num}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: "some" }}
-                transition={{ duration: 0.45, delay: idx * 0.05, ease: easeCurve }}
-                className="stitch-card group relative overflow-hidden rounded-[22px] p-6 md:p-7 min-h-[250px] flex flex-col justify-between"
+                className={`group relative overflow-hidden p-6 md:p-7 min-h-[260px] lg:min-h-[300px] flex flex-col justify-between ${
+                  idx > 0 ? "border-t sm:border-t-0 lg:border-l border-white/25" : ""
+                } ${
+                  idx === 1 ? "sm:border-l border-white/25" : ""
+                } ${
+                  idx === 2 ? "sm:border-t lg:border-t-0 border-white/25" : ""
+                } ${
+                  idx === 3 ? "sm:border-t sm:border-l lg:border-t-0 border-white/25" : ""
+                }`}
               >
-                {/* Clean full-bleed background image (no white fade) */}
+                {/* Clean full-bleed background image inside unified block */}
                 <Image
                   src={step.image}
                   alt={step.alt}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 290px"
-                  className={`object-cover ${step.objectPosition} stitch-card-img`}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 305px"
+                  className={`object-cover ${step.objectPosition} transition-transform duration-500 ease-out group-hover:scale-105`}
                 />
                 {/* Uniform subtle tint so white text stays readable without fading the photo */}
                 <div className="absolute inset-0 bg-black/45 pointer-events-none" />
@@ -512,9 +519,9 @@ export default function StitchHome() {
                     {step.description}
                   </p>
                 </div>
-              </motion.div>
+              </div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -527,43 +534,55 @@ export default function StitchHome() {
       {/* 6. GOOGLE REVIEWS */}
       <StitchGoogleReviews />
 
-      {/* 7. SENIXGLOBAL GCC SPLIT BAND */}
+      {/* 7. SENIXGLOBAL GCC — Floating Dark Showcase Card */}
       <section id="global" className="py-16 md:py-24 px-5 md:px-8">
-        <div className="max-w-[1220px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <motion.div {...revealProps} className="lg:col-span-6">
-            <div className="relative aspect-[16/10] rounded-[24px] md:rounded-[28px] overflow-hidden bg-[#F5F7FA] shadow-[0_16px_44px_rgba(17,19,21,0.06)]">
-              <Image
-                src="/stitch/senixglobal-gcc.png"
-                alt="Corporate lobby access control and technology standards by Senixglobal"
-                fill
-                sizes="(max-width: 1024px) 100vw, 590px"
-                className="object-cover"
-              />
-            </div>
-          </motion.div>
+        <div className="max-w-[1220px] mx-auto">
+          <motion.div
+            {...revealProps}
+            className="relative overflow-hidden rounded-[32px] bg-[#0B1220] p-6 sm:p-8 lg:p-12 shadow-[0_28px_70px_rgba(11,18,32,0.26)] border border-white/10"
+          >
+            {/* Subtle ambient brand-blue glow */}
+            <div className="pointer-events-none absolute -top-28 -right-24 w-[380px] h-[380px] rounded-full bg-[#07549E]/35 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-24 -left-20 w-[280px] h-[280px] rounded-full bg-[#EBBC02]/10 blur-3xl" />
 
-          <motion.div {...revealProps} className="lg:col-span-6 space-y-5">
-            <div className="inline-flex items-center px-3 py-1 rounded-full bg-[#FFF3CC] text-[#7A5B00] text-[12px] font-semibold">
-              International Brand · Senixglobal
-            </div>
-            <h2 className="text-[28px] sm:text-[36px] md:text-[40px] font-semibold tracking-[-0.025em] leading-[1.12] text-[#111315]">
-              Engineering standards built for Kerala and the GCC.
-            </h2>
-            <p className="text-[15px] leading-[1.65] text-[#525866] max-w-[500px]">
-              With 15 years of hands-on execution and 1000+ completed residential and commercial installations, Sixth Sense Technologies operates internationally as Senixglobal—supporting projects across Thiruvananthapuram, Saudi Arabia, Oman, UAE, and Qatar.
-            </p>
-            <div className="pt-2">
-              <a
-                href={BUSINESS_INFO.gulfWhatsApp.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="stitch-btn-primary tabular-nums-clean inline-flex items-center gap-2 px-6 py-3 rounded-full text-[13px] font-semibold"
-              >
-                <FaWhatsapp className="w-4 h-4 shrink-0" />
-                <span>
-                  Gulf / Saudi WhatsApp Only ({BUSINESS_INFO.gulfWhatsApp.display})
-                </span>
-              </a>
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-6">
+                <div className="relative aspect-[16/10] rounded-[22px] overflow-hidden bg-white/5 ring-1 ring-white/10 shadow-[0_18px_40px_rgba(0,0,0,0.35)]">
+                  <Image
+                    src="/stitch/senixglobal-gcc.png"
+                    alt="Corporate lobby access control and technology standards by Senixglobal"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 540px"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+
+              <div className="lg:col-span-6 space-y-5">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EBBC02]/15 border border-[#EBBC02]/30 text-[#FCD34D] text-[12px] font-semibold">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#EBBC02] shrink-0" />
+                  International Brand · Senixglobal
+                </div>
+                <h2 className="text-[28px] sm:text-[36px] md:text-[40px] font-semibold tracking-[-0.025em] leading-[1.12] text-white">
+                  Engineering standards built for Kerala and the GCC.
+                </h2>
+                <p className="text-[15px] leading-[1.65] text-slate-300 max-w-[500px]">
+                  With 15 years of hands-on execution and 1000+ completed residential and commercial installations, Sixth Sense Technologies operates internationally as Senixglobal—supporting projects across Thiruvananthapuram, Saudi Arabia, Oman, UAE, and Qatar.
+                </p>
+                <div className="pt-2">
+                  <a
+                    href={BUSINESS_INFO.gulfWhatsApp.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="tabular-nums-clean inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-[13px] font-semibold shadow-[0_10px_28px_rgba(37,211,102,0.32)] hover:scale-[1.02] active:scale-[0.98] transition-all"
+                  >
+                    <FaWhatsapp className="w-4.5 h-4.5 shrink-0" />
+                    <span>
+                      Gulf / Saudi WhatsApp Only ({BUSINESS_INFO.gulfWhatsApp.display})
+                    </span>
+                  </a>
+                </div>
+              </div>
             </div>
           </motion.div>
         </div>
