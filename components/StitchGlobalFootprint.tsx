@@ -15,6 +15,14 @@ const revealProps = {
   transition: { duration: 0.5, ease: easeCurve },
 };
 
+const shortSummary: Record<string, string> = {
+  IN: "Thiruvananthapuram hub · Security & automation",
+  SA: "Enterprise software & industrial IT",
+  OM: "Smart home, CCTV & fiber networking",
+  AE: "Cloud, biometrics & intercoms",
+  QA: "BMS panels, locks & IT support",
+};
+
 export default function StitchGlobalFootprint() {
   const [expandedCode, setExpandedCode] = useState<string | null>(null);
 
@@ -60,7 +68,7 @@ export default function StitchGlobalFootprint() {
                 onClick={() =>
                   setExpandedCode(isSelected ? null : country.code)
                 }
-                className={`group text-left rounded-[22px] p-5 transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[146px] border ${
+                className={`group text-left rounded-[22px] p-5 transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[178px] border ${
                   isSelected
                     ? "bg-[#07549E] border-[#07549E] text-white shadow-[0_14px_34px_rgba(7,84,158,0.24)] -translate-y-0.5"
                     : "bg-[#F5F7FA] border-transparent hover:bg-white hover:border-[#E3E7EE] hover:shadow-[0_10px_26px_rgba(17,19,21,0.06)] text-[#111315]"
@@ -120,6 +128,13 @@ export default function StitchGlobalFootprint() {
                     />
                     <span>{country.status}</span>
                   </div>
+                  <p
+                    className={`text-[12px] leading-[1.45] mt-2.5 ${
+                      isSelected ? "text-white/80" : "text-[#525866]"
+                    }`}
+                  >
+                    {shortSummary[country.code]}
+                  </p>
                 </div>
               </button>
             );

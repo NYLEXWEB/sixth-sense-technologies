@@ -10,7 +10,33 @@ const easeCurve = [0.22, 1, 0.36, 1] as const;
 
 export default function StitchFloatingActions() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const heroEl = document.getElementById("home");
+    if (!heroEl) {
+      // On inner pages without a hero section, show right away
+      const frame = requestAnimationFrame(() => setIsVisible(true));
+      return () => cancelAnimationFrame(frame);
+    }
+
+    const updateVisibility = () => {
+      const rect = heroEl.getBoundingClientRect();
+      // Reveal once the user has scrolled past most of the hero section
+      const show = rect.bottom <= 160;
+      setIsVisible(show);
+      if (!show) setMenuOpen(false);
+    };
+
+    updateVisibility();
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    window.addEventListener("resize", updateVisibility);
+    return () => {
+      window.removeEventListener("scroll", updateVisibility);
+      window.removeEventListener("resize", updateVisibility);
+    };
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -34,10 +60,16 @@ export default function StitchFloatingActions() {
   }, [menuOpen]);
 
   return (
-    <div
-      ref={containerRef}
-      className="fixed bottom-5 right-5 md:bottom-6 md:right-6 z-40 flex flex-col items-end gap-3"
-    >
+    <AnimatePresence>
+      {isVisible && (
+        <motion.div
+          ref={containerRef}
+          initial={{ opacity: 0, y: 16, scale: 0.92 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 16, scale: 0.92 }}
+          transition={{ duration: 0.22, ease: easeCurve }}
+          className="fixed bottom-5 right-5 md:bottom-6 md:right-6 z-40 flex flex-col items-end gap-3"
+        >
       {/* Clean WhatsApp Region Chooser Popover */}
       <AnimatePresence>
         {menuOpen && (
@@ -125,6 +157,8 @@ export default function StitchFloatingActions() {
       >
         <Phone className="w-5.5 h-5.5 md:w-6 md:h-6" />
       </a>
-    </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

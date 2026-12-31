@@ -130,14 +130,17 @@ export default function StitchGoogleReviews() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="bg-[#F5F7FA] rounded-[24px] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-              <div className="flex items-center gap-4">
-                <div className="w-13 h-13 rounded-[18px] bg-white border border-[#E3E7EE] flex items-center justify-center shrink-0">
+            <div className="relative overflow-hidden bg-[#0B1220] border border-white/10 shadow-[0_20px_50px_rgba(11,18,32,0.24)] rounded-[24px] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              {/* Subtle ambient brand glow */}
+              <div className="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-[#07549E]/35 blur-2xl" />
+
+              <div className="relative z-10 flex items-center gap-4">
+                <div className="w-13 h-13 rounded-[18px] bg-white flex items-center justify-center shrink-0 shadow-sm">
                   <GoogleIcon className="w-7 h-7" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[28px] font-semibold tracking-[-0.03em] text-[#111315] leading-none tabular-nums-clean">
+                    <span className="text-[28px] font-semibold tracking-[-0.03em] text-white leading-none tabular-nums-clean">
                       {data.rating.toFixed(1)}
                     </span>
                     <div className="flex items-center gap-0.5">
@@ -149,7 +152,7 @@ export default function StitchGoogleReviews() {
                       ))}
                     </div>
                   </div>
-                  <p className="text-[13px] text-[#525866] mt-1 tabular-nums-clean">
+                  <p className="text-[13px] text-slate-300 mt-1 tabular-nums-clean">
                     Based on {data.user_ratings_total} Google Reviews
                   </p>
                 </div>
@@ -159,7 +162,7 @@ export default function StitchGoogleReviews() {
                 href={GOOGLE_REVIEWS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="stitch-btn-primary inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full text-[13px] font-semibold shrink-0"
+                className="relative z-10 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-[#07549E] hover:bg-[#0967C2] text-white text-[13px] font-semibold shrink-0 shadow-[0_8px_22px_rgba(7,84,158,0.4)] hover:scale-[1.02] active:scale-[0.98] transition-all"
               >
                 <span>Write a Review</span>
                 <ArrowUpRight className="w-4 h-4" />

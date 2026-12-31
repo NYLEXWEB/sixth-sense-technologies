@@ -70,8 +70,11 @@ const processSteps = [
 export default function StitchHome() {
   return (
     <main className="flex-1 w-full bg-white">
-      {/* 1. HERO SECTION — Full-bleed editorial background */}
-      <section className="relative w-full min-h-[620px] sm:min-h-[680px] lg:min-h-[760px] flex flex-col justify-between overflow-hidden bg-white">
+      {/* 1. HERO SECTION — Fits cleanly in a single viewport screen */}
+      <section
+        id="home"
+        className="relative w-full min-h-[600px] lg:h-[100svh] lg:max-h-[900px] flex flex-col justify-between overflow-hidden bg-white"
+      >
         {/* Full-bleed Hero Background Photography */}
         <div className="absolute inset-0 z-0 pointer-events-none select-none">
           <Image
@@ -99,7 +102,7 @@ export default function StitchHome() {
           />
           {/* Subtle seamless white bottom transition into next section */}
           <div
-            className="absolute inset-x-0 bottom-0 h-24"
+            className="absolute inset-x-0 bottom-0 h-20"
             style={{
               background:
                 "linear-gradient(to top, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%)",
@@ -108,52 +111,55 @@ export default function StitchHome() {
         </div>
 
         {/* Hero Foreground Content */}
-        <div className="relative z-10 max-w-[1220px] w-full mx-auto px-5 md:px-8 pt-32 md:pt-40 lg:pt-44 pb-10 md:pb-12 flex-1 flex flex-col justify-between gap-12">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: easeCurve }}
-            className="max-w-[600px]"
-          >
-            <div className="glass-pill-overlay inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[12px] font-medium text-[#111315] mb-6">
-              <span className="w-2 h-2 rounded-full bg-[#EBBC02] shrink-0" />
-              <span>Thiruvananthapuram &amp; GCC · Senixglobal</span>
-            </div>
+        <div className="relative z-10 max-w-[1220px] w-full mx-auto px-5 md:px-8 pt-28 md:pt-32 pb-8 md:pb-10 flex-1 flex flex-col justify-between gap-8">
+          <div className="flex-1 flex items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: easeCurve }}
+              className="max-w-[560px]"
+            >
+              <div className="glass-pill-overlay inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[12px] font-medium text-[#111315] mb-5">
+                <span className="w-2 h-2 rounded-full bg-[#EBBC02] shrink-0" />
+                <span>Thiruvananthapuram &amp; GCC · Senixglobal</span>
+              </div>
 
-            <h1 className="text-[34px] leading-[1.1] sm:text-[46px] lg:text-[56px] lg:leading-[1.06] font-semibold tracking-[-0.03em] text-[#111315]">
-              Intelligent security &amp; automation, engineered for modern spaces.
-            </h1>
+              <h1 className="text-[36px] leading-[1.08] sm:text-[50px] lg:text-[62px] lg:leading-[1.04] font-semibold tracking-[-0.03em] text-[#111315]">
+                Smart security for modern spaces.
+              </h1>
 
-            <p className="mt-5 text-[15px] md:text-[17px] leading-[1.6] text-[#3B4252] max-w-[520px]">
-              Trusted surveillance, gate automation, Smart Door Locks, and enterprise IT infrastructure—designed and installed with 15 years of field precision.
-            </p>
+              <p className="mt-4 text-[15px] md:text-[17px] leading-[1.6] text-[#3B4252] max-w-[480px]">
+                CCTV, gate automation, Smart Door Locks, and IT infrastructure—installed with 15 years of field precision.
+              </p>
 
-            {/* Primary Pill CTAs */}
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link
-                href="#contact"
-                className="stitch-btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-full text-[13px] md:text-[14px] font-semibold"
-              >
-                <span>Book Free Site Visit</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <a
-                href={BUSINESS_INFO.indiaPhone.telHref}
-                className="glass-pill-overlay inline-flex items-center gap-2 px-6 py-3 rounded-full text-[13px] md:text-[14px] font-medium text-[#111315] hover:bg-white transition-colors"
-              >
-                <Phone className="w-4 h-4 text-[#07549E]" />
-                <span>Call Now (India)</span>
-              </a>
-              <a
-                href={BUSINESS_INFO.indiaPhone.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="glass-pill-overlay inline-flex items-center gap-2 px-6 py-3 rounded-full text-[13px] md:text-[14px] font-medium text-[#111315] hover:bg-white transition-colors"
-              >
-                <span>WhatsApp Us</span>
-              </a>
-            </div>
-          </motion.div>
+              {/* Primary Pill CTAs */}
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <Link
+                  href="#contact"
+                  className="stitch-btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-full text-[13px] md:text-[14px] font-semibold"
+                >
+                  <span>Book Free Site Visit</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <a
+                  href={BUSINESS_INFO.indiaPhone.telHref}
+                  className="glass-pill-overlay inline-flex items-center gap-2 px-5 py-3 rounded-full text-[13px] md:text-[14px] font-medium text-[#111315] hover:bg-white transition-colors"
+                >
+                  <Phone className="w-4 h-4 text-[#07549E]" />
+                  <span>Call Now</span>
+                </a>
+                <a
+                  href={BUSINESS_INFO.indiaPhone.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-[13px] md:text-[14px] font-semibold transition-colors"
+                >
+                  <FaWhatsapp className="w-4.5 h-4.5 shrink-0" />
+                  <span>WhatsApp Us</span>
+                </a>
+              </div>
+            </motion.div>
+          </div>
 
           {/* Desktop Bottom Glass Trust Pills */}
           <motion.div
@@ -574,7 +580,7 @@ export default function StitchHome() {
                     href={BUSINESS_INFO.gulfWhatsApp.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="tabular-nums-clean inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-[13px] font-semibold shadow-[0_10px_28px_rgba(37,211,102,0.32)] hover:scale-[1.02] active:scale-[0.98] transition-all"
+                    className="tabular-nums-clean inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-[13px] font-semibold hover:scale-[1.02] active:scale-[0.98] transition-all"
                   >
                     <FaWhatsapp className="w-4.5 h-4.5 shrink-0" />
                     <span>
