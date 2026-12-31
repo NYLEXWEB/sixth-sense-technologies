@@ -1,22 +1,7 @@
 import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import TrustSection from "@/components/TrustSection";
-import Services from "@/components/Services";
-import SoftwareSolutions from "@/components/SoftwareSolutions";
-import Partners from "@/components/Partners";
-import WhyChooseUs from "@/components/WhyChooseUs";
-import Products from "@/components/Products";
-import Gallery from "@/components/Gallery";
-import Certification from "@/components/Certification";
-import GoogleReviews from "@/components/GoogleReviews";
-import About from "@/components/About";
-import InternationalPresence from "@/components/InternationalPresence";
-import Process from "@/components/Process";
-import FAQ from "@/components/FAQ";
-import CTA from "@/components/CTA";
-import Contact from "@/components/Contact";
+import StitchHome from "@/components/StitchHome";
 import Footer from "@/components/Footer";
-import FloatingButtons from "@/components/FloatingButtons";
+import StitchFloatingActions from "@/components/StitchFloatingActions";
 
 export default function Home() {
   // Google Structured Data Graph (JSON-LD)
@@ -501,26 +486,9 @@ export default function Home() {
 
       {/* Main Page Layout */}
       <Navbar />
-      <main className="flex-1 w-full bg-white">
-        <Hero />
-        <TrustSection />
-        <Services />
-        <SoftwareSolutions />
-        <Partners />
-        <WhyChooseUs />
-        <Products />
-        <Gallery />
-        <Certification />
-        <GoogleReviews />
-        <About />
-        <InternationalPresence />
-        <Process />
-        <FAQ />
-        <CTA />
-        <Contact />
-      </main>
+      <StitchHome />
       <Footer />
-      <FloatingButtons />
+      <StitchFloatingActions />
     </>
   );
 }

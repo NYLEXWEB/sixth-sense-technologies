@@ -4,6 +4,8 @@ import { useState } from "react";
 import { MapPin, Phone, Mail, Clock, Send } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { motion } from "framer-motion";
+import SocialLinks from "@/components/SocialLinks";
+import { BUSINESS_INFO } from "@/data/business";
 
 export default function Contact() {
   const [formState, setFormState] = useState({
@@ -70,8 +72,14 @@ ${clientMessage}`;
   };
 
   const servicesOptions = [
-    "CCTV Integration",
+    "CCTV Installation",
     "Gate Automation",
+    "Smart Door Lock",
+    "Video Door Phone",
+    "Home Automation",
+    "Access Control & Biometrics",
+    "IT Infrastructure",
+    "CCTV Integration",
     "CCTV Maintenance & Repair",
     "Smart WiFi Camera Setup",
     "Structured IT Networking",
@@ -94,8 +102,26 @@ ${clientMessage}`;
             Schedule a Technical Audit
           </h2>
           <p className="text-text-muted text-sm sm:text-base leading-relaxed max-w-xl font-medium">
-            Have a project or want to request a free diagnostic site visit? Send a message directly to our engineers.
+            Have a project or want to request a Free Site Visit &amp; Quotation? Send a message directly to our team or call/WhatsApp us.
           </p>
+          <div className="flex flex-wrap gap-3 mt-6">
+            <a
+              href={BUSINESS_INFO.indiaPhone.telHref}
+              className="font-contact inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary hover:bg-primary-hover text-white text-xs font-bold transition-all shadow-sm"
+            >
+              <Phone className="w-3.5 h-3.5 fill-current shrink-0" />
+              Call Now
+            </a>
+            <a
+              href={BUSINESS_INFO.indiaPhone.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-contact inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-success-green hover:bg-[#15803d] text-white text-xs font-bold transition-all shadow-sm"
+            >
+              <FaWhatsapp className="w-4 h-4 shrink-0" />
+              WhatsApp Us
+            </a>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -108,10 +134,14 @@ ${clientMessage}`;
                   <MapPin className="w-4.5 h-4.5" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-extrabold text-text-dark uppercase tracking-wider mb-1 font-mono">India Office (Operating Division)</h4>
-                  <p className="text-xs text-text-muted leading-relaxed font-medium">
-                    Sixth Sense Technologies, Pulimoodu Jn,<br />
-                    Thiruvananthapuram, Kerala - 695001
+                  <h4 className="text-xs font-extrabold text-text-dark uppercase tracking-wider mb-1 font-mono">
+                    {BUSINESS_INFO.name}
+                  </h4>
+                  <p className="font-contact text-xs text-text-muted leading-relaxed font-medium">
+                    Gandari Amman Kovil Road,<br />
+                    Statue, Pulimood,<br />
+                    Thiruvananthapuram,<br />
+                    Kerala – 695001.
                   </p>
                 </div>
               </div>
@@ -180,7 +210,7 @@ ${clientMessage}`;
                       +966 51 071 6234
                     </a>
                     <span className="contact-pill-wa inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold leading-none">
-                      WhatsApp only
+                      WhatsApp Only
                     </span>
                   </div>
                 </div>
@@ -203,12 +233,18 @@ ${clientMessage}`;
                   <Clock className="w-4.5 h-4.5" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-extrabold text-text-dark uppercase tracking-wider mb-1 font-mono">Operating Hours</h4>
-                  <p className="text-xs text-text-muted leading-relaxed font-medium">
-                    Monday – Saturday: 9:00 AM – 6:30 PM<br />
-                    Sunday: Closed
+                  <h4 className="text-xs font-extrabold text-text-dark uppercase tracking-wider mb-1 font-mono">Working Hours</h4>
+                  <p className="font-contact text-xs text-text-muted leading-relaxed font-medium">
+                    {BUSINESS_INFO.workingHours}
                   </p>
                 </div>
+              </div>
+
+              <div className="border-t border-border-light/60 pt-5 space-y-3">
+                <h4 className="text-xs font-extrabold text-text-dark uppercase tracking-wider font-mono">
+                  Follow Us
+                </h4>
+                <SocialLinks showLabels />
               </div>
             </div>
 

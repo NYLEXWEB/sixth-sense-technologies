@@ -78,7 +78,7 @@ export default function FloatingButtons() {
 
         {/* Instagram Link */}
         <a
-          href="https://instagram.com/sixthsensetechnologies"
+          href="https://www.instagram.com/sixthsensetechnologies/"
           target="_blank"
           rel="noopener noreferrer"
           className="w-12 h-12 rounded-full bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] text-white flex items-center justify-center shadow-lg hover:scale-105 transition-transform cursor-pointer"
@@ -177,7 +177,7 @@ export default function FloatingButtons() {
           Call India
         </a>
         <a
-          href="https://instagram.com/sixthsensetechnologies"
+          href="https://www.instagram.com/sixthsensetechnologies/"
           target="_blank"
           rel="noopener noreferrer"
           className="flex-1 flex items-center justify-center gap-1.5 py-3 rounded-xl bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] text-white text-[11px] font-bold transition-colors shadow-sm cursor-pointer"

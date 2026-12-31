@@ -69,16 +69,16 @@ export default function WhyChooseUs() {
           {/* Metric Dashboard block */}
           <div className="grid grid-cols-3 gap-4 border-t border-border-light/75 pt-8">
             <div>
-              <span className="text-2xl sm:text-3xl font-black text-text-dark tracking-tight block">500+</span>
-              <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider font-mono">PROJECTS</span>
+              <span className="font-contact text-2xl sm:text-3xl font-black text-text-dark tracking-tight block">15 Yrs</span>
+              <span className="font-contact text-[10px] font-bold text-text-muted uppercase tracking-wider">EXPERIENCE</span>
             </div>
             <div>
-              <span className="text-2xl sm:text-3xl font-black text-text-dark tracking-tight block">24/7</span>
-              <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider font-mono">SUPPORT</span>
+              <span className="font-contact text-2xl sm:text-3xl font-black text-text-dark tracking-tight block">1000+</span>
+              <span className="font-contact text-[10px] font-bold text-text-muted uppercase tracking-wider">CUSTOMERS</span>
             </div>
             <div>
-              <span className="text-2xl sm:text-3xl font-black text-text-dark tracking-tight block">100%</span>
-              <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider font-mono">WARRANTY</span>
+              <span className="font-contact text-2xl sm:text-3xl font-black text-text-dark tracking-tight block">5.0 ★</span>
+              <span className="font-contact text-[10px] font-bold text-text-muted uppercase tracking-wider">98 REVIEWS</span>
             </div>
           </div>
         </div>

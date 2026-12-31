@@ -1,207 +1,388 @@
 "use client";
 
-import { useState } from "react";
-import { Menu, X, Phone, HelpCircle, ChevronDown } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { Menu, X, Phone, ChevronDown, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { faqList } from "@/data/faq";
+import { BUSINESS_INFO } from "@/data/business";
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
-  const [showFaqModal, setShowFaqModal] = useState(false);
-  const [activeModalFaqIdx, setActiveModalFaqIdx] = useState<number | null>(null);
+  const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [openedByClick, setOpenedByClick] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const navItems = [
-    { name: "Home", href: "#home" },
-    { name: "Services", href: "#services" },
-    { name: "Products", href: "#products" },
-    { name: "Industries", href: "#industries" },
-    { name: "About Us", href: "#about" },
-    { name: "Gallery", href: "#gallery" },
-    { name: "FAQ", href: "#faq" },
-    { name: "Contact", href: "#contact" },
-  ];
+  const openServicesHover = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setIsServicesOpen(true);
+  };
+
+  const closeServicesHover = () => {
+    if (openedByClick) return;
+    closeTimerRef.current = setTimeout(() => {
+      setIsServicesOpen(false);
+    }, 160);
+  };
+
+  const handleServicesClick = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    if (isServicesOpen && openedByClick) {
+      setIsServicesOpen(false);
+      setOpenedByClick(false);
+    } else {
+      setIsServicesOpen(true);
+      setOpenedByClick(true);
+    }
+  };
+
+  const closeServices = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setIsServicesOpen(false);
+    setOpenedByClick(false);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    };
+  }, []);
+
+  const isServiceRoute = BUSINESS_INFO.serviceRoutes.some(
+    (route) => route.href === pathname
+  );
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsServicesOpen(false);
+        setOpenedByClick(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsServicesOpen(false);
+        setOpenedByClick(false);
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
 
   return (
     <>
-      <header className="absolute top-6 left-0 right-0 z-50 flex justify-center px-4">
+      <header className="fixed top-4 md:top-5 left-0 right-0 z-50 flex justify-center px-4 md:px-6 pointer-events-none">
         <nav
-          className="w-full max-w-7xl rounded-full px-6 py-4 flex items-center justify-between transition-all duration-300 bg-transparent border border-transparent shadow-none"
+          className={`pointer-events-auto w-full max-w-[1220px] rounded-full px-3.5 md:px-5 py-2 md:py-2.5 flex items-center justify-between gap-4 transition-all duration-300 ${
+            scrolled
+              ? "glass-capsule bg-white/95"
+              : "glass-capsule"
+          }`}
         >
-          {/* Logo Brand */}
-          <a href="#home" className="flex items-center gap-2 group">
-            <div className="relative w-8 h-8 flex items-center justify-center">
-              {/* interlocking blue 'S' logo SVG */}
-              <svg
-                viewBox="0 0 100 100"
-                className="w-full h-full fill-none stroke-primary stroke-[16] stroke-round transition-transform group-hover:scale-105"
-                style={{ strokeLinejoin: "round", strokeLinecap: "round" }}
-              >
-                {/* Upper curve of the 'S' */}
-                <path d="M 75,28 C 75,12 25,12 25,32 C 25,52 75,48 75,68 C 75,88 25,88 25,72" />
-              </svg>
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-bold tracking-tight text-text-dark block leading-none uppercase">
-                  SENIXGLOBAL
-                </span>
-                <span className="text-[8px] font-mono font-extrabold bg-primary/10 border border-primary/25 text-primary px-1.5 py-0.5 rounded-full uppercase leading-none tracking-wide">
-                  Sixth Sense India
-                </span>
-              </div>
-              <span className="text-[7px] font-extrabold tracking-widest text-text-muted block mt-1 font-mono uppercase">
-                GLOBAL TECHNOLOGY &amp; SECURITY SYSTEMS
-              </span>
-            </div>
-          </a>
+          {/* Official Full Logo */}
+          <Link
+            href="/"
+            className="flex items-center shrink-0 pl-1.5"
+            aria-label="Sixth Sense Technologies Home"
+          >
+            <Image
+              src="/stitch/logo-full.png"
+              alt="Sixth Sense Technologies"
+              width={180}
+              height={52}
+              priority
+              className="h-8 md:h-[38px] w-auto object-contain"
+            />
+          </Link>
 
-          {/* Desktop Nav Items */}
-          <div className="hidden md:flex items-center gap-7">
-            {navItems.map((item) => {
-              const isActive = item.name === "Home";
-              return (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  className={`text-xs font-semibold relative py-1 transition-all ${
-                    isActive ? "text-primary font-bold" : "text-text-muted hover:text-text-dark"
+          {/* Desktop Center Navigation */}
+          <div className="hidden lg:flex items-center gap-1">
+            {/* Services Dropdown */}
+            <div
+              ref={dropdownRef}
+              className="relative"
+              onMouseEnter={openServicesHover}
+              onMouseLeave={closeServicesHover}
+            >
+              <button
+                type="button"
+                onClick={handleServicesClick}
+                aria-expanded={isServicesOpen}
+                aria-haspopup="menu"
+                className={`inline-flex items-center gap-1 px-3.5 py-2 rounded-full text-[13px] font-medium transition-colors cursor-pointer ${
+                  isServiceRoute
+                    ? "bg-[#EAF2FF] text-[#07549E]"
+                    : "text-[#111315] hover:bg-[#F5F7FA]"
+                }`}
+              >
+                <span>Services</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    isServicesOpen ? "rotate-180 text-[#07549E]" : "text-[#525866]"
                   }`}
-                >
-                  {item.name}
-                  {isActive && (
-                    <span className="absolute bottom-[-2px] left-0 right-0 h-0.5 bg-primary rounded-full" />
-                  )}
-                </a>
-              );
-            })}
+                />
+              </button>
+
+              <AnimatePresence>
+                {isServicesOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                    transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                    role="menu"
+                    className="absolute left-0 top-full pt-3 w-[340px] z-50"
+                  >
+                    <div className="bg-white/95 backdrop-blur-xl border border-[#E3E7EE] rounded-[22px] shadow-[0_20px_50px_rgba(17,19,21,0.12)] p-2">
+                      <div className="px-3 py-2 flex items-center justify-between">
+                        <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#868E9C]">
+                          Seven Services
+                        </span>
+                        <Link
+                          href="/#services"
+                          onClick={closeServices}
+                          className="text-[11px] font-semibold text-[#07549E] hover:underline"
+                        >
+                          All Services
+                        </Link>
+                      </div>
+                      <div className="space-y-0.5">
+                        {BUSINESS_INFO.serviceRoutes.map((service) => {
+                          const isCurrent = pathname === service.href;
+                          return (
+                            <Link
+                              key={service.href}
+                              href={service.href}
+                              role="menuitem"
+                              onClick={closeServices}
+                              className={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl transition-colors group ${
+                                isCurrent
+                                  ? "bg-[#EAF2FF] text-[#07549E]"
+                                  : "hover:bg-[#F5F7FA] text-[#111315]"
+                              }`}
+                            >
+                              <div className="min-w-0">
+                                <div className="text-[13px] font-semibold leading-tight truncate">
+                                  {service.name}
+                                </div>
+                                <div className="text-[11px] text-[#525866] mt-0.5 truncate">
+                                  {service.pricing}
+                                </div>
+                              </div>
+                              <ArrowUpRight className="w-4 h-4 text-[#868E9C] group-hover:text-[#07549E] transition-colors shrink-0" />
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            <Link
+              href="/#process"
+              className="px-3.5 py-2 rounded-full text-[13px] font-medium text-[#111315] hover:bg-[#F5F7FA] transition-colors"
+            >
+              Process
+            </Link>
+            <Link
+              href="/#gallery"
+              className="px-3.5 py-2 rounded-full text-[13px] font-medium text-[#111315] hover:bg-[#F5F7FA] transition-colors"
+            >
+              Gallery
+            </Link>
+            <Link
+              href="/#countries"
+              className="px-3.5 py-2 rounded-full text-[13px] font-medium text-[#111315] hover:bg-[#F5F7FA] transition-colors"
+            >
+              Global
+            </Link>
+            <Link
+              href="/contact"
+              className={`px-3.5 py-2 rounded-full text-[13px] font-medium transition-colors ${
+                pathname === "/contact"
+                  ? "bg-[#EAF2FF] text-[#07549E]"
+                  : "text-[#111315] hover:bg-[#F5F7FA]"
+              }`}
+            >
+              Contact
+            </Link>
           </div>
 
-          {/* CTA (Desktop) */}
-          <div className="hidden md:flex items-center gap-4">
+          {/* Desktop Right Pills */}
+          <div className="hidden md:flex items-center gap-2 shrink-0">
             <a
-              href="tel:+919747168484"
-              className="flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-primary hover:bg-primary-hover text-white text-[11px] font-bold transition-all shadow-sm hover:shadow hover:scale-[1.02]"
+              href={BUSINESS_INFO.indiaPhone.telHref}
+              className="stitch-btn-secondary tabular-nums-clean inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-medium"
             >
-              <Phone className="w-3.5 h-3.5 fill-current" />
+              <Phone className="w-3.5 h-3.5 text-[#07549E]" />
+              {BUSINESS_INFO.indiaPhone.display}
+            </a>
+            <Link
+              href="/contact"
+              className="stitch-btn-primary inline-flex items-center justify-center px-5 py-2 rounded-full text-[13px] font-semibold"
+            >
+              Free Site Visit
+            </Link>
+          </div>
+
+          {/* Mobile Right Controls */}
+          <div className="flex md:hidden items-center gap-2 shrink-0">
+            <a
+              href={BUSINESS_INFO.indiaPhone.telHref}
+              className="stitch-btn-primary inline-flex items-center justify-center px-4 py-2 rounded-full text-[12px] font-semibold"
+            >
               Call Now
             </a>
-          </div>
-
-          {/* Mobile Theme Toggle & Menu Toggle Wrapper */}
-          <div className="flex items-center gap-2.5 md:hidden">
             <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="p-1.5 rounded-full text-text-dark hover:bg-secondary-bg transition-colors"
+              type="button"
+              onClick={() => setIsOpen((prev) => !prev)}
               aria-label="Toggle menu"
+              aria-expanded={isOpen}
+              className="w-9 h-9 rounded-full bg-[#F5F7FA] hover:bg-[#ECEFF4] flex items-center justify-center text-[#111315] transition-colors cursor-pointer"
             >
-              {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {isOpen ? <X className="w-4.5 h-4.5" /> : <Menu className="w-4.5 h-4.5" />}
             </button>
           </div>
         </nav>
       </header>
 
-      {/* Mobile Nav Drawer */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.98 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed inset-x-4 top-[84px] z-50 bg-white border border-border-light rounded-3xl p-6 shadow-xl md:hidden"
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-x-4 top-[76px] z-50 bg-white/98 backdrop-blur-xl border border-[#E3E7EE] rounded-[24px] p-5 shadow-[0_24px_60px_rgba(17,19,21,0.14)] md:hidden max-h-[calc(100vh-100px)] overflow-y-auto"
           >
-            <div className="flex flex-col gap-4">
-              {navItems.map((item) => {
-                const isFaq = item.name === "FAQ";
-                return (
-                  <button
-                    key={item.name}
-                    onClick={() => {
-                      setIsOpen(false);
-                      if (isFaq) {
-                        setShowFaqModal(true);
-                      } else {
-                        // Scroll to element manually
-                        const el = document.querySelector(item.href);
-                        if (el) {
-                          el.scrollIntoView({ behavior: "smooth" });
-                        }
-                      }
-                    }}
-                    className="text-sm font-semibold text-text-dark hover:text-primary transition-colors py-2 border-b border-border-light/55 last:border-0 text-left w-full cursor-pointer"
-                  >
-                    {item.name}
-                  </button>
-                );
-              })}
-              <a
-                href="tel:+919747168484"
+            <div className="flex flex-col">
+              <div className="border-b border-[#ECEFF4] pb-2">
+                <button
+                  type="button"
+                  onClick={() => setIsMobileServicesOpen((prev) => !prev)}
+                  className="flex items-center justify-between w-full py-2.5 text-[15px] font-semibold text-[#111315] cursor-pointer"
+                >
+                  <span>Services</span>
+                  <ChevronDown
+                    className={`w-4 h-4 text-[#525866] transition-transform duration-200 ${
+                      isMobileServicesOpen ? "rotate-180 text-[#07549E]" : ""
+                    }`}
+                  />
+                </button>
+                <AnimatePresence initial={false}>
+                  {isMobileServicesOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="space-y-1 pt-1 pb-2">
+                        {BUSINESS_INFO.serviceRoutes.map((service) => (
+                          <Link
+                            key={service.href}
+                            href={service.href}
+                            onClick={() => setIsOpen(false)}
+                            className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] transition-colors ${
+                              pathname === service.href
+                                ? "bg-[#EAF2FF] text-[#07549E] font-semibold"
+                                : "bg-[#F5F7FA] text-[#111315] font-medium"
+                            }`}
+                          >
+                            <span>{service.name}</span>
+                            <ArrowUpRight className="w-3.5 h-3.5 text-[#07549E] shrink-0" />
+                          </Link>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              <Link
+                href="/#process"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-primary hover:bg-primary-hover text-white text-xs font-bold transition-colors mt-2 shadow-md"
+                className="py-3 text-[15px] font-medium text-[#111315] border-b border-[#ECEFF4]"
               >
-                <Phone className="w-4 h-4 fill-current" />
-                Call Now
-              </a>
+                Process
+              </Link>
+              <Link
+                href="/#gallery"
+                onClick={() => setIsOpen(false)}
+                className="py-3 text-[15px] font-medium text-[#111315] border-b border-[#ECEFF4]"
+              >
+                Gallery
+              </Link>
+              <Link
+                href="/#countries"
+                onClick={() => setIsOpen(false)}
+                className="py-3 text-[15px] font-medium text-[#111315] border-b border-[#ECEFF4]"
+              >
+                Global
+              </Link>
+              <Link
+                href="/contact"
+                onClick={() => setIsOpen(false)}
+                className="py-3 text-[15px] font-medium text-[#111315]"
+              >
+                Contact
+              </Link>
+
+              <div className="mt-4 pt-3 border-t border-[#ECEFF4] space-y-2">
+                <a
+                  href={BUSINESS_INFO.indiaPhone.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsOpen(false)}
+                  className="stitch-btn-secondary w-full inline-flex items-center justify-center py-2.5 rounded-full text-[13px] font-semibold"
+                >
+                  WhatsApp Us (India)
+                </a>
+                <a
+                  href={BUSINESS_INFO.gulfWhatsApp.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsOpen(false)}
+                  className="w-full inline-flex items-center justify-center py-2.5 rounded-full bg-[#F5F7FA] text-[#111315] text-[12px] font-medium"
+                >
+                  Gulf / Saudi · WhatsApp Only
+                </a>
+              </div>
             </div>
           </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Mobile FAQ Overlay Modal */}
-      <AnimatePresence>
-        {showFaqModal && (
-          <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-            <motion.div
-              initial={{ opacity: 0, y: 100 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 100 }}
-              transition={{ type: "spring", damping: 25, stiffness: 250 }}
-              className="bg-white border border-slate-200 rounded-[32px] w-full max-w-xl max-h-[80vh] overflow-y-auto p-6 shadow-2xl relative scrollbar-none"
-            >
-              {/* Header */}
-              <div className="flex justify-between items-center pb-4 border-b border-slate-100 mb-6 sticky top-0 bg-white z-10">
-                <div className="flex items-center gap-2 text-primary font-bold">
-                  <HelpCircle className="w-5 h-5 text-primary" />
-                  <span className="text-sm md:text-base font-black text-slate-900">Frequently Asked Questions</span>
-                </div>
-                <button
-                  onClick={() => setShowFaqModal(false)}
-                  className="w-8 h-8 rounded-full bg-slate-50 border border-slate-200/50 flex items-center justify-center text-slate-500 hover:bg-slate-100 cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              {/* FAQ Accordions List */}
-              <div className="space-y-3.5">
-                {faqList.map((faq, idx) => {
-                  const isLocalOpen = activeModalFaqIdx === idx;
-                  return (
-                    <div
-                      key={idx}
-                      className="bg-slate-50/50 border border-slate-200/40 rounded-2xl overflow-hidden"
-                    >
-                      <button
-                        onClick={() => setActiveModalFaqIdx(isLocalOpen ? null : idx)}
-                        className="w-full flex items-center justify-between p-4 text-left hover:bg-slate-50 transition-colors cursor-pointer"
-                      >
-                        <span className="text-xs font-bold text-slate-800 pr-3">
-                          {faq.question}
-                        </span>
-                        <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform duration-200 shrink-0 ${isLocalOpen ? "rotate-180 text-primary" : ""}`} />
-                      </button>
-
-                      {isLocalOpen && (
-                        <div className="px-4 pb-4 pt-1.5 border-t border-slate-200/20 text-xs text-slate-500 leading-relaxed font-semibold bg-white">
-                          {faq.answer}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </motion.div>
-          </div>
         )}
       </AnimatePresence>
     </>

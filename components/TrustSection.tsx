@@ -1,28 +1,28 @@
 "use client";
 
-import { Award, Star, ShieldCheck, CheckCircle2, Globe, Users } from "lucide-react";
+import { Award, Star, ShieldCheck, Globe, Users } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function TrustSection() {
   const trustBadges = [
     {
       icon: Award,
-      title: "Certified Partner",
-      subtitle: "OFFICIAL HIKVISION SUPPLY",
+      title: "15 Years Experience",
+      subtitle: "PROVEN INDUSTRY RECORD",
       color: "from-blue-500/10 to-indigo-500/5",
       iconColor: "text-blue-600",
     },
     {
-      icon: Globe,
-      title: "International Partner",
-      subtitle: "INDIA & MIDDLE EAST",
+      icon: Users,
+      title: "1000+ Customers",
+      subtitle: "HOMES & BUSINESSES",
       color: "from-purple-500/10 to-pink-500/5",
       iconColor: "text-purple-600",
     },
     {
-      icon: Users,
-      title: "Professional Engineers",
-      subtitle: "CERTIFIED FIELD DIAGNOSTICS",
+      icon: Star,
+      title: "5.0 Google Rating",
+      subtitle: "98 GOOGLE REVIEWS",
       color: "from-amber-500/10 to-orange-500/5",
       iconColor: "text-amber-600",
     },
@@ -34,9 +34,9 @@ export default function TrustSection() {
       iconColor: "text-emerald-600",
     },
     {
-      icon: CheckCircle2,
-      title: "Enterprise Ready",
-      subtitle: "SCALABLE SYSTEMS STACK",
+      icon: Globe,
+      title: "Global Presence",
+      subtitle: "INDIA & MIDDLE EAST",
       color: "from-cyan-500/10 to-blue-500/5",
       iconColor: "text-cyan-600",
     },
@@ -75,8 +75,8 @@ export default function TrustSection() {
                     Google Reviews
                   </h3>
                 </div>
-                <p className="text-[11px] text-slate-500 font-semibold leading-relaxed">
-                  Verified by 97+ residential &amp; commercial clients.
+                <p className="text-[11px] text-slate-500 font-semibold leading-relaxed font-contact">
+                  5.0 rating based on 98 Google Reviews.
                 </p>
               </div>
             </div>

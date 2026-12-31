@@ -1,497 +1,209 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #0F6CBD;
-  --color-primary-hover: #0c59a0;
-  --color-secondary-bg: #F8F9FB;
-  --color-text-dark: #111827;
-  --color-text-muted: #6B7280;
-  --color-border-light: #E5E7EB;
-  --color-success-green: #16A34A;
-  
-  --shadow-premium: 0 1px 2px rgba(0, 0, 0, 0.02), 0 8px 24px rgba(0, 0, 0, 0.02);
-  --shadow-premium-hover: 0 1px 2px rgba(0, 0, 0, 0.02), 0 20px 40px rgba(0, 0, 0, 0.04);
+  --color-primary: #07549E;
+  --color-primary-hover: #054482;
+  --color-primary-container: #EAF2FF;
+  --color-on-primary-container: #002247;
+  --color-accent: #EBBC02;
+  --color-accent-container: #FFF3CC;
+  --color-surface: #FFFFFF;
+  --color-surface-low: #F5F7FA;
+  --color-surface-container: #ECEFF4;
+  --color-surface-high: #E2E6EE;
+  --color-ink: #111315;
+  --color-ink-muted: #525866;
+  --color-ink-subtle: #868E9C;
+  --color-hairline: #E3E7EE;
+  --color-success: #137333;
 
-  --font-sans: var(--font-cormorant), Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-mono: var(--font-geist-mono), monospace;
-  --font-display: var(--font-cormorant), Georgia, Cambria, "Times New Roman", Times, serif;
+  /* Compatibility aliases for any preserved components */
+  --color-secondary-bg: #F5F7FA;
+  --color-text-dark: #111315;
+  --color-text-muted: #525866;
+  --color-border-light: #E3E7EE;
+  --color-success-green: #137333;
 
-  --animate-pulse-glow: pulse-glow 3s infinite ease-in-out;
-  --animate-pulse-glow-slow: pulse-glow-slow 4.5s infinite ease-in-out;
-  --animate-marquee: marquee 45s linear infinite;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  @keyframes pulse-glow {
-    0%, 100% { transform: scale(1); opacity: 0.55; }
-    50% { transform: scale(1.06); opacity: 0.85; }
-  }
-  @keyframes pulse-glow-slow {
-    0%, 100% { transform: scale(1); opacity: 0.4; }
-    50% { transform: scale(1.03); opacity: 0.7; }
-  }
-  @keyframes marquee {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
+  --shadow-glass: 0 8px 30px rgba(17, 19, 21, 0.06);
+  --shadow-pill: 0 2px 10px rgba(17, 19, 21, 0.04);
+  --shadow-stage: 0 18px 50px rgba(17, 19, 21, 0.08);
 }
 
 :root {
   --background: #ffffff;
-  --foreground: #111827;
-  --font-inter: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-cormorant: 'Cormorant Garamond', Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-geist-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --foreground: #111315;
+  --font-inter: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-geist-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 html {
-  scroll-behavior: smooth !important;
-  scroll-padding-top: 90px !important;
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
+  background-color: #ffffff;
+  color: #111315;
+  font-family: var(--font-inter);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display) !important;
-  letter-spacing: -0.015em !important;
-  font-weight: 700 !important;
-  line-height: 1.15 !important;
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-inter);
+    color: #111315;
+    letter-spacing: -0.025em;
+  }
 }
 
-h3, h4 {
-  -webkit-text-stroke: 0.25px currentColor;
+.tabular-nums-clean {
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
-/* Custom Scrollbar for premium feel */
+.font-contact {
+  font-family: var(--font-inter);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Custom sleek scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f8f9fb;
+  background: #f5f7fa;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d1d5db;
-  border-radius: 3px;
+  background: #d0d7e2;
+  border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #0F6CBD;
+  background: #07549E;
 }
 
-/* Modern Background Grid Pattern - Grid Lines Removed */
-.bg-grid-pattern {
-  background-image: none !important;
+/* Frosted glass capsule styling */
+.glass-capsule {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(17, 19, 21, 0.08);
+  box-shadow: 0 8px 30px rgba(17, 19, 21, 0.06);
 }
 
-/* Micro-animations */
-@keyframes pulse-soft {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.6; transform: scale(0.95); }
-}
-.animate-pulse-soft {
-  animation: pulse-soft 2.5s infinite ease-in-out;
-}
-
-
-/* ==========================================================================
-   UNIFIED MINIMAL & AESTHETIC WHITE THEME (LIGHT THEME)
-   Clean white and soft grey backgrounds with premium typography.
-   ========================================================================== */
-
-/* Base Styles */
-body, main, section:not(#certification):not(#software), footer {
-  background-color: #ffffff !important;
-  color: #1f2937 !important;
+.glass-pill-overlay {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 6px 20px rgba(17, 19, 21, 0.12);
 }
 
-/* Headings and Important Labels */
-h1:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
-h2:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
-h3:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
-h4:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
-h5:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
-h6:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
-.text-text-dark:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
-.text-slate-900:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
-.text-slate-800:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
-.text-slate-700:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *) {
-  color: #111827 !important;
-}
-
-/* Descriptions, Body Text, and Labels */
-p:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
-span:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *):not(.service-featured-badge *):not(button span):not(a span),
-li:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
-label:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
-.text-text-muted:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
-.text-slate-600:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
-.text-slate-500:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *),
-.text-slate-400:not(#certification *):not(#software *):not(.bg-text-dark *):not(.service-dark-card *) {
-  color: #4B5563 !important;
-}
-
-/* Custom Background Grays */
-.bg-\[\#f8f9fb\] {
-  background-color: #F8F9FB !important;
-}
-.bg-\[\#f8f9fb\]\/50 {
-  background-color: rgba(248, 249, 251, 0.5) !important;
-}
-.bg-\[\#f8f9fb\]\/75 {
-  background-color: rgba(248, 249, 251, 0.75) !important;
-}
-.bg-slate-50 {
-  background-color: #F8F9FB !important;
-}
-.bg-secondary-bg {
-  background-color: #F8F9FB !important;
-}
-.bg-secondary-bg\/50 {
-  background-color: rgba(248, 249, 251, 0.5) !important;
-}
-
-/* White background tags */
-.bg-white {
-  background-color: #ffffff !important;
-}
-
-/* Card wrappers and modals */
-.rounded-3xl.bg-white, .rounded-2xl.bg-white, 
-.bg-white.border, .bg-white.border-border-light {
-  background-color: #ffffff !important;
-  border-color: #E5E7EB !important;
-  box-shadow: var(--shadow-premium) !important;
-}
-
-/* Glass wrappers */
-.bg-white\/90 {
-  background-color: rgba(255, 255, 255, 0.9) !important;
-}
-.bg-white\/95 {
-  background-color: rgba(255, 255, 255, 0.95) !important;
-}
-.bg-white\/70 {
-  background-color: rgba(255, 255, 255, 0.75) !important;
-}
-.bg-white\/60 {
-  background-color: rgba(255, 255, 255, 0.6) !important;
-}
-
-/* Bento Card Style - Light Version */
-.bento-card {
-  background: #ffffff !important;
-  border: 1px solid #E5E7EB !important;
+/* Soft Stitch bento card hover motion */
+.stitch-card {
+  background-color: #F5F7FA;
   border-radius: 24px;
-  box-shadow: var(--shadow-premium) !important;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.bento-card:hover {
-  border-color: rgba(15, 108, 189, 0.2) !important;
-  box-shadow: var(--shadow-premium-hover) !important;
+
+.stitch-card:hover {
   transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(17, 19, 21, 0.07);
 }
 
-/* Bento card details inside services/software/products */
-#services .bento-card, #software .bento-card, #products .bento-card {
-  background-color: #ffffff !important;
-  border-color: #E5E7EB !important;
-  box-shadow: var(--shadow-premium) !important;
-}
-#services .bento-card h3, #software .bento-card h3, #products .bento-card h3 {
-  color: #111827 !important;
-}
-#services .bento-card p, #software .bento-card p, #products .bento-card p {
-  color: #4B5563 !important;
+.stitch-card-img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Borders */
-.border-border-light, .border-border-light\/55, 
-.border-border-light\/50, .border-border-light\/60,
-.border-slate-200, .border-slate-200\/50, .border-slate-200\/60 {
-  border-color: #E5E7EB !important;
+.stitch-card:hover .stitch-card-img {
+  transform: scale(1.03);
 }
 
-/* Inputs and Forms */
-input, textarea, select {
-  background-color: #F8F9FB !important;
-  color: #111827 !important;
-  border-color: #E5E7EB !important;
-}
-input::placeholder, textarea::placeholder {
-  color: #9CA3AF !important;
+.stitch-btn-primary {
+  background-color: #07549E;
+  color: #ffffff;
+  transition: background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* CTA Container Override for White theme (soft clean card instead of dark slate) */
-#cta .bg-\[\#111827\], .bg-\[\#111827\] {
-  background-color: #F8F9FB !important;
-  border-color: #E5E7EB !important;
-}
-#cta h2, #cta p {
-  color: #111827 !important;
-}
-#cta .text-white\/60 {
-  color: #4B5563 !important;
-}
-#cta .bg-white\/10 {
-  background-color: rgba(15, 108, 189, 0.08) !important;
-  border-color: rgba(15, 108, 189, 0.15) !important;
-}
-#cta .text-white {
-  color: #0F6CBD !important;
+.stitch-btn-primary:hover {
+  background-color: #054482;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(7, 84, 158, 0.24);
 }
 
-/* Mobile Nav Drawer */
-.fixed.inset-x-4.top-\[84px\] {
-  background-color: #ffffff !important;
-  border-color: #E5E7EB !important;
+.stitch-btn-primary:active {
+  transform: scale(0.98);
 }
 
-/* WhatsApp Icon and Survey triggers formatting */
-.bg-success-green {
-  background-color: #16A34A !important;
-}
-.text-success-green {
-  color: #16A34A !important;
-}
-
-/* Custom CSS Selector Fixes for brackets in Tailwind compiled output */
-.bg-\[\#f8f9fb\] {
-  background-color: #F8F9FB !important;
-}
-.bg-\[\#f8f9fb\]\/50 {
-  background-color: rgba(248, 249, 251, 0.5) !important;
-}
-.bg-\[\#f8f9fb\]\/75 {
-  background-color: rgba(248, 249, 251, 0.75) !important;
-}
-.bg-\[\#111827\] {
-  background-color: #F8F9FB !important;
+.stitch-btn-secondary {
+  background-color: #FFFFFF;
+  color: #111315;
+  border: 1px solid #E3E7EE;
+  transition: background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Software Solutions Dark Section Overrides */
-#software {
-  background-color: #05070A !important;
+.stitch-btn-secondary:hover {
+  background-color: #F5F7FA;
+  border-color: #CFD6E2;
+  transform: translateY(-1px);
 }
 
-#software h2, #software h3, #software .text-white, #software .text-slate-200, #software .text-text-dark, #software li {
-  color: #ffffff !important;
+@keyframes partner-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
-#software p, #software .text-slate-400, #software .text-text-muted, #software span {
-  color: #9CA3AF !important;
+@keyframes partner-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
 }
 
-#software .bg-\[\#0C0F17\], #software .bg-white {
-  background-color: #0C0F17 !important;
-  border-color: rgba(255, 255, 255, 0.05) !important;
+.partner-marquee-left {
+  animation: partner-marquee-left 36s linear infinite;
+  will-change: transform;
 }
 
-#software .bg-primary\/10 {
-  background-color: rgba(15, 108, 189, 0.15) !important;
-  border-color: rgba(15, 108, 189, 0.2) !important;
+.partner-marquee-right {
+  animation: partner-marquee-right 36s linear infinite;
+  will-change: transform;
 }
 
-/* Fix global button and anchor span tags to inherit parent colors instead of forcing dark grey */
-button span, a span {
-  color: inherit !important;
+.partner-marquee-wrap:hover .partner-marquee-left,
+.partner-marquee-wrap:hover .partner-marquee-right {
+  animation-play-state: paused;
 }
 
-/* Scope overrides for explicitly dark containers (bg-text-dark, text-white) to preserve readability */
-.bg-text-dark h1,
-.bg-text-dark h2,
-.bg-text-dark h3,
-.bg-text-dark h4,
-.bg-text-dark h5,
-.bg-text-dark h6,
-.text-white h1,
-.text-white h2,
-.text-white h3,
-.text-white h4,
-.text-white h5,
-.text-white h6 {
-  color: #ffffff !important;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .stitch-card,
+  .stitch-card-img,
+  .stitch-btn-primary,
+  .stitch-btn-secondary {
+    transition: none !important;
+  }
+  .partner-marquee-left,
+  .partner-marquee-right {
+    animation: none !important;
+  }
 }
-
-.bg-text-dark p,
-.bg-text-dark span,
-.bg-text-dark li,
-.bg-text-dark label,
-.text-white p,
-.text-white span,
-.text-white li,
-.text-white label {
-  color: rgba(255, 255, 255, 0.8) !important;
-}
-
-/* Certification Section Overrides for dark layout and high text visibility */
-#certification {
-  background-color: #111827 !important;
-}
-
-#certification h2, #certification h3 {
-  color: #ffffff !important;
-}
-
-#certification p, #certification span, #certification li {
-  color: rgba(255, 255, 255, 0.75) !important;
-}
-
-#certification .bg-white\/5 {
-  background-color: rgba(255, 255, 255, 0.05) !important;
-  border-color: rgba(255, 255, 255, 0.1) !important;
-}
-
-#certification .bg-white\/5:hover {
-  background-color: rgba(255, 255, 255, 0.08) !important;
-}
-
-/* Crisp readable font for phone numbers, labels, and badges (overrides Cormorant old-style numerals) */
-.font-contact {
-  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-  font-variant-numeric: lining-nums tabular-nums !important;
-  letter-spacing: 0.015em !important;
-}
-
-.phone-value {
-  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-  font-variant-numeric: lining-nums tabular-nums !important;
-  letter-spacing: 0.015em !important;
-  color: #0f172a !important;
-  font-weight: 600 !important;
-}
-
-.phone-value:hover {
-  color: #0F6CBD !important;
-}
-
-.phone-value-light {
-  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-  font-variant-numeric: lining-nums tabular-nums !important;
-  letter-spacing: 0.015em !important;
-  color: #ffffff !important;
-  font-weight: 600 !important;
-}
-
-.contact-pill-primary {
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif !important;
-  background-color: rgba(15, 108, 189, 0.09) !important;
-  border: 1px solid rgba(15, 108, 189, 0.22) !important;
-  color: #0F6CBD !important;
-}
-
-.contact-pill-wa {
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif !important;
-  background-color: rgba(22, 163, 74, 0.1) !important;
-  border: 1px solid rgba(22, 163, 74, 0.26) !important;
-  color: #15803d !important;
-}
-
-/* Refined Services section & Premium Dark Featured Card (Gate Automation) */
-#services .service-card {
-  background: #ffffff !important;
-  border: 1px solid #E5E7EB !important;
-  border-radius: 24px;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03) !important;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-#services .service-card:hover {
-  border-color: rgba(15, 108, 189, 0.3) !important;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06) !important;
-  transform: translateY(-3px);
-}
-
-#services .service-card h3 {
-  color: #0f172a !important;
-}
-
-#services .service-card p {
-  color: #4b5563 !important;
-}
-
-#services .service-card-index {
-  font-family: var(--font-inter), system-ui, sans-serif !important;
-  font-variant-numeric: lining-nums tabular-nums !important;
-  background-color: rgba(255, 255, 255, 0.94) !important;
-  color: #334155 !important;
-  border: 1px solid rgba(15, 23, 42, 0.08) !important;
-}
-
-#services .service-dark-card {
-  background: #0d1424 !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  border-radius: 26px;
-  box-shadow: 0 12px 28px rgba(11, 18, 32, 0.14) !important;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-#services .service-dark-card:hover {
-  border-color: rgba(56, 152, 236, 0.45) !important;
-  box-shadow: 0 16px 34px rgba(11, 18, 32, 0.2) !important;
-  transform: translateY(-3px);
-}
-
-#services .service-dark-card h3 {
-  color: #ffffff !important;
-}
-
-#services .service-dark-card p {
-  color: #cbd5e1 !important;
-}
-
-#services .service-dark-card .service-dark-chip {
-  font-family: var(--font-inter), system-ui, sans-serif !important;
-  background-color: rgba(255, 255, 255, 0.08) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  color: #f1f5f9 !important;
-}
-
-#services .service-dark-card .service-dark-cta {
-  font-family: var(--font-inter), system-ui, sans-serif !important;
-  background-color: #0F6CBD !important;
-  color: #ffffff !important;
-  box-shadow: none !important;
-}
-
-#services .service-dark-card .service-dark-cta:hover {
-  background-color: #167cd4 !important;
-}
-
-#services .service-dark-card .service-dark-cta span {
-  color: #ffffff !important;
-}
-
-#services .service-dark-card .service-card-index {
-  background-color: rgba(13, 20, 36, 0.78) !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
-  color: #f8fafc !important;
-}
-
-.service-featured-badge {
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif !important;
-  background-color: #0F6CBD !important;
-  color: #ffffff !important;
-  letter-spacing: 0.07em !important;
-  box-shadow: none !important;
-}
-
-.service-featured-badge span,
-.service-featured-badge svg {
-  color: #ffffff !important;
-}
-
-.service-meta-counter {
-  font-family: var(--font-inter), system-ui, sans-serif !important;
-  font-variant-numeric: lining-nums tabular-nums !important;
-  color: #475569 !important;
-}
-
-.service-meta-counter strong {
-  color: #0f172a !important;
-}
-
-

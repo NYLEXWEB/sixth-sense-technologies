@@ -53,7 +53,7 @@ export default function Testimonials() {
   ];
 
   const starDistribution = [
-    { stars: 5, percentage: 100, count: 97 },
+    { stars: 5, percentage: 100, count: 98 },
     { stars: 4, percentage: 0, count: 0 },
     { stars: 3, percentage: 0, count: 0 },
     { stars: 2, percentage: 0, count: 0 },
@@ -129,7 +129,7 @@ export default function Testimonials() {
             <div className="border-t border-border-light pt-6 space-y-3">
               <div className="flex items-center gap-2 text-xs font-bold text-success-green">
                 <CheckCircle className="w-4 h-4" />
-                <span>97+ Verified Google Reviews</span>
+                <span>98 Google Reviews</span>
               </div>
               <p className="text-[11px] text-text-muted leading-relaxed font-medium">
                 All reviews correspond to verified local installations and customer service ratings.

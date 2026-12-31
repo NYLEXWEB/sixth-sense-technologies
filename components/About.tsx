@@ -9,9 +9,9 @@ export default function About() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const stats = [
-    { label: "Installations", val: "500+" },
-    { label: "Staff Engineers", val: "10+" },
-    { label: "Warranty Claims Settled", val: "100%" },
+    { label: "Years of Experience", val: "15" },
+    { label: "Customers", val: "1000+" },
+    { label: "Google Rating (98 Reviews)", val: "5.0" },
   ];
 
   return (

@@ -37,7 +37,7 @@ export default function GoogleReviews() {
 
   // Default fallback numbers if data is still loading
   const rating = data?.rating ?? 5.0;
-  const totalReviews = data?.user_ratings_total ?? 97;
+  const totalReviews = data?.user_ratings_total ?? 98;
   const reviews = data?.reviews ?? [];
 
   // Fetch reviews from our API endpoint

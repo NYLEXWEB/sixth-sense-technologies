@@ -88,7 +88,7 @@ export async function GET() {
 
     const newCache: CacheData = {
       rating: result.rating || fallbackData?.rating || 5.0,
-      user_ratings_total: result.user_ratings_total || fallbackData?.user_ratings_total || 97,
+      user_ratings_total: result.user_ratings_total || fallbackData?.user_ratings_total || 98,
       last_updated: Date.now(),
       reviews: finalReviews,
     };
