@@ -1,8 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -83,13 +84,110 @@ const heroTickerItems = [
   { label: "Open 9:00 AM – 9:00 PM" },
 ];
 
+const featuredService = {
+  num: "01",
+  title: "Gate Automation",
+  eyebrow: "Featured System",
+  price: "Starting from ₹35,000",
+  summary:
+    "Automatic sliding and swing gate motors engineered for residential villas and commercial compounds—with remote control, safety photocells, and access integration.",
+  meta: "Sliding & Swing · CAME · Nice · FAAC · BFT · Somfy",
+  image: "/stitch/gate-automation.png",
+  alt: "Gate Automation in Thiruvananthapuram",
+  href: "/gate-automation-thiruvananthapuram",
+};
+
+const indexServices = [
+  {
+    num: "02",
+    title: "CCTV Installation",
+    priceShort: "From ₹15,000",
+    priceFull: "4-Camera Package Starting from ₹15,000",
+    confirmed: true,
+    summary:
+      "Indoor and outdoor IP and analog surveillance with NVR/DVR recording, night vision, neat cabling, and remote mobile viewing.",
+    meta: "Hikvision · CP Plus · Dahua · Honeywell · Bosch",
+    image: "/stitch/cctv.png",
+    alt: "CCTV Installation in Thiruvananthapuram",
+    href: "/cctv-installation-thiruvananthapuram",
+  },
+  {
+    num: "03",
+    title: "Smart Door Lock",
+    priceShort: "From ₹4,500",
+    priceFull: "Smart Door Lock Starting from ₹4,500",
+    confirmed: true,
+    summary:
+      "Keyless Smart Door Lock systems for homes, villas, and offices with model-matched fingerprint, PIN, and RFID card access.",
+    meta: "Unlocking methods depend on selected model",
+    image: "/stitch/smart-door-lock.png",
+    alt: "Smart Door Lock in Thiruvananthapuram",
+    href: "/smart-door-lock-thiruvananthapuram",
+  },
+  {
+    num: "04",
+    title: "Video Door Phone",
+    priceShort: "Custom Quote",
+    priceFull: "Contact Us for Pricing & Quotation",
+    confirmed: false,
+    summary:
+      "Two-way audio-video visitor verification with indoor monitors and compatible door release integration for villas and apartments.",
+    meta: "Hikvision · Dahua · CP Plus · Panasonic · Legrand",
+    image: "/stitch/video-door-phone.png",
+    alt: "Video Door Phone in Thiruvananthapuram",
+    href: "/video-door-phone-thiruvananthapuram",
+  },
+  {
+    num: "05",
+    title: "Home Automation",
+    priceShort: "Custom Quote",
+    priceFull: "Contact Us for Pricing & Quotation",
+    confirmed: false,
+    summary:
+      "Smart lighting, switches, and compatible electrical appliance automation tailored to new builds and existing interiors.",
+    meta: "Residential & commercial spaces",
+    image: "/stitch/home-automation.png",
+    alt: "Home Automation in Thiruvananthapuram",
+    href: "/home-automation-thiruvananthapuram",
+  },
+  {
+    num: "06",
+    title: "Access Control & Biometrics",
+    priceShort: "Custom Quote",
+    priceFull: "Contact Us for Pricing & Quotation",
+    confirmed: false,
+    summary:
+      "Fingerprint access control, biometric attendance terminals, RFID/PIN entry, and door controllers for offices and institutions.",
+    meta: "eSSL · ZKTeco · Matrix · Suprema · Hikvision",
+    image: "/stitch/access-control.png",
+    alt: "Access Control & Biometric Systems in Thiruvananthapuram",
+    href: "/access-control-biometrics-thiruvananthapuram",
+  },
+  {
+    num: "07",
+    title: "IT Infrastructure",
+    priceShort: "Custom Quote",
+    priceFull: "Contact Us for Pricing & Quotation",
+    confirmed: false,
+    summary:
+      "Structured CAT6/CAT7 cabling, fiber optic networking, network rack installation, server setup, and ongoing office maintenance.",
+    meta: "Offices, campuses & commercial buildings",
+    image: "/stitch/it-infrastructure.png",
+    alt: "IT Infrastructure Solutions in Thiruvananthapuram",
+    href: "/it-infrastructure-thiruvananthapuram",
+  },
+];
+
 export default function StitchHome() {
+  const [activeServiceIdx, setActiveServiceIdx] = useState(0);
+  const activeService = indexServices[activeServiceIdx];
+
   return (
     <main className="flex-1 w-full bg-white">
-      {/* 1. HERO SECTION — Fits cleanly in a single viewport screen */}
+      {/* 1. HERO SECTION — Fits cleanly in a single viewport screen on mobile & desktop */}
       <section
         id="home"
-        className="relative w-full min-h-[600px] lg:h-[100svh] lg:max-h-[900px] flex flex-col justify-between overflow-hidden bg-white"
+        className="relative w-full h-[100svh] min-h-[620px] lg:max-h-[900px] flex flex-col justify-between overflow-hidden bg-white"
       >
         {/* Full-bleed Hero Background Photography */}
         <div className="absolute inset-0 z-0 pointer-events-none select-none">
@@ -113,13 +211,13 @@ export default function StitchHome() {
             className="absolute inset-0 md:hidden"
             style={{
               background:
-                "linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.68) 54%, rgba(255,255,255,0.22) 82%, rgba(255,255,255,0.5) 100%)",
+                "linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.84) 55%, rgba(255,255,255,0.52) 100%)",
             }}
           />
         </div>
 
         {/* Hero Foreground Content */}
-        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 md:px-8 pt-28 md:pt-32 pb-10 flex-1 flex items-center justify-center">
+        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 md:px-8 pt-24 md:pt-32 pb-8 md:pb-10 flex-1 flex items-center justify-center">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -127,14 +225,14 @@ export default function StitchHome() {
             className="max-w-[700px] text-center flex flex-col items-center"
           >
             {/* Editorial Architectural Eyebrow (no cliché pill badge) */}
-            <div className="inline-flex items-center gap-3.5 mb-6 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#07549E]">
-              <span className="w-8 h-[1.5px] bg-[#EBBC02] shrink-0" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2.5 sm:gap-3.5 mb-5 sm:mb-6 text-[9.5px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] sm:tracking-[0.22em] text-[#07549E] whitespace-nowrap">
+              <span className="w-5 sm:w-8 h-[1.5px] bg-[#EBBC02] shrink-0" aria-hidden="true" />
               <span>
                 Thiruvananthapuram &amp; GCC
-                <span className="mx-2 text-[#868E9C] font-normal">/</span>
+                <span className="mx-1.5 sm:mx-2 text-[#868E9C] font-normal">/</span>
                 <span className="text-[#111315]">Senixglobal</span>
               </span>
-              <span className="w-8 h-[1.5px] bg-[#EBBC02] shrink-0" aria-hidden="true" />
+              <span className="w-5 sm:w-8 h-[1.5px] bg-[#EBBC02] shrink-0" aria-hidden="true" />
             </div>
 
             <h1 className="heading-gradient-animated text-[36px] leading-[1.08] sm:text-[52px] lg:text-[64px] lg:leading-[1.05] tracking-[-0.03em]">
@@ -206,12 +304,12 @@ export default function StitchHome() {
         </div>
       </section>
 
-      {/* 2. SEVEN ENGINEERED SYSTEMS (BENTO GRID) */}
+      {/* 2. SEVEN ENGINEERED SYSTEMS — Editorial Featured Spotlight + Interactive Ledger */}
       <section id="services" className="py-16 md:py-24 px-5 md:px-8">
         <div className="max-w-[1440px] mx-auto">
           <motion.div
             {...revealProps}
-            className="mb-10 md:mb-12 flex flex-col items-center md:grid md:grid-cols-[1fr_auto_1fr] md:items-center gap-3 md:gap-6"
+            className="mb-10 md:mb-14 flex flex-col items-center md:grid md:grid-cols-[1fr_auto_1fr] md:items-center gap-3 md:gap-6"
           >
             <div className="self-start md:justify-self-start">
               <span className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#07549E] whitespace-nowrap">
@@ -226,231 +324,260 @@ export default function StitchHome() {
             <div className="hidden md:block" aria-hidden="true" />
           </motion.div>
 
-          {/* Row 1: Two large featured cards (CCTV + Gate Automation) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <motion.div {...revealProps}>
-              <Link
-                href="/cctv-installation-thiruvananthapuram"
-                className="stitch-card block p-4 md:p-5 h-full group"
-              >
-                <div className="relative w-full aspect-[16/9] rounded-[18px] overflow-hidden bg-white">
-                  <Image
-                    src="/stitch/cctv.png"
-                    alt="CCTV Installation in Thiruvananthapuram"
-                    fill
-                    sizes="(max-width: 768px) 100vw, 580px"
-                    className="object-cover stitch-card-img"
-                  />
-                </div>
-                <div className="pt-4 px-1 pb-1">
-                  <div className="flex items-center justify-between gap-3 mb-2">
-                    <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#EAF2FF] text-[#07549E] text-[11px] md:text-[12px] font-semibold tabular-nums-clean">
-                      4-Camera Package Starting from ₹15,000
-                    </span>
-                    <ArrowUpRight className="w-4.5 h-4.5 text-[#525866] group-hover:text-[#07549E] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
-                  </div>
-                  <h3 className="text-[20px] md:text-[22px] font-semibold text-[#111315] tracking-[-0.02em]">
-                    CCTV Installation
-                  </h3>
-                  <p className="text-[13px] md:text-[14px] text-[#525866] leading-[1.55] mt-1">
-                    Indoor and outdoor IP and analog surveillance with NVR/DVR recording, night vision, and mobile viewing.
-                  </p>
-                </div>
-              </Link>
-            </motion.div>
+          {/* Subtle Premium Highlight: 01 Gate Automation */}
+          <motion.div {...revealProps} className="mb-12 md:mb-16">
+            <Link
+              href={featuredService.href}
+              className="group relative block overflow-hidden rounded-[22px] bg-[#0B1220] p-5 sm:p-7 lg:p-8 shadow-[0_24px_60px_rgba(11,18,32,0.16)]"
+            >
+              {/* Razor-thin gold top accent hairline */}
+              <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#EBBC02] via-[#EBBC02]/60 to-transparent" />
 
-            <motion.div {...revealProps}>
-              <Link
-                href="/gate-automation-thiruvananthapuram"
-                className="stitch-card block p-4 md:p-5 h-full group"
-              >
-                <div className="relative w-full aspect-[16/9] rounded-[18px] overflow-hidden bg-white">
-                  <Image
-                    src="/stitch/gate-automation.png"
-                    alt="Gate Automation in Thiruvananthapuram"
-                    fill
-                    sizes="(max-width: 768px) 100vw, 580px"
-                    className="object-cover stitch-card-img"
-                  />
-                </div>
-                <div className="pt-4 px-1 pb-1">
-                  <div className="flex items-center justify-between gap-3 mb-2">
-                    <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#EAF2FF] text-[#07549E] text-[11px] md:text-[12px] font-semibold tabular-nums-clean">
-                      Starting from ₹35,000
-                    </span>
-                    <ArrowUpRight className="w-4.5 h-4.5 text-[#525866] group-hover:text-[#07549E] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+                <div className="lg:col-span-6">
+                  <div className="relative aspect-[16/9.5] overflow-hidden rounded-[14px] bg-white/5">
+                    <Image
+                      src={featuredService.image}
+                      alt={featuredService.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 680px"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                    />
                   </div>
-                  <h3 className="text-[20px] md:text-[22px] font-semibold text-[#111315] tracking-[-0.02em]">
-                    Gate Automation
-                  </h3>
-                  <p className="text-[13px] md:text-[14px] text-[#525866] leading-[1.55] mt-1">
-                    Automatic sliding and swing gate motors with remote control, safety photocells, and access integration.
-                  </p>
                 </div>
-              </Link>
-            </motion.div>
-          </div>
 
-          {/* Row 2: Three medium cards (Smart Door Lock, Video Door Phone, Home Automation) */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-5">
-            <motion.div {...revealProps}>
-              <Link
-                href="/smart-door-lock-thiruvananthapuram"
-                className="stitch-card block p-4 h-full group"
-              >
-                <div className="relative w-full aspect-[4/3] rounded-[16px] overflow-hidden bg-white">
-                  <Image
-                    src="/stitch/smart-door-lock.png"
-                    alt="Smart Door Lock in Thiruvananthapuram"
-                    fill
-                    sizes="(max-width: 768px) 100vw, 380px"
-                    className="object-cover stitch-card-img"
-                  />
-                </div>
-                <div className="pt-4 px-1 pb-1">
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#EAF2FF] text-[#07549E] text-[11px] font-semibold tabular-nums-clean">
-                      Starting from ₹4,500
-                    </span>
-                    <ArrowUpRight className="w-4 h-4 text-[#525866] group-hover:text-[#07549E] transition-colors shrink-0" />
-                  </div>
-                  <h3 className="text-[18px] md:text-[19px] font-semibold text-[#111315] tracking-[-0.015em]">
-                    Smart Door Lock
-                  </h3>
-                  <p className="text-[13px] text-[#525866] leading-[1.55] mt-1">
-                    Keyless entry systems for homes, villas, and offices with model-matched access options.
-                  </p>
-                </div>
-              </Link>
-            </motion.div>
+                <div className="lg:col-span-6 flex flex-col justify-between space-y-5 lg:pr-4">
+                  <div className="space-y-3.5">
+                    <div className="flex flex-wrap items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.16em]">
+                      <span className="inline-flex items-center gap-2 text-[#EBBC02]">
+                        <span className="w-5 h-[1.5px] bg-[#EBBC02]" aria-hidden="true" />
+                        {featuredService.num} · {featuredService.eyebrow}
+                      </span>
+                    </div>
 
-            <motion.div {...revealProps}>
-              <Link
-                href="/video-door-phone-thiruvananthapuram"
-                className="stitch-card block p-4 h-full group"
-              >
-                <div className="relative w-full aspect-[4/3] rounded-[16px] overflow-hidden bg-white">
-                  <Image
-                    src="/stitch/video-door-phone.png"
-                    alt="Video Door Phone in Thiruvananthapuram"
-                    fill
-                    sizes="(max-width: 768px) 100vw, 380px"
-                    className="object-cover stitch-card-img"
-                  />
-                </div>
-                <div className="pt-4 px-1 pb-1">
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-white text-[#525866] text-[11px] font-medium">
-                      Contact Us for Pricing &amp; Quotation
-                    </span>
-                    <ArrowUpRight className="w-4 h-4 text-[#525866] group-hover:text-[#07549E] transition-colors shrink-0" />
-                  </div>
-                  <h3 className="text-[18px] md:text-[19px] font-semibold text-[#111315] tracking-[-0.015em]">
-                    Video Door Phone
-                  </h3>
-                  <p className="text-[13px] text-[#525866] leading-[1.55] mt-1">
-                    Two-way audio-video visitor verification for gates, villas, and multi-unit apartments.
-                  </p>
-                </div>
-              </Link>
-            </motion.div>
+                    <h3 className="text-[28px] sm:text-[34px] lg:text-[40px] font-normal tracking-[-0.025em] leading-[1.1] text-white">
+                      {featuredService.title}
+                    </h3>
 
-            <motion.div {...revealProps}>
-              <Link
-                href="/home-automation-thiruvananthapuram"
-                className="stitch-card block p-4 h-full group"
-              >
-                <div className="relative w-full aspect-[4/3] rounded-[16px] overflow-hidden bg-white">
-                  <Image
-                    src="/stitch/home-automation.png"
-                    alt="Home Automation in Thiruvananthapuram"
-                    fill
-                    sizes="(max-width: 768px) 100vw, 380px"
-                    className="object-cover stitch-card-img"
-                  />
-                </div>
-                <div className="pt-4 px-1 pb-1">
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-white text-[#525866] text-[11px] font-medium">
-                      Contact Us for Pricing &amp; Quotation
-                    </span>
-                    <ArrowUpRight className="w-4 h-4 text-[#525866] group-hover:text-[#07549E] transition-colors shrink-0" />
+                    <p className="text-[14.5px] md:text-[15.5px] leading-[1.65] text-slate-300 max-w-[520px]">
+                      {featuredService.summary}
+                    </p>
                   </div>
-                  <h3 className="text-[18px] md:text-[19px] font-semibold text-[#111315] tracking-[-0.015em]">
-                    Home Automation
-                  </h3>
-                  <p className="text-[13px] text-[#525866] leading-[1.55] mt-1">
-                    Lighting, appliance, and smart switch control designed around everyday residential routines.
-                  </p>
-                </div>
-              </Link>
-            </motion.div>
-          </div>
 
-          {/* Row 3: Two wide horizontal cards (Access Control & Biometrics + IT Infrastructure) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-5">
-            <motion.div {...revealProps}>
-              <Link
-                href="/access-control-biometrics-thiruvananthapuram"
-                className="stitch-card flex flex-col sm:flex-row items-stretch sm:items-center gap-4 md:gap-5 p-4 h-full group"
-              >
-                <div className="relative w-full sm:w-[190px] aspect-[16/10] sm:aspect-square rounded-[16px] overflow-hidden bg-white shrink-0">
-                  <Image
-                    src="/stitch/access-control.png"
-                    alt="Access Control & Biometric Systems in Thiruvananthapuram"
-                    fill
-                    sizes="(max-width: 640px) 100vw, 190px"
-                    className="object-cover stitch-card-img"
-                  />
-                </div>
-                <div className="flex-1 min-w-0 px-1 pb-1 sm:py-1">
-                  <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <span className="text-[11px] font-medium text-[#525866]">
-                      Contact Us for Pricing &amp; Quotation
-                    </span>
-                    <ArrowUpRight className="w-4 h-4 text-[#525866] group-hover:text-[#07549E] transition-colors shrink-0" />
-                  </div>
-                  <h3 className="text-[19px] md:text-[20px] font-semibold text-[#111315] tracking-[-0.015em]">
-                    Access Control &amp; Biometrics
-                  </h3>
-                  <p className="text-[13px] text-[#525866] leading-[1.55] mt-1.5">
-                    Fingerprint, RFID, and attendance terminals with door access controllers for offices and facilities.
-                  </p>
-                </div>
-              </Link>
-            </motion.div>
+                  <div className="pt-5 border-t border-white/12 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                      <span className="block text-[11px] uppercase tracking-[0.12em] text-slate-400">
+                        {featuredService.meta}
+                      </span>
+                      <span className="block text-[18px] font-medium text-[#FCD34D] tabular-nums-clean mt-1">
+                        {featuredService.price}
+                      </span>
+                    </div>
 
-            <motion.div {...revealProps}>
-              <Link
-                href="/it-infrastructure-thiruvananthapuram"
-                className="stitch-card flex flex-col sm:flex-row items-stretch sm:items-center gap-4 md:gap-5 p-4 h-full group"
-              >
-                <div className="relative w-full sm:w-[190px] aspect-[16/10] sm:aspect-square rounded-[16px] overflow-hidden bg-white shrink-0">
-                  <Image
-                    src="/stitch/it-infrastructure.png"
-                    alt="IT Infrastructure Solutions in Thiruvananthapuram"
-                    fill
-                    sizes="(max-width: 640px) 100vw, 190px"
-                    className="object-cover stitch-card-img"
-                  />
-                </div>
-                <div className="flex-1 min-w-0 px-1 pb-1 sm:py-1">
-                  <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <span className="text-[11px] font-medium text-[#525866]">
-                      Contact Us for Pricing &amp; Quotation
+                    <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-white group-hover:text-[#FCD34D] transition-colors shrink-0">
+                      <span>Explore Service</span>
+                      <ArrowUpRight className="w-4.5 h-4.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </span>
-                    <ArrowUpRight className="w-4 h-4 text-[#525866] group-hover:text-[#07549E] transition-colors shrink-0" />
                   </div>
-                  <h3 className="text-[19px] md:text-[20px] font-semibold text-[#111315] tracking-[-0.015em]">
-                    IT Infrastructure
-                  </h3>
-                  <p className="text-[13px] text-[#525866] leading-[1.55] mt-1.5">
-                    Structured CAT6/CAT7 cabling, fiber optic links, network racks, and server setup for offices.
-                  </p>
                 </div>
-              </Link>
-            </motion.div>
-          </div>
+              </div>
+            </Link>
+          </motion.div>
+
+          {/* Editorial Hairline Ledger (02–07) + Pinned Visual Stage */}
+          <motion.div
+            {...revealProps}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
+          >
+            {/* Left: Clean Hairline Horizontal Index */}
+            <div className="lg:col-span-6 border-t border-[#E3E7EE]">
+              {indexServices.map((item, idx) => {
+                const isActive = idx === activeServiceIdx;
+                return (
+                  <div key={item.href} className="border-b border-[#E3E7EE]">
+                    {/* Desktop row: hover switches right stage, click navigates */}
+                    <Link
+                      href={item.href}
+                      onMouseEnter={() => setActiveServiceIdx(idx)}
+                      onFocus={() => setActiveServiceIdx(idx)}
+                      className="hidden lg:flex items-center justify-between gap-4 py-6 transition-all duration-200 group"
+                      style={{ paddingLeft: isActive ? "12px" : "0px" }}
+                    >
+                      <div className="flex items-baseline gap-5 min-w-0">
+                        <span
+                          className={`text-[12px] font-semibold tabular-nums-clean shrink-0 transition-colors ${
+                            isActive ? "text-[#07549E]" : "text-[#868E9C]"
+                          }`}
+                        >
+                          {item.num}
+                        </span>
+                        <div className="min-w-0">
+                          <span
+                            className={`block text-[21px] xl:text-[23px] font-normal tracking-[-0.02em] truncate transition-colors ${
+                              isActive
+                                ? "text-[#07549E]"
+                                : "text-[#111315] group-hover:text-[#07549E]"
+                            }`}
+                          >
+                            {item.title}
+                          </span>
+                          <span className="block text-[12px] text-[#525866] mt-0.5 tabular-nums-clean">
+                            {item.confirmed ? item.priceFull : item.priceShort}
+                          </span>
+                        </div>
+                      </div>
+
+                      <span
+                        className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-all duration-200 ${
+                          isActive
+                            ? "bg-[#07549E] text-white"
+                            : "bg-transparent text-[#868E9C] group-hover:text-[#07549E]"
+                        }`}
+                      >
+                        <ArrowUpRight className="w-4 h-4" />
+                      </span>
+                    </Link>
+
+                    {/* Mobile / Tablet row: tap toggles inline preview or opens service */}
+                    <div className="lg:hidden py-4">
+                      <button
+                        type="button"
+                        onClick={() => setActiveServiceIdx(idx)}
+                        aria-expanded={isActive}
+                        className="w-full flex items-center justify-between gap-3 text-left cursor-pointer"
+                      >
+                        <div className="flex items-baseline gap-3.5 min-w-0">
+                          <span
+                            className={`text-[12px] font-semibold tabular-nums-clean shrink-0 ${
+                              isActive ? "text-[#07549E]" : "text-[#868E9C]"
+                            }`}
+                          >
+                            {item.num}
+                          </span>
+                          <div className="min-w-0">
+                            <span
+                              className={`block text-[18px] font-medium tracking-[-0.015em] truncate ${
+                                isActive ? "text-[#07549E]" : "text-[#111315]"
+                              }`}
+                            >
+                              {item.title}
+                            </span>
+                            <span className="block text-[12px] text-[#525866] tabular-nums-clean">
+                              {item.priceShort}
+                            </span>
+                          </div>
+                        </div>
+                        <span
+                          className={`text-[11px] font-semibold px-2.5 py-1 rounded-full shrink-0 ${
+                            isActive
+                              ? "bg-[#EAF2FF] text-[#07549E]"
+                              : "bg-[#F5F7FA] text-[#525866]"
+                          }`}
+                        >
+                          {isActive ? "Viewing" : "View"}
+                        </span>
+                      </button>
+
+                      <AnimatePresence initial={false}>
+                        {isActive && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.25, ease: easeCurve }}
+                            className="overflow-hidden"
+                          >
+                            <div className="pt-4 space-y-3">
+                              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#F5F7FA]">
+                                <Image
+                                  src={item.image}
+                                  alt={item.alt}
+                                  fill
+                                  sizes="100vw"
+                                  className="object-cover"
+                                />
+                              </div>
+                              <p className="text-[13.5px] leading-[1.6] text-[#525866]">
+                                {item.summary}
+                              </p>
+                              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                                <span
+                                  className={`text-[12.5px] font-semibold tabular-nums-clean ${
+                                    item.confirmed ? "text-[#07549E]" : "text-[#525866]"
+                                  }`}
+                                >
+                                  {item.priceFull}
+                                </span>
+                                <Link
+                                  href={item.href}
+                                  className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#07549E]"
+                                >
+                                  <span>Open Page</span>
+                                  <ArrowUpRight className="w-4 h-4" />
+                                </Link>
+                              </div>
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Right: Pinned Live Architectural Stage (Desktop) */}
+            <div className="hidden lg:block lg:col-span-6 lg:sticky lg:top-28">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeService.href}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.28, ease: easeCurve }}
+                >
+                  <Link href={activeService.href} className="group block">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-[#F5F7FA]">
+                      <Image
+                        src={activeService.image}
+                        alt={activeService.alt}
+                        fill
+                        sizes="(max-width: 1440px) 50vw, 680px"
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      />
+                    </div>
+
+                    <div className="mt-5 pt-4 border-t border-[#E3E7EE] space-y-3">
+                      <div className="flex items-center justify-between gap-4">
+                        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#868E9C]">
+                          {activeService.num} / 07 · {activeService.meta}
+                        </span>
+                        <span
+                          className={`text-[13px] font-semibold tabular-nums-clean shrink-0 ${
+                            activeService.confirmed
+                              ? "text-[#07549E]"
+                              : "text-[#525866]"
+                          }`}
+                        >
+                          {activeService.priceFull}
+                        </span>
+                      </div>
+
+                      <div className="flex items-end justify-between gap-6">
+                        <p className="text-[14.5px] leading-[1.6] text-[#525866] max-w-[500px]">
+                          {activeService.summary}
+                        </p>
+                        <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#111315] group-hover:text-[#07549E] transition-colors shrink-0">
+                          <span>View Service</span>
+                          <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </motion.div>
         </div>
       </section>
 

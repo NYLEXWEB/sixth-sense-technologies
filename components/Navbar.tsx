@@ -255,14 +255,7 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Right Controls */}
-          <div className="flex md:hidden items-center gap-2 shrink-0">
-            <BrandButton
-              href={BUSINESS_INFO.indiaPhone.telHref}
-              variant="primary"
-              size="sm"
-            >
-              Call Now
-            </BrandButton>
+          <div className="flex md:hidden items-center shrink-0">
             <button
               type="button"
               onClick={() => setIsOpen((prev) => !prev)}
