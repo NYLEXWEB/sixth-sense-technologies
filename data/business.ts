@@ -72,6 +72,11 @@ export const BUSINESS_INFO = {
       pricing: "Starting from ₹15,000",
     },
     {
+      name: "AI CCTV Alert",
+      href: "/ai-cctv-alert-thiruvananthapuram",
+      pricing: "Contact Us for Pricing & Quotation",
+    },
+    {
       name: "Gate Automation",
       href: "/gate-automation-thiruvananthapuram",
       pricing: "Starting from ₹35,000",

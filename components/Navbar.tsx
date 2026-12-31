@@ -166,7 +166,7 @@ export default function Navbar() {
                     <div className="bg-white/95 backdrop-blur-xl border border-[#E3E7EE] rounded-[22px] shadow-[0_20px_50px_rgba(17,19,21,0.12)] p-2">
                       <div className="px-3 py-2 flex items-center justify-between">
                         <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#868E9C]">
-                          Seven Services
+                          Eight Services
                         </span>
                         <Link
                           href="/#services"
@@ -254,8 +254,8 @@ export default function Navbar() {
             </BrandButton>
           </div>
 
-          {/* Mobile Right Controls */}
-          <div className="flex md:hidden items-center shrink-0">
+          {/* Mobile & Tablet Right Controls */}
+          <div className="flex lg:hidden items-center shrink-0">
             <button
               type="button"
               onClick={() => setIsOpen((prev) => !prev)}
@@ -277,7 +277,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-4 top-[76px] z-50 bg-white/98 backdrop-blur-xl border border-[#E3E7EE] rounded-[24px] p-5 shadow-[0_24px_60px_rgba(17,19,21,0.14)] md:hidden max-h-[calc(100vh-100px)] overflow-y-auto"
+            className="fixed inset-x-4 top-[76px] z-50 bg-white/98 backdrop-blur-xl border border-[#E3E7EE] rounded-[24px] p-5 shadow-[0_24px_60px_rgba(17,19,21,0.14)] lg:hidden max-h-[calc(100vh-100px)] overflow-y-auto"
           >
             <div className="flex flex-col">
               <div className="border-b border-[#ECEFF4] pb-2">

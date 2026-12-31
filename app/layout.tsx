@@ -13,12 +13,12 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sensixglobal.com"),
+  metadataBase: new URL("https://www.sensixglobal.com"),
   title: {
-    default: "Best CCTV Dealer in Thiruvananthapuram | CCTV Installation & Security Systems Kerala",
+    default: "CCTV Installation & Security Systems in Thiruvananthapuram | Sixth Sense Technologies",
     template: "%s | Sixth Sense Technologies",
   },
-  description: "Sixth Sense Technologies (Senixglobal) is the best CCTV dealer in Thiruvananthapuram, Kerala. Professional security camera installation, biometric attendance systems, access control, fire alarms, and structured cabling for homes, offices, and industries.",
+  description: "Sixth Sense Technologies (Senixglobal) provides CCTV installation, AI CCTV Alert, gate automation, smart door locks, video door phones, home automation, access control, and IT infrastructure in Thiruvananthapuram, Kerala. Call or WhatsApp +91 97471 68484.",
   keywords: [
     "CCTV Installation Thiruvananthapuram",
     "Best CCTV Dealer Thiruvananthapuram",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     "Enterprise Software Solutions GCC"
   ],
   alternates: {
-    canonical: "https://sensixglobal.com",
+    canonical: "https://www.sensixglobal.com/",
   },
   verification: {
     google: "google-site-verification-placeholder",
@@ -71,9 +71,9 @@ export const metadata: Metadata = {
     telephone: true,
   },
   openGraph: {
-    title: "Best CCTV Dealer in Thiruvananthapuram | Security Systems Kerala",
-    description: "Sixth Sense Technologies provides professional CCTV installation, smart gate automation, biometric attendance systems, and structured cabling in Kerala.",
-    url: "https://sensixglobal.com",
+    title: "CCTV Installation & Security Systems in Thiruvananthapuram | Sixth Sense Technologies",
+    description: "Sixth Sense Technologies provides CCTV installation, AI CCTV Alert, gate automation, smart door locks, biometric access control, and IT infrastructure in Thiruvananthapuram, Kerala.",
+    url: "https://www.sensixglobal.com/",
     siteName: "Sixth Sense Technologies",
     locale: "en_US",
     type: "website",
@@ -88,8 +88,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Best CCTV Dealer in Thiruvananthapuram | Security Systems Kerala",
-    description: "Certified security camera installation, biometric access controls, intruder fire alarms, and network cabling across Kerala.",
+    title: "CCTV Installation & Security Systems in Thiruvananthapuram | Sixth Sense Technologies",
+    description: "CCTV installation, AI CCTV Alert, gate automation, smart door locks, biometric access controls, and IT infrastructure across Thiruvananthapuram, Kerala.",
     images: ["/images/cctv-camera-dealer-kerala-hero-showcase.webp"],
   },
   other: {

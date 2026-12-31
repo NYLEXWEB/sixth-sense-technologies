@@ -46,6 +46,19 @@ export const coreServicesList: ServiceItem[] = [
     category: "core",
   },
   {
+    title: "AI CCTV Alert",
+    description:
+      "Smart AI detection cameras with instant mobile alerts, remote live viewing, night-time alert scheduling, two-way talk on compatible cameras, and upgrade assessment for existing CCTV.",
+    icon: ShieldCheck,
+    glowColor: "rgba(15, 108, 189, 0.14)",
+    iconColor: "text-primary",
+    image: "/images/smart-wifi-outdoor-security-camera-installation.png",
+    href: "/ai-cctv-alert-thiruvananthapuram",
+    pricing: "Contact Us for Pricing & Quotation",
+    highlights: ["Smart AI Detection", "Mobile Alerts"],
+    category: "core",
+  },
+  {
     title: "Gate Automation",
     description:
       "Automatic sliding and swing gate systems for homes and commercial properties with remote operation and safety accessories.",

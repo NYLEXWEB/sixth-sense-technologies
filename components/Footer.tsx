@@ -51,15 +51,15 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Column 2: All 7 Services in Compact 2-Column Grid */}
+          {/* Column 2: All 8 Services in Compact 2-Column Grid */}
           <div className="md:col-span-4 space-y-3">
             <h3 className="text-[13px] font-semibold text-[#111315]">Services</h3>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-2">
               {BUSINESS_INFO.serviceRoutes.map((service) => (
                 <li key={service.href}>
                   <Link
                     href={service.href}
-                    className="text-[13px] text-[#525866] hover:text-[#07549E] transition-colors whitespace-nowrap"
+                    className="text-[13px] text-[#525866] hover:text-[#07549E] transition-colors xl:whitespace-nowrap"
                   >
                     {service.name}
                   </Link>

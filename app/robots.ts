@@ -7,9 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: "/api/",
     },
-    sitemap: [
-      "https://sensixglobal.com/sitemap.xml",
-      "https://sensixglobal.com/image-sitemap.xml"
-    ],
+    sitemap: "https://www.sensixglobal.com/sitemap.xml",
   };
 }

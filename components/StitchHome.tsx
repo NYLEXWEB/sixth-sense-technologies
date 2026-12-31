@@ -73,6 +73,7 @@ const heroTickerItems = [
   { label: "1000+ Customers", accent: true },
   { label: "5.0 Google Rating (98 Reviews)", star: true },
   { label: "CCTV Installation · From ₹15,000" },
+  { label: "AI CCTV Alert" },
   { label: "Gate Automation · From ₹35,000" },
   { label: "Smart Door Lock · From ₹4,500" },
   { label: "Video Door Phone" },
@@ -176,6 +177,19 @@ const indexServices = [
     alt: "IT Infrastructure Solutions in Thiruvananthapuram",
     href: "/it-infrastructure-thiruvananthapuram",
   },
+  {
+    num: "08",
+    title: "AI CCTV Alert",
+    priceShort: "Contact Us for Pricing & Quotation",
+    priceFull: "Contact Us for Pricing & Quotation",
+    confirmed: false,
+    summary:
+      "Smart AI detection cameras with instant mobile alerts, remote live viewing, night-time scheduling, two-way talk on compatible cameras, and existing CCTV upgrade assessment.",
+    meta: "FREE Site Visit & Quotation",
+    image: "/images/smart-wifi-outdoor-security-camera-installation.png",
+    alt: "AI CCTV Alert in Thiruvananthapuram",
+    href: "/ai-cctv-alert-thiruvananthapuram",
+  },
 ];
 
 export default function StitchHome() {
@@ -197,7 +211,15 @@ export default function StitchHome() {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center"
+            className="hidden md:block object-cover object-center"
+          />
+          <Image
+            src="/stitch/hero-bg-mobile.jpg"
+            alt="Sixth Sense Technologies mobile hero background"
+            fill
+            priority
+            sizes="100vw"
+            className="md:hidden object-cover object-top"
           />
           {/* Whisper-light central veil so CCTV + gate (left) and Smart Door Lock (right) stay sharp */}
           <div
@@ -211,7 +233,7 @@ export default function StitchHome() {
             className="absolute inset-0 md:hidden"
             style={{
               background:
-                "linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.84) 55%, rgba(255,255,255,0.52) 100%)",
+                "radial-gradient(ellipse 80% 55% at 50% 56%, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0.22) 70%, rgba(255,255,255,0) 100%)",
             }}
           />
         </div>
@@ -318,7 +340,7 @@ export default function StitchHome() {
               </span>
             </div>
             <h2 className="text-center text-[30px] sm:text-[38px] md:text-[46px] tracking-[-0.025em] leading-[1.14]">
-              <span className="block text-[#111315]">Seven Engineered Systems.</span>
+              <span className="block text-[#111315]">Eight Engineered Systems.</span>
               <span className="block heading-gradient-animated">Built for Every Space.</span>
             </h2>
             <div className="hidden md:block" aria-hidden="true" />

@@ -10,23 +10,23 @@ export default function Home() {
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": "https://sensixglobal.com/#website",
-        "url": "https://sensixglobal.com",
+        "@id": "https://www.sensixglobal.com/#website",
+        "url": "https://www.sensixglobal.com/",
         "name": "Sixth Sense Technologies",
         "description": "Professional security camera installation and IT solutions in Kerala",
         "publisher": {
-          "@id": "https://sensixglobal.com/#organization"
+          "@id": "https://www.sensixglobal.com/#organization"
         }
       },
       {
         "@type": "Organization",
-        "@id": "https://sensixglobal.com/#organization",
+        "@id": "https://www.sensixglobal.com/#organization",
         "name": "Senixglobal",
         "alternateName": "Sixth Sense Technologies",
-        "url": "https://sensixglobal.com",
+        "url": "https://www.sensixglobal.com/",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://sensixglobal.com/icon-512.png"
+          "url": "https://www.sensixglobal.com/icon-512.png"
         },
         "contactPoint": [
           {
@@ -38,38 +38,62 @@ export default function Home() {
           },
           {
             "@type": "ContactPoint",
+            "telephone": "+966510716234",
             "url": "https://wa.me/966510716234",
-            "contactType": "WhatsApp support",
+            "contactType": "WhatsApp Only",
             "areaServed": "SA",
             "availableLanguage": ["en", "ar", "ml"]
           }
         ],
         "sameAs": [
-          "https://facebook.com/sixthsensetechnologies",
-          "https://instagram.com/sixthsense_technologies"
+          "https://www.instagram.com/sixthsensetechnologies/",
+          "https://www.facebook.com/sstsafj",
+          "https://www.youtube.com/@sixthsensetechnologies1707",
+          "https://x.com/sixthsense_tvm"
         ]
       },
       {
         "@type": ["SecuritySystemProvider", "LocalBusiness"],
-        "@id": "https://sensixglobal.com/#localbusiness",
+        "@id": "https://www.sensixglobal.com/#localbusiness",
         "name": "Sixth Sense Technologies",
         "image": [
-          "https://sensixglobal.com/images/cctv-camera-dealer-kerala-hero-showcase.webp",
-          "https://sensixglobal.com/images/enterprise-servers-cabling-network-infrastructure-rack.png",
-          "https://sensixglobal.com/images/best-cctv-dealer-thiruvananthapuram-security-catalog.png"
+          "https://www.sensixglobal.com/images/cctv-camera-dealer-kerala-hero-showcase.webp",
+          "https://www.sensixglobal.com/images/enterprise-servers-cabling-network-infrastructure-rack.png",
+          "https://www.sensixglobal.com/images/best-cctv-dealer-thiruvananthapuram-security-catalog.png"
         ],
-        "url": "https://sensixglobal.com",
+        "url": "https://www.sensixglobal.com/",
         "telephone": "+919747168484",
         "priceRange": "$$",
-        "description": "Sixth Sense Technologies is the best CCTV dealer and security system supplier in Thiruvananthapuram, Kerala. Specializing in security camera installation, biometric attendance, access control systems, smart locks, and cabling.",
+        "description": "Sixth Sense Technologies is a CCTV dealer and security system provider in Thiruvananthapuram, Kerala. Specializing in CCTV installation, AI CCTV alert systems, gate automation, smart door locks, video door phones, home automation, access control, and IT infrastructure.",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Pulimoodu Junction",
+          "streetAddress": "Gandari Amman Kovil Road, Statue, Pulimood",
           "addressLocality": "Thiruvananthapuram",
           "addressRegion": "Kerala",
           "postalCode": "695001",
           "addressCountry": "IN"
         },
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "telephone": "+919747168484",
+            "contactType": "Call / WhatsApp",
+            "areaServed": "IN"
+          },
+          {
+            "@type": "ContactPoint",
+            "telephone": "+966510716234",
+            "url": "https://wa.me/966510716234",
+            "contactType": "WhatsApp Only",
+            "areaServed": "SA"
+          }
+        ],
+        "sameAs": [
+          "https://www.instagram.com/sixthsensetechnologies/",
+          "https://www.facebook.com/sstsafj",
+          "https://www.youtube.com/@sixthsensetechnologies1707",
+          "https://x.com/sixthsense_tvm"
+        ],
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 8.493188,
@@ -85,23 +109,26 @@ export default function Home() {
             "name": "Thiruvananthapuram"
           }
         ],
-        "openingHoursSpecification": {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday"
-          ],
-          "opens": "09:00",
-          "closes": "18:30"
-        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "09:00",
+            "closes": "21:00"
+          }
+        ],
         "aggregateRating": {
           "@type": "AggregateRating",
           "ratingValue": "5.0",
-          "reviewCount": "97",
+          "reviewCount": "98",
           "bestRating": "5",
           "worstRating": "1"
         },
@@ -166,10 +193,38 @@ export default function Home() {
             "@type": "Review",
             "author": {
               "@type": "Person",
-              "name": "Anooj Muraleedharan"
+              "name": "sharook abdul"
             },
             "datePublished": "2023-07-14",
-            "reviewBody": "Writing this review after over an year of installation. Until this day from the very beginning, their service and support has been amazing and really lives up to the 5 star rating they are maintaining. Post installation, they have promptly responded to all whatsapp queries.",
+            "reviewBody": "Hi , I want to share my personal experience about this Sixth sense technology Security System. I am using and bought this security system from 1 years ago still I have no any kind of problem regarding it. It work proper and provide full security. The quality of the product is very good and it is durable and the service and support of Sixth sense technology  security system is so good. Overall it is very good.",
+            "reviewRating": {
+              "@type": "Rating",
+              "ratingValue": "5",
+              "bestRating": "5"
+            }
+          },
+          {
+            "@type": "Review",
+            "author": {
+              "@type": "Person",
+              "name": "Sulaiman Ahammed"
+            },
+            "datePublished": "2022-07-14",
+            "reviewBody": "My experience with Sixth Sense Technologies was excellent regarding Installation and Servicing. Only thing is that you have to discuss your requirements with them well in advance, so that they can suggest the right equipments for your present and future requirements.",
+            "reviewRating": {
+              "@type": "Rating",
+              "ratingValue": "5",
+              "bestRating": "5"
+            }
+          },
+          {
+            "@type": "Review",
+            "author": {
+              "@type": "Person",
+              "name": "noufal ahmed"
+            },
+            "datePublished": "2023-07-14",
+            "reviewBody": "Simply superb service in one word...Right from initial enquiries to installation...To name ..From Jameel to the installation guys salman and fayiz..Really appreciable work...You can refer to anyone with no double thinking..",
             "reviewRating": {
               "@type": "Rating",
               "ratingValue": "5",
@@ -191,6 +246,14 @@ export default function Home() {
                     "@type": "Service",
                     "name": "CCTV Integration & Installation",
                     "description": "High-definition analog and IP surveillance setups. Fully customized cabling layouts, hardware alignment, and local/remote view configurations."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "AI CCTV Alert",
+                    "description": "Smart AI detection cameras with instant mobile alerts, remote live viewing, night-time scheduling, two-way talk on compatible cameras, and existing CCTV upgrade assessment."
                   }
                 },
                 {
@@ -286,21 +349,21 @@ export default function Home() {
       },
       {
         "@type": "WebPage",
-        "@id": "https://sensixglobal.com/#webpage",
-        "url": "https://sensixglobal.com",
-        "name": "Best CCTV Dealer in Thiruvananthapuram | Security Systems Kerala",
+        "@id": "https://www.sensixglobal.com/#webpage",
+        "url": "https://www.sensixglobal.com/",
+        "name": "CCTV Installation & Security Systems in Thiruvananthapuram | Sixth Sense Technologies",
         "isPartOf": {
-          "@id": "https://sensixglobal.com/#website"
+          "@id": "https://www.sensixglobal.com/#website"
         },
         "about": {
-          "@id": "https://sensixglobal.com/#localbusiness"
+          "@id": "https://www.sensixglobal.com/#localbusiness"
         }
       },
       {
         "@type": "FAQPage",
-        "@id": "https://sensixglobal.com/#faq",
+        "@id": "https://www.sensixglobal.com/#faq",
         "isPartOf": {
-          "@id": "https://sensixglobal.com/#webpage"
+          "@id": "https://www.sensixglobal.com/#webpage"
         },
         "mainEntity": [
           {
@@ -348,7 +411,7 @@ export default function Home() {
             "name": "Do you offer post-installation technical support?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, we offer ongoing Annual Maintenance Contracts (AMC) and 24/7 remote diagnostics support to resolve recording errors, connection issues, or hardware queries immediately."
+              "text": "Yes, post-installation service and support are available to assist with recording checks, connection queries, or hardware support."
             }
           }
         ]

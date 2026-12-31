@@ -139,7 +139,7 @@ export default function Testimonials() {
             {/* CTAs */}
             <div className="flex flex-col gap-3 pt-2">
               <a
-                href="https://www.google.com/maps/place/SIXTH+SENSE+TECHNOLOGIES/@8.4936996,76.9457896,861m/data=!3m1!1e3!4m18!1m9!3m8!1s0x3b05bb1e27c99aa5:0x9c5175a40c08c79!2sSIXTH+SENSE+TECHNOLOGIES!8m2!3d8.4936996!4d76.9483645!9m1!1b1!16s%2Fg%2F11gyft3n1w!3m7!1s0x3b05bb1e27c99aa5:0x9c5175a40c08c79!8m2!3d8.4936996!4d76.9483645!9m1!1b1!16s%2Fg%2F11gyft3n1w?entry=ttu&g_ep=EgoyMDI2MDcxNC4wIKXMDSoASAFQAw%3D%3D"
+                href="https://search.google.com/local/writereview?placeid=ChIJpZrJJx67BTsReYzAQFoXxQk"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white border border-border-light hover:border-primary/30 hover:bg-secondary-bg text-text-dark text-xs font-extrabold transition-all shadow-sm group cursor-pointer"

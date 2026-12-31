@@ -26,6 +26,6 @@ export const faqList: FAQItem[] = [
   },
   {
     question: "Do you offer post-installation technical support?",
-    answer: "Yes, we offer ongoing Annual Maintenance Contracts (AMC) and 24/7 remote diagnostics support to resolve recording errors, connection issues, or hardware queries immediately."
+    answer: "Yes, post-installation service and support are available to assist with recording checks, connection queries, or hardware support."
   }
 ];

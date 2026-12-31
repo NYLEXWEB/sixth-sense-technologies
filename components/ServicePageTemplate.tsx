@@ -46,8 +46,11 @@ export default function ServicePageTemplate({ slug }: ServicePageTemplateProps) 
     (item) => item.href !== `/${service.slug}`
   );
 
-  // Stitch uses 4 ultra-clean offering cards in the main bento strip
-  const topOfferings = service.offerings.slice(0, 4);
+  // Stitch uses 4 ultra-clean offering cards in the main bento strip (5 for AI CCTV Alert)
+  const topOfferings =
+    service.slug === "ai-cctv-alert-thiruvananthapuram"
+      ? service.offerings
+      : service.offerings.slice(0, 4);
 
   return (
     <>
@@ -173,7 +176,11 @@ export default function ServicePageTemplate({ slug }: ServicePageTemplateProps) 
               </h2>
             </motion.div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div
+              className={`grid grid-cols-1 sm:grid-cols-2 ${
+                topOfferings.length === 5 ? "lg:grid-cols-3" : "lg:grid-cols-4"
+              } gap-5`}
+            >
               {topOfferings.map((item, idx) => (
                 <motion.div
                   key={item.title}
@@ -220,6 +227,17 @@ export default function ServicePageTemplate({ slug }: ServicePageTemplateProps) 
                       </span>
                     ))}
                   </div>
+                  {service.slug === "cctv-installation-thiruvananthapuram" && (
+                    <div className="mt-5 pt-4 border-t border-[#E3E7EE]">
+                      <Link
+                        href="/ai-cctv-alert-thiruvananthapuram"
+                        className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#07549E] hover:underline"
+                      >
+                        <span>Looking for smart mobile alerts? Explore AI CCTV Alert</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                      </Link>
+                    </div>
+                  )}
                 </div>
               </motion.div>
             ) : (
@@ -237,10 +255,21 @@ export default function ServicePageTemplate({ slug }: ServicePageTemplateProps) 
                   <p className="text-[14px] leading-[1.65] text-[#525866]">
                     {service.features[0]?.description}
                   </p>
-                  {service.features[1] && (
+                    {service.features[1] && (
                     <p className="text-[13px] leading-[1.6] text-[#525866] mt-3">
                       {service.features[1].description}
                     </p>
+                  )}
+                  {service.slug === "ai-cctv-alert-thiruvananthapuram" && (
+                    <div className="mt-5">
+                      <Link
+                        href="/cctv-installation-thiruvananthapuram"
+                        className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#07549E] hover:underline"
+                      >
+                        <span>Explore CCTV Installation Services</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                      </Link>
+                    </div>
                   )}
                 </div>
               </motion.div>
@@ -336,9 +365,14 @@ export default function ServicePageTemplate({ slug }: ServicePageTemplateProps) 
                 <h2 className="text-[26px] sm:text-[34px] font-semibold tracking-[-0.025em] text-[#111315]">
                   Request a {service.serviceName} Quotation
                 </h2>
-                <p className="mt-2 text-[14px] text-[#525866] mb-7">
-                  Working Hours: {BUSINESS_INFO.workingHours} · Pulimood, Thiruvananthapuram
-                </p>
+                <div className="mt-2 text-[14px] text-[#525866] mb-7 space-y-1">
+                  <p className="font-semibold text-[#07549E]">
+                    FREE Site Visit &amp; Quotation · Call / WhatsApp: 97471 68484
+                  </p>
+                  <p>
+                    Working Hours: {BUSINESS_INFO.workingHours} · Pulimood, Thiruvananthapuram
+                  </p>
+                </div>
 
                 <SiteVisitForm
                   defaultService={service.serviceName}

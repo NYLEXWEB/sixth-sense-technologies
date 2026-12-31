@@ -18,6 +18,9 @@ const revealProps = {
 const GOOGLE_REVIEWS_URL =
   "https://www.google.com/maps/place/SIXTH+SENSE+TECHNOLOGIES/@8.4936996,76.9457896,861m/data=!3m1!1e3!4m18!1m9!3m8!1s0x3b05bb1e27c99aa5:0x9c5175a40c08c79!2sSIXTH+SENSE+TECHNOLOGIES!8m2!3d8.4936996!4d76.9483645!9m1!1b1!16s%2Fg%2F11gyft3n1w!3m7!1s0x3b05bb1e27c99aa5:0x9c5175a40c08c79!8m2!3d8.4936996!4d76.9483645!9m1!1b1!16s%2Fg%2F11gyft3n1w?entry=ttu&g_ep=EgoyMDI2MDcxNC4wIKXMDSoASAFQAw%3D%3D";
 
+const GOOGLE_WRITE_REVIEW_URL =
+  "https://search.google.com/local/writereview?placeid=ChIJpZrJJx67BTsReYzAQFoXxQk";
+
 interface Review {
   author_name: string;
   profile_photo_url: string;
@@ -167,7 +170,7 @@ export default function StitchGoogleReviews() {
 
             <div className="relative z-10 shrink-0">
               <BrandButton
-                href={GOOGLE_REVIEWS_URL}
+                href={GOOGLE_WRITE_REVIEW_URL}
                 variant="primary"
                 size="sm"
               >

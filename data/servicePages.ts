@@ -187,30 +187,134 @@ export const servicePagesData: Record<string, ServicePageData> = {
       {
         question: "How much does CCTV installation cost in Thiruvananthapuram?",
         answer:
-          "Our 4-Camera CCTV Package starts from ₹15,000. The final cost depends on the brand, camera type (IP or analog), number of cameras, storage size, and cabling length required for your property.",
+          "A 4-camera CCTV installation starts from ₹15,000, subject to site requirements. Final cost depends on camera brand, resolution, storage capacity, and cabling distance.",
       },
       {
-        question: "Do you provide site assessments and quotations?",
+        question: "Do you provide a free site visit?",
         answer:
-          "Yes. We provide site assessments in Thiruvananthapuram and our nearby service areas to inspect camera positions and share a clear quotation based on your requirements.",
+          "Yes, free site visit and quotation are available in Thiruvananthapuram and our nearby service areas to inspect camera positions and share a clear estimate.",
       },
       {
-        question: "Can I watch CCTV cameras live on my mobile?",
+        question: "Can I view CCTV footage on my mobile?",
         answer:
-          "Yes. Where a suitable internet connection is available, we configure the compatible mobile app on your smartphone so you can view live feeds and check recorded footage remotely.",
+          "Yes, compatible CCTV systems support remote live viewing on your smartphone where a suitable internet connection is available.",
       },
       {
-        question: "Which CCTV brands do you install?",
+        question: "Which CCTV brands do you support?",
         answer:
-          "We install systems from Hikvision, CP Plus, Dahua, Honeywell, and Bosch, selecting suitable models according to your property and budget.",
+          "We support and install Hikvision, CP Plus, Dahua, Honeywell, and Bosch CCTV systems.",
       },
       {
-        question: "Do you provide service after installation?",
+        question: "Do you provide support after installation?",
         answer:
-          "Yes. We offer maintenance and after-installation support for camera checks, configuration help, troubleshooting, and repairs.",
+          "Yes, post-installation service and support are available for camera checks, configuration help, troubleshooting, and repairs.",
       },
     ],
     contactServiceOption: "CCTV Integration",
+  },
+
+  "ai-cctv-alert-thiruvananthapuram": {
+    slug: "ai-cctv-alert-thiruvananthapuram",
+    serviceName: "AI CCTV Alert",
+    eyebrow: "Smart Detection & Mobile Alerts",
+    heading: "AI CCTV Alert in Thiruvananthapuram",
+    intro:
+      "Get instant mobile notifications when suspicious movement or people are detected on your property. Sixth Sense Technologies installs AI CCTV Alert systems and assesses existing CCTV setups for smart alert upgrades across Thiruvananthapuram.",
+    heroImage: "/images/smart-wifi-outdoor-security-camera-installation.png",
+    heroImageAlt: "AI CCTV Alert smart security camera installation in Thiruvananthapuram",
+    secondaryImage: "/stitch/cctv.png",
+    secondaryImageAlt: "AI-enabled CCTV surveillance monitoring and mobile alert setup",
+    whatsappText:
+      "Hi, I would like to inquire about AI CCTV Alert in Thiruvananthapuram and request a FREE Site Visit & Quotation.",
+    offeringsHeading: "What We Offer",
+    offeringsSubheading:
+      "Smart AI detection, remote live viewing, night-time scheduling, and compatible system upgrades.",
+    offerings: [
+      {
+        title: "Smart AI Detection",
+        description:
+          "AI cameras detect suspicious movement and people and send instant alerts to the owner's mobile phone.",
+        icon: Shield,
+      },
+      {
+        title: "Remote Live Viewing",
+        description:
+          "View your CCTV camera footage live from anywhere using your mobile phone when connected to a suitable internet connection.",
+        icon: Smartphone,
+      },
+      {
+        title: "Existing CCTV Upgrade",
+        description:
+          "Existing CCTV systems can be upgraded to support smart AI alerts, subject to compatibility and technical assessment.",
+        icon: Wrench,
+      },
+      {
+        title: "Night-Time Scheduling",
+        description:
+          "Alerts can be specially scheduled for night-time hours according to your property and security requirements.",
+        icon: Clock,
+      },
+      {
+        title: "Two-Way Talk",
+        description:
+          "Speak back through compatible cameras using the two-way communication feature, depending on the selected camera hardware.",
+        icon: Volume2,
+      },
+    ],
+    featuresHeading: "Key Capabilities & Compatibility",
+    featuresSubheading:
+      "Honest technical assessment for new AI CCTV Alert installations and upgrades to existing CCTV systems.",
+    features: [
+      {
+        title: "Smart AI Detection & Night-Time Scheduling",
+        description:
+          "AI cameras detect suspicious movement and people and send instant alerts to your mobile phone, with custom night-time alert schedules.",
+      },
+      {
+        title: "Existing CCTV Upgrade & Two-Way Talk",
+        description:
+          "Existing CCTV systems may be upgraded for smart AI alerts subject to compatibility and technical assessment. Two-way talk is available on compatible camera models.",
+      },
+    ],
+    pricing: {
+      confirmed: false,
+      badge: "FREE Site Visit & Quotation",
+      headline: "Contact Us for Pricing & Quotation",
+      note: "Final pricing depends on whether you are installing new AI cameras or upgrading an existing compatible CCTV system, camera count, and site requirements.",
+      bullets: [
+        "FREE Site Visit & Quotation across Thiruvananthapuram",
+        "Compatibility and technical assessment for existing CCTV systems",
+        "Mobile app configuration, alert scheduling, and post-installation support",
+      ],
+    },
+    faqs: [
+      {
+        question: "What is an AI CCTV alert system?",
+        answer:
+          "An AI CCTV alert system uses smart detection cameras or recorders to identify suspicious movement and people and send instant notifications to your mobile phone.",
+      },
+      {
+        question: "Can my existing CCTV system be upgraded?",
+        answer:
+          "Many existing CCTV systems can be upgraded to support smart AI alerts, subject to compatibility and a technical assessment of your current cameras, cabling, and DVR/NVR.",
+      },
+      {
+        question: "Can I schedule alerts specifically for night-time?",
+        answer:
+          "Yes, alerts can be scheduled specifically for night-time hours or custom time windows according to your requirements.",
+      },
+      {
+        question: "Can I talk through the CCTV camera?",
+        answer:
+          "Yes, compatible cameras that include built-in microphone and speaker hardware support two-way talk. Not every camera model includes two-way audio, so we recommend compatible models based on your needs.",
+      },
+      {
+        question: "Do I need an internet connection to receive mobile alerts?",
+        answer:
+          "Yes, a working internet connection at the site and on your mobile phone is required for remote live viewing and receiving instant mobile alerts.",
+      },
+    ],
+    contactServiceOption: "AI CCTV Alert",
   },
 
   "gate-automation-thiruvananthapuram": {
@@ -317,29 +421,29 @@ export const servicePagesData: Record<string, ServicePageData> = {
     },
     faqs: [
       {
-        question: "Do you install sliding and swing gate automation?",
+        question: "What is the difference between sliding and swing gate automation?",
         answer:
-          "Yes. We install both automatic sliding gate systems and automatic swing gate systems for residential and commercial entrances in Thiruvananthapuram.",
+          "Sliding gate automation moves a gate horizontally along a track and suits straight driveways with limited inward space, while swing gate automation opens single or double gate leaves inward or outward on hinges.",
       },
       {
-        question: "Can I operate my gate using a remote?",
+        question: "Can I operate an automated gate using a remote?",
         answer:
           "Yes. Our gate automation setups include remote-controlled operation so you can open and close the gate conveniently from inside your home or vehicle.",
       },
       {
-        question: "Does the system support power backup?",
+        question: "Is power backup available?",
         answer:
-          "Power backup availability depends on the selected gate automation system and model. Some models support battery backup or external inverter connection, while others rely on manual release during outages. We will explain the options for your chosen model during the site visit.",
+          "Power backup availability depends on the selected gate automation system and model. Some models support battery backup or inverter connection, while others use manual release during power outages.",
       },
       {
-        question: "Can existing gates be automated?",
+        question: "How much does gate automation cost in Thiruvananthapuram?",
         answer:
-          "In many cases, yes. As long as the existing gate structure, tracks, or hinges are in good working condition, automation can be added. We inspect the gate on-site first to confirm suitability.",
+          "Gate automation starts from ₹35,000, depending on gate type (sliding or swing), gate size and weight, motor brand, and site requirements.",
       },
       {
-        question: "Do you provide installation and maintenance?",
+        question: "Do you provide installation and support?",
         answer:
-          "Yes. We handle complete installation, testing, and ongoing maintenance and servicing for gate automation systems.",
+          "Yes. We handle complete installation, testing, and post-installation maintenance and servicing for gate automation systems.",
       },
     ],
     contactServiceOption: "Gate Automation",
@@ -438,29 +542,29 @@ export const servicePagesData: Record<string, ServicePageData> = {
     },
     faqs: [
       {
-        question: "What is a smart door lock?",
-        answer:
-          "A Smart Door Lock is an electronic door lock that allows keyless entry using methods such as fingerprint recognition, PIN codes, or RFID cards, depending on the selected model.",
-      },
-      {
-        question: "Can I unlock the door using my fingerprint?",
+        question: "Can smart door locks be opened using fingerprints?",
         answer:
           "Yes, if you choose a fingerprint-enabled Smart Door Lock model. Available unlocking methods vary by model, and we help you select the right Smart Door Lock for your needs.",
       },
       {
-        question: "Do smart locks support PIN and card access?",
+        question: "Do smart locks support PIN and access cards?",
         answer:
-          "Many Smart Door Lock models support PIN/password entry and RFID card unlocking, either individually or alongside fingerprint access. Exact support depends on the selected model.",
+          "Many Smart Door Lock models support PIN/password entry and RFID access card unlocking, either individually or alongside fingerprint access depending on the selected model.",
       },
       {
-        question: "Can smart locks be installed on existing doors?",
+        question: "Are smart locks compatible with every door?",
         answer:
-          "Yes, a Smart Door Lock can often be installed on existing doors, provided the door material, thickness, and frame condition match the lock requirements. We inspect your door before installation.",
+          "Not every smart lock fits every door. Compatibility depends on door material, thickness, and frame condition, so we inspect your door before recommending and installing a model.",
       },
       {
-        question: "What happens if the battery runs out?",
+        question: "How much does a smart door lock cost?",
         answer:
-          "Depending on the selected Smart Door Lock model, locks typically notify you when the battery is low and may include backup entry options such as a physical override key or an external emergency power port. We explain the exact backup method for your chosen model during setup.",
+          "Smart Door Lock models start from ₹4,500, depending on the model, supported unlocking methods, and door installation requirements.",
+      },
+      {
+        question: "Do you provide installation?",
+        answer:
+          "Yes, we provide door compatibility checks, professional Smart Door Lock installation, alignment, and initial user setup in Thiruvananthapuram.",
       },
     ],
     contactServiceOption: "Biometric Entrance Access",
