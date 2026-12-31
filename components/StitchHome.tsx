@@ -85,19 +85,19 @@ export default function StitchHome() {
             sizes="100vw"
             className="object-cover object-[72%_bottom] md:object-[78%_center] lg:object-right"
           />
-          {/* Airy directional scrim keeping the villa crisp on the right and text sharp on the left */}
+          {/* Airy soft radial/vertical veil keeping centered hero text crisp over the villa */}
           <div
             className="absolute inset-0 hidden md:block"
             style={{
               background:
-                "linear-gradient(90deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.72) 38%, rgba(255,255,255,0.16) 62%, rgba(255,255,255,0) 100%)",
+                "radial-gradient(ellipse 68% 62% at 50% 42%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.70) 58%, rgba(255,255,255,0.18) 100%)",
             }}
           />
           <div
             className="absolute inset-0 md:hidden"
             style={{
               background:
-                "linear-gradient(180deg, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.82) 52%, rgba(255,255,255,0.22) 82%, rgba(255,255,255,0.88) 100%)",
+                "linear-gradient(180deg, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.82) 52%, rgba(255,255,255,0.28) 82%, rgba(255,255,255,0.90) 100%)",
             }}
           />
           {/* Subtle seamless white bottom transition into next section */}
@@ -112,28 +112,28 @@ export default function StitchHome() {
 
         {/* Hero Foreground Content */}
         <div className="relative z-10 max-w-[1220px] w-full mx-auto px-5 md:px-8 pt-28 md:pt-32 pb-8 md:pb-10 flex-1 flex flex-col justify-between gap-8">
-          <div className="flex-1 flex items-center">
+          <div className="flex-1 flex items-center justify-center">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: easeCurve }}
-              className="max-w-[560px]"
+              className="max-w-[700px] text-center flex flex-col items-center"
             >
               <div className="glass-pill-overlay inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[12px] font-medium text-[#111315] mb-5">
                 <span className="w-2 h-2 rounded-full bg-[#EBBC02] shrink-0" />
                 <span>Thiruvananthapuram &amp; GCC · Senixglobal</span>
               </div>
 
-              <h1 className="text-[36px] leading-[1.08] sm:text-[50px] lg:text-[62px] lg:leading-[1.04] font-semibold tracking-[-0.03em] text-[#111315]">
+              <h1 className="heading-gradient-animated text-[36px] leading-[1.08] sm:text-[52px] lg:text-[64px] lg:leading-[1.05] tracking-[-0.03em]">
                 Smart security for modern spaces.
               </h1>
 
-              <p className="mt-4 text-[15px] md:text-[17px] leading-[1.6] text-[#3B4252] max-w-[480px]">
+              <p className="mt-4 text-[15px] md:text-[17px] leading-[1.6] text-[#3B4252] max-w-[520px]">
                 CCTV, gate automation, Smart Door Locks, and IT infrastructure—installed with 15 years of field precision.
               </p>
 
               {/* Primary Pill CTAs */}
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
                 <Link
                   href="#contact"
                   className="stitch-btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-full text-[13px] md:text-[14px] font-semibold"
@@ -231,19 +231,19 @@ export default function StitchHome() {
         <div className="max-w-[1220px] mx-auto">
           <motion.div
             {...revealProps}
-            className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 md:mb-12"
+            className="mb-10 md:mb-12 flex flex-col items-center md:grid md:grid-cols-[1fr_auto_1fr] md:items-center gap-3 md:gap-6"
           >
-            <div>
-              <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#07549E] mb-2">
+            <div className="self-start md:justify-self-start">
+              <span className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#07549E] whitespace-nowrap">
+                <span className="w-7 h-[2px] bg-[#EBBC02] rounded-full shrink-0" />
                 Core Solutions
               </span>
-              <h2 className="text-[28px] sm:text-[36px] md:text-[42px] font-semibold tracking-[-0.025em] leading-[1.12] text-[#111315]">
-                Seven engineered systems.
-              </h2>
             </div>
-            <p className="text-[14px] md:text-[15px] text-[#525866] max-w-[340px] leading-[1.55]">
-              Every system is selected after a physical site survey, installed cleanly, and supported long-term.
-            </p>
+            <h2 className="text-center text-[30px] sm:text-[38px] md:text-[46px] tracking-[-0.025em] leading-[1.14]">
+              <span className="block text-[#111315]">Seven Engineered Systems.</span>
+              <span className="block heading-gradient-animated">Built for Every Space.</span>
+            </h2>
+            <div className="hidden md:block" aria-hidden="true" />
           </motion.div>
 
           {/* Row 1: Two large featured cards (CCTV + Gate Automation) */}
@@ -477,13 +477,21 @@ export default function StitchHome() {
       {/* 3. EXECUTION PROCESS */}
       <section id="process" className="py-16 md:py-24 px-5 md:px-8">
         <div className="max-w-[1220px] mx-auto">
-          <motion.div {...revealProps} className="mb-10 md:mb-12">
-            <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#07549E] mb-2">
-              Execution Process
-            </span>
-            <h2 className="text-[28px] sm:text-[36px] md:text-[42px] font-semibold tracking-[-0.025em] leading-[1.12] text-[#111315]">
-              From site inspection to ongoing support.
+          <motion.div
+            {...revealProps}
+            className="mb-10 md:mb-12 flex flex-col items-center md:grid md:grid-cols-[1fr_auto_1fr] md:items-center gap-3 md:gap-6"
+          >
+            <div className="self-start md:justify-self-start">
+              <span className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#07549E] whitespace-nowrap">
+                <span className="w-7 h-[2px] bg-[#EBBC02] rounded-full shrink-0" />
+                Execution Process
+              </span>
+            </div>
+            <h2 className="text-center text-[30px] sm:text-[38px] md:text-[46px] tracking-[-0.025em] leading-[1.14]">
+              <span className="block text-[#111315]">Clear Process, Step by Step.</span>
+              <span className="block heading-gradient-animated">From Inspection to Support.</span>
             </h2>
+            <div className="hidden md:block" aria-hidden="true" />
           </motion.div>
 
           <motion.div

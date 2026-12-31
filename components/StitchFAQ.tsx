@@ -19,22 +19,30 @@ export default function StitchFAQ() {
 
   return (
     <section id="faq" className="py-16 md:py-24 px-5 md:px-8">
-      <div className="max-w-[1220px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        {/* Left Header */}
-        <motion.div {...revealProps} className="lg:col-span-5 space-y-3">
-          <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#07549E]">
-            Support Desk
-          </span>
-          <h2 className="text-[28px] sm:text-[36px] md:text-[42px] font-semibold tracking-[-0.025em] leading-[1.12] text-[#111315]">
-            Frequently Asked Questions
+      <div className="max-w-[1220px] mx-auto">
+        {/* Header: Kicker Left Aligned Inline with Centered 2-Line Heading */}
+        <motion.div
+          {...revealProps}
+          className="mb-10 flex flex-col items-center md:grid md:grid-cols-[1fr_auto_1fr] md:items-center gap-3 md:gap-6"
+        >
+          <div className="self-start md:justify-self-start">
+            <span className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#07549E] whitespace-nowrap">
+              <span className="w-7 h-[2px] bg-[#EBBC02] rounded-full shrink-0" />
+              Support Desk
+            </span>
+          </div>
+          <h2 className="text-center text-[30px] sm:text-[38px] md:text-[46px] tracking-[-0.025em] leading-[1.14]">
+            <span className="block text-[#111315]">Frequently Asked Questions.</span>
+            <span className="block heading-gradient-animated">Clear Answers Before You Start.</span>
           </h2>
-          <p className="text-[14px] md:text-[15px] text-[#525866] leading-[1.6] max-w-[380px]">
-            Quick answers about Sixth Sense Technologies, Senixglobal regions, installation, and post-installation support.
-          </p>
+          <div className="hidden md:block" aria-hidden="true" />
         </motion.div>
 
-        {/* Right Clean Hairline Accordion */}
-        <motion.div {...revealProps} className="lg:col-span-7 border-t border-[#E3E7EE]">
+        {/* Centered Clean Hairline Accordion */}
+        <motion.div
+          {...revealProps}
+          className="max-w-[820px] mx-auto border-t border-[#E3E7EE]"
+        >
           {faqList.map((faq, idx) => {
             const isOpen = openIdx === idx;
             return (

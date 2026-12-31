@@ -35,20 +35,19 @@ export default function StitchGlobalFootprint() {
         {/* Clean Minimal Header */}
         <motion.div
           {...revealProps}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10"
+          className="mb-10 flex flex-col items-center md:grid md:grid-cols-[1fr_auto_1fr] md:items-center gap-3 md:gap-6"
         >
-          <div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EAF2FF] text-[#07549E] text-[11px] font-semibold uppercase tracking-[0.06em] mb-3">
-              <Globe className="w-3.5 h-3.5 shrink-0" />
+          <div className="self-start md:justify-self-start">
+            <span className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#07549E] whitespace-nowrap">
+              <span className="w-7 h-[2px] bg-[#EBBC02] rounded-full shrink-0" />
               Global Footprint
             </span>
-            <h2 className="text-[28px] sm:text-[36px] md:text-[42px] font-semibold tracking-[-0.025em] leading-[1.12] text-[#111315]">
-              Our International Presence
-            </h2>
           </div>
-          <p className="text-[14px] md:text-[15px] text-[#525866] max-w-[360px] leading-[1.55]">
-            Five regions across India and the GCC. Select any country to view details.
-          </p>
+          <h2 className="text-center text-[30px] sm:text-[38px] md:text-[46px] tracking-[-0.025em] leading-[1.14]">
+            <span className="block text-[#111315]">International Presence.</span>
+            <span className="block heading-gradient-animated">Five Regions Under Senixglobal.</span>
+          </h2>
+          <div className="hidden md:block" aria-hidden="true" />
         </motion.div>
 
         {/* Minimal 5-Region Selector Cards */}

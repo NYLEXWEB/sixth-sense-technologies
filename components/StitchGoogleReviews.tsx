@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import { Star, ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
+import { Star, ArrowUpRight } from "lucide-react";
 import reviewsFallback from "@/data/google_reviews_cache.json";
 
 const easeCurve = [0.22, 1, 0.36, 1] as const;
@@ -75,7 +75,6 @@ export default function StitchGoogleReviews() {
     user_ratings_total: reviewsFallback.user_ratings_total,
     reviews: reviewsFallback.reviews,
   });
-  const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let mounted = true;
@@ -98,135 +97,145 @@ export default function StitchGoogleReviews() {
     };
   }, []);
 
-  const scrollTrack = (direction: "left" | "right") => {
-    const el = scrollRef.current;
-    if (!el) return;
-    const step = Math.max(300, Math.min(el.clientWidth * 0.8, 420));
-    el.scrollBy({
-      left: direction === "left" ? -step : step,
-      behavior: "smooth",
-    });
-  };
+  // Build seamless duplicated track for continuous right-bound curved auto-scroll
+  const loopReviews = useMemo(() => {
+    const items = data.reviews;
+    if (items.length === 0) return [];
+    return [...items, ...items];
+  }, [data.reviews]);
+
+  // Subtle repeating arc offsets & soft tilts to give a gentle rounded feel (never harsh)
+  const arcStyles = [
+    "translate-y-2.5 -rotate-[1.2deg]",
+    "-translate-y-1 rotate-[0.4deg]",
+    "-translate-y-2.5 -rotate-[0.6deg]",
+    "translate-y-1 rotate-[1.2deg]",
+  ];
 
   return (
     <section id="reviews" className="py-16 md:py-24 px-5 md:px-8">
       <div className="max-w-[1220px] mx-auto">
-        {/* Top Row: Heading + Official Google Rating Summary */}
+        {/* Header: Kicker Left Aligned Inline with Centered 2-Line Heading */}
         <motion.div
           {...revealProps}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-10 md:mb-12"
+          className="mb-8 md:mb-10 flex flex-col items-center md:grid md:grid-cols-[1fr_auto_1fr] md:items-center gap-3 md:gap-6"
         >
-          <div className="lg:col-span-6 space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F5F7FA] border border-[#E3E7EE] text-[12px] font-semibold text-[#111315]">
-              <GoogleIcon className="w-4 h-4" />
-              <span>Google Reviews</span>
-            </div>
-            <h2 className="text-[28px] sm:text-[36px] md:text-[42px] font-semibold tracking-[-0.025em] leading-[1.12] text-[#111315]">
-              What our clients say.
-            </h2>
-            <p className="text-[14px] md:text-[15px] text-[#525866] max-w-[440px] leading-[1.6]">
-              Verified feedback from homeowners and commercial clients on our Google Business profile.
-            </p>
+          <div className="self-start md:justify-self-start">
+            <span className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#07549E] whitespace-nowrap">
+              <span className="w-7 h-[2px] bg-[#EBBC02] rounded-full shrink-0" />
+              <GoogleIcon className="w-3.5 h-3.5" />
+              Google Reviews
+            </span>
           </div>
-
-          <div className="lg:col-span-6">
-            <div className="relative overflow-hidden bg-[#0B1220] border border-white/10 shadow-[0_20px_50px_rgba(11,18,32,0.24)] rounded-[24px] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-              {/* Subtle ambient brand glow */}
-              <div className="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-[#07549E]/35 blur-2xl" />
-
-              <div className="relative z-10 flex items-center gap-4">
-                <div className="w-13 h-13 rounded-[18px] bg-white flex items-center justify-center shrink-0 shadow-sm">
-                  <GoogleIcon className="w-7 h-7" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[28px] font-semibold tracking-[-0.03em] text-white leading-none tabular-nums-clean">
-                      {data.rating.toFixed(1)}
-                    </span>
-                    <div className="flex items-center gap-0.5">
-                      {[...Array(5)].map((_, i) => (
-                        <Star
-                          key={i}
-                          className="w-4 h-4 text-[#EBBC02] fill-[#EBBC02]"
-                        />
-                      ))}
-                    </div>
-                  </div>
-                  <p className="text-[13px] text-slate-300 mt-1 tabular-nums-clean">
-                    Based on {data.user_ratings_total} Google Reviews
-                  </p>
-                </div>
-              </div>
-
-              <a
-                href={GOOGLE_REVIEWS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="relative z-10 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-[#07549E] hover:bg-[#0967C2] text-white text-[13px] font-semibold shrink-0 shadow-[0_8px_22px_rgba(7,84,158,0.4)] hover:scale-[1.02] active:scale-[0.98] transition-all"
-              >
-                <span>Write a Review</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
+          <h2 className="text-center text-[30px] sm:text-[38px] md:text-[46px] tracking-[-0.025em] leading-[1.14]">
+            <span className="block text-[#111315]">What Our Clients Say.</span>
+            <span className="block heading-gradient-animated">Rated 5.0 Across 98 Reviews.</span>
+          </h2>
+          <div className="hidden md:block" aria-hidden="true" />
         </motion.div>
 
-        {/* Carousel Track */}
-        <div
-          ref={scrollRef}
-          className="flex gap-4 md:gap-5 overflow-x-auto snap-x snap-mandatory pb-3 -mx-5 px-5 md:mx-0 md:px-0"
-          style={{ scrollbarWidth: "none" }}
-        >
-          {data.reviews.map((review, idx) => (
-            <motion.article
-              key={`${review.author_name}-${idx}`}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: "some" }}
-              transition={{ duration: 0.45, delay: Math.min(idx, 3) * 0.05, ease: easeCurve }}
-              className="bg-[#F5F7FA] rounded-[24px] p-6 w-[300px] sm:w-[350px] lg:w-[376px] shrink-0 snap-start flex flex-col justify-between min-h-[250px]"
-            >
+        {/* Dark Google Rating Summary Card */}
+        <motion.div {...revealProps} className="max-w-[680px] mx-auto mb-10">
+          <div className="relative overflow-hidden bg-[#0B1220] border border-white/10 shadow-[0_20px_50px_rgba(11,18,32,0.24)] rounded-[24px] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            {/* Subtle ambient brand glow */}
+            <div className="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-[#07549E]/35 blur-2xl" />
+
+            <div className="relative z-10 flex items-center gap-4">
+              <div className="w-13 h-13 rounded-[18px] bg-white flex items-center justify-center shrink-0 shadow-sm">
+                <GoogleIcon className="w-7 h-7" />
+              </div>
               <div>
-                <div className="flex items-center justify-between gap-2 mb-4">
+                <div className="flex items-center gap-2">
+                  <span className="text-[28px] font-semibold tracking-[-0.03em] text-white leading-none tabular-nums-clean">
+                    {data.rating.toFixed(1)}
+                  </span>
                   <div className="flex items-center gap-0.5">
                     {[...Array(5)].map((_, i) => (
                       <Star
                         key={i}
-                        className={`w-4 h-4 ${
-                          i < review.rating
-                            ? "text-[#EBBC02] fill-[#EBBC02]"
-                            : "text-[#D0D7E2]"
-                        }`}
+                        className="w-4 h-4 text-[#EBBC02] fill-[#EBBC02]"
                       />
                     ))}
                   </div>
-                  <GoogleIcon className="w-4.5 h-4.5" />
                 </div>
-
-                <p className="text-[14px] leading-[1.65] text-[#111315] line-clamp-5">
-                  &ldquo;{review.text}&rdquo;
+                <p className="text-[13px] text-slate-300 mt-1 tabular-nums-clean">
+                  Based on {data.user_ratings_total} Google Reviews
                 </p>
               </div>
+            </div>
 
-              <div className="flex items-center gap-3 pt-5 mt-5 border-t border-[#E3E7EE]/80">
-                <div className="w-9 h-9 rounded-full bg-[#EAF2FF] text-[#07549E] flex items-center justify-center text-[12px] font-semibold shrink-0">
-                  {getInitials(review.author_name)}
-                </div>
-                <div className="min-w-0">
-                  <div className="text-[13px] font-semibold text-[#111315] truncate">
-                    {review.author_name}
+            <a
+              href={GOOGLE_REVIEWS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative z-10 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-[#07549E] hover:bg-[#0967C2] text-white text-[13px] font-semibold shrink-0 shadow-[0_8px_22px_rgba(7,84,158,0.4)] hover:scale-[1.02] active:scale-[0.98] transition-all"
+            >
+              <span>Write a Review</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+          </div>
+        </motion.div>
+
+        {/* Gently Curved Right-Scrolling Reviews Marquee */}
+        <div
+          className="reviews-marquee-wrap relative overflow-hidden py-6 -mx-5 px-5 md:mx-0 md:px-0"
+          style={{ perspective: "1200px" }}
+        >
+          {/* Soft white edge fade masks */}
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-white to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-white to-transparent z-10" />
+
+          <div className="reviews-marquee-right flex items-stretch gap-5 md:gap-6 w-max">
+            {loopReviews.map((review, idx) => {
+              const arc = arcStyles[idx % arcStyles.length];
+              return (
+                <article
+                  key={`${review.author_name}-${idx}`}
+                  className={`bg-[#F5F7FA] rounded-[24px] p-6 w-[300px] sm:w-[350px] lg:w-[376px] shrink-0 flex flex-col justify-between min-h-[250px] border border-[#E3E7EE]/70 shadow-[0_10px_28px_rgba(17,19,21,0.04)] transition-transform duration-300 hover:rotate-0 hover:-translate-y-2 hover:shadow-[0_16px_38px_rgba(17,19,21,0.08)] ${arc}`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <div className="flex items-center gap-0.5">
+                        {[...Array(5)].map((_, i) => (
+                          <Star
+                            key={i}
+                            className={`w-4 h-4 ${
+                              i < review.rating
+                                ? "text-[#EBBC02] fill-[#EBBC02]"
+                                : "text-[#D0D7E2]"
+                            }`}
+                          />
+                        ))}
+                      </div>
+                      <GoogleIcon className="w-4.5 h-4.5" />
+                    </div>
+
+                    <p className="text-[14px] leading-[1.65] text-[#111315] line-clamp-5">
+                      &ldquo;{review.text}&rdquo;
+                    </p>
                   </div>
-                  <div className="text-[11px] text-[#525866] truncate">
-                    {review.relative_time_description} · Google
+
+                  <div className="flex items-center gap-3 pt-5 mt-5 border-t border-[#E3E7EE]/80">
+                    <div className="w-9 h-9 rounded-full bg-[#EAF2FF] text-[#07549E] flex items-center justify-center text-[12px] font-semibold shrink-0">
+                      {getInitials(review.author_name)}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-[13px] font-semibold text-[#111315] truncate">
+                        {review.author_name}
+                      </div>
+                      <div className="text-[11px] text-[#525866] truncate">
+                        {review.relative_time_description} · Google
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
-            </motion.article>
-          ))}
+                </article>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Bottom Controls + View All Link */}
-        <div className="mt-5 flex items-center justify-between gap-4">
+        {/* View All Link */}
+        <div className="mt-4 flex items-center justify-center">
           <a
             href={GOOGLE_REVIEWS_URL}
             target="_blank"
@@ -237,25 +246,6 @@ export default function StitchGoogleReviews() {
             <span>View all reviews on Google Maps</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
-
-          <div className="hidden sm:flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => scrollTrack("left")}
-              aria-label="Previous reviews"
-              className="stitch-btn-secondary w-9 h-9 rounded-full flex items-center justify-center cursor-pointer"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollTrack("right")}
-              aria-label="Next reviews"
-              className="stitch-btn-secondary w-9 h-9 rounded-full flex items-center justify-center cursor-pointer"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
         </div>
       </div>
     </section>
