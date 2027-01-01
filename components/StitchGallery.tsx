@@ -19,8 +19,7 @@ interface GalleryItem {
   src: string;
   title: string;
   category: string;
-  location: string;
-  region: "Kerala" | "GCC";
+  group: "Security" | "Automation";
   spanClass: string;
   aspectClass: string;
 }
@@ -29,65 +28,60 @@ const galleryItems: GalleryItem[] = [
   {
     num: "01",
     src: "/images/driveway-surveillance-bullet-security-camera-kowdiar.webp",
-    title: "Driveway Surveillance",
-    category: "CCTV Installation",
-    location: "Kowdiar, Thiruvananthapuram",
-    region: "Kerala",
+    title: "CCTV Surveillance",
+    category: "Outdoor Security",
+    group: "Security",
     spanClass: "lg:col-span-7",
     aspectClass: "aspect-[16/10] lg:aspect-[16/9.5]",
   },
   {
     num: "02",
     src: "/images/heavy-duty-automatic-driveway-swing-gate-muscat.png",
-    title: "Automatic Driveway Gate",
-    category: "Gate Automation",
-    location: "Muscat, Oman",
-    region: "GCC",
+    title: "Gate Automation",
+    category: "Automatic Gates",
+    group: "Automation",
     spanClass: "lg:col-span-5",
     aspectClass: "aspect-[4/3] lg:aspect-[5/4.18]",
   },
   {
     num: "03",
     src: "/images/smart-intercom-villa-gate-video-door-phone-sasthamangalam.webp",
-    title: "Villa Gate Intercom",
-    category: "Video Door Phone",
-    location: "Sasthamangalam, Thiruvananthapuram",
-    region: "Kerala",
+    title: "Video Door Phone",
+    category: "Intercom Systems",
+    group: "Security",
     spanClass: "lg:col-span-4",
     aspectClass: "aspect-[4/3] lg:aspect-[4/4.2]",
   },
   {
     num: "04",
     src: "/images/biometric-entrance-gateway-access-control-trivandrum.webp",
-    title: "Biometric Entrance Gateway",
-    category: "Access Control & Biometrics",
-    location: "Technopark, Thiruvananthapuram",
-    region: "Kerala",
+    title: "Access Control & Biometrics",
+    category: "Biometric Entry",
+    group: "Security",
     spanClass: "lg:col-span-4",
     aspectClass: "aspect-[4/3] lg:aspect-[4/4.2]",
   },
   {
     num: "05",
     src: "/images/smart-home-automation-wall-controller-panel-dubai.png",
-    title: "Wall Controller Panel",
-    category: "Home Automation",
-    location: "Dubai, UAE",
-    region: "GCC",
+    title: "Home Automation",
+    category: "Smart Controls",
+    group: "Automation",
     spanClass: "lg:col-span-4",
     aspectClass: "aspect-[4/3] lg:aspect-[4/4.2]",
   },
 ];
 
-type FilterKey = "All" | "Kerala" | "GCC";
+type FilterKey = "All" | "Security" | "Automation";
 
 export default function StitchGallery() {
-  const [regionFilter, setRegionFilter] = useState<FilterKey>("All");
+  const [groupFilter, setGroupFilter] = useState<FilterKey>("All");
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
 
   const visibleItems = useMemo(() => {
-    if (regionFilter === "All") return galleryItems;
-    return galleryItems.filter((item) => item.region === regionFilter);
-  }, [regionFilter]);
+    if (groupFilter === "All") return galleryItems;
+    return galleryItems.filter((item) => item.group === groupFilter);
+  }, [groupFilter]);
 
   useEffect(() => {
     if (activeIdx === null) return;
@@ -109,16 +103,16 @@ export default function StitchGallery() {
   }, [activeIdx, visibleItems.length]);
 
   const filters: { key: FilterKey; label: string; count: number }[] = [
-    { key: "All", label: "All Projects", count: galleryItems.length },
+    { key: "All", label: "All Systems", count: galleryItems.length },
     {
-      key: "Kerala",
-      label: "Thiruvananthapuram",
-      count: galleryItems.filter((i) => i.region === "Kerala").length,
+      key: "Security",
+      label: "Security & Entry",
+      count: galleryItems.filter((i) => i.group === "Security").length,
     },
     {
-      key: "GCC",
-      label: "GCC Region",
-      count: galleryItems.filter((i) => i.region === "GCC").length,
+      key: "Automation",
+      label: "Automation",
+      count: galleryItems.filter((i) => i.group === "Automation").length,
     },
   ];
 
@@ -133,12 +127,12 @@ export default function StitchGallery() {
           <div className="self-start md:justify-self-start">
             <span className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#07549E] whitespace-nowrap">
               <span className="w-7 h-[2px] bg-[#EBBC02] rounded-full shrink-0" />
-              Recent Work
+              Gallery
             </span>
           </div>
           <h2 className="text-center text-[30px] sm:text-[38px] md:text-[46px] tracking-[-0.025em] leading-[1.14]">
-            <span className="block text-[#111315]">Real Installations.</span>
-            <span className="block heading-gradient-animated">Across Kerala &amp; the GCC.</span>
+            <span className="block text-[#111315]">Solutions Showcase.</span>
+            <span className="block heading-gradient-animated">Security &amp; Smart Automation.</span>
           </h2>
           <div className="hidden md:block" aria-hidden="true" />
         </motion.div>
@@ -146,13 +140,13 @@ export default function StitchGallery() {
         {/* Minimal Editorial Underline Filter Tabs */}
         <div className="flex flex-wrap items-center justify-center gap-6 md:gap-8 border-b border-[#E3E7EE] mb-10 md:mb-12">
           {filters.map((f) => {
-            const isActive = regionFilter === f.key;
+            const isActive = groupFilter === f.key;
             return (
               <button
                 key={f.key}
                 type="button"
                 onClick={() => {
-                  setRegionFilter(f.key);
+                  setGroupFilter(f.key);
                   setActiveIdx(null);
                 }}
                 className={`relative pb-3.5 text-[13px] md:text-[14px] tracking-[0.01em] transition-colors cursor-pointer whitespace-nowrap ${isActive
@@ -179,13 +173,13 @@ export default function StitchGallery() {
         {/* Asymmetric Editorial Spread (7/5 + 4/4/4) with Sharp Square Edges */}
         <AnimatePresence mode="wait">
           <motion.div
-            key={regionFilter}
+            key={groupFilter}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.28, ease: easeCurve }}
             className={
-              regionFilter === "All"
+              groupFilter === "All"
                 ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-10"
                 : "grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-10"
             }
@@ -195,20 +189,20 @@ export default function StitchGallery() {
                 key={item.src}
                 type="button"
                 onClick={() => setActiveIdx(idx)}
-                className={`group text-left cursor-pointer flex flex-col ${regionFilter === "All" ? item.spanClass : ""
+                className={`group text-left cursor-pointer flex flex-col ${groupFilter === "All" ? item.spanClass : ""
                   }`}
               >
                 {/* Sharp Square-Cornered Borderless Photograph */}
                 <div
                   className={`relative w-full overflow-hidden rounded-none bg-[#F5F7FA] ${
-                    regionFilter === "All"
+                    groupFilter === "All"
                       ? item.aspectClass
                       : "aspect-[16/10]"
                   }`}
                 >
                   <Image
                     src={item.src}
-                    alt={`${item.title} — ${item.location}`}
+                    alt={`${item.title} — ${item.category}`}
                     fill
                     sizes="(max-width: 768px) 100vw, 760px"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
@@ -231,10 +225,7 @@ export default function StitchGallery() {
                     </h3>
                   </div>
                   <div className="text-[12px] text-[#525866] text-right shrink-0 truncate max-w-[46%]">
-                    <span className="hidden sm:inline text-[#868E9C]">
-                      {item.category} ·{" "}
-                    </span>
-                    <span>{item.location.split(",")[0]}</span>
+                    {item.category}
                   </div>
                 </div>
               </button>
@@ -317,8 +308,7 @@ export default function StitchGallery() {
                       {visibleItems[activeIdx].title}
                     </div>
                     <div className="text-[12.5px] text-[#525866]">
-                      {visibleItems[activeIdx].category} ·{" "}
-                      {visibleItems[activeIdx].location}
+                      {visibleItems[activeIdx].category}
                     </div>
                   </div>
                 </div>
