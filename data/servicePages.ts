@@ -89,7 +89,7 @@ export const servicePagesData: Record<string, ServicePageData> = {
     heading: "CCTV Installation in Thiruvananthapuram",
     intro:
       "Sixth Sense Technologies provides professional CCTV installation for homes, apartments, shops, offices, and commercial properties in Thiruvananthapuram. From site planning and cabling to recorder setup and mobile viewing configuration, we handle every step cleanly.",
-    heroImage: "/stitch/cctv.png",
+    heroImage: "/media/cctv.webp",
     heroImageAlt: "Professional CCTV camera installation options in Thiruvananthapuram",
     secondaryImage: "/images/driveway-surveillance-bullet-security-camera-kowdiar.webp",
     secondaryImageAlt: "Outdoor bullet CCTV camera installed on a residential driveway in Kowdiar",
@@ -220,9 +220,9 @@ export const servicePagesData: Record<string, ServicePageData> = {
     heading: "AI CCTV Alert in Thiruvananthapuram",
     intro:
       "Get instant mobile notifications when suspicious movement or people are detected on your property. Sixth Sense Technologies installs AI CCTV Alert systems and assesses existing CCTV setups for smart alert upgrades across Thiruvananthapuram.",
-    heroImage: "/images/smart-wifi-outdoor-security-camera-installation.png",
+    heroImage: "/images/smart-wifi-outdoor-security-camera-installation.webp",
     heroImageAlt: "AI CCTV Alert smart security camera installation in Thiruvananthapuram",
-    secondaryImage: "/stitch/cctv.png",
+    secondaryImage: "/media/cctv.webp",
     secondaryImageAlt: "AI-enabled CCTV surveillance monitoring and mobile alert setup",
     whatsappText:
       "Hi, I would like to inquire about AI CCTV Alert in Thiruvananthapuram and request a FREE Site Visit & Quotation.",
@@ -324,9 +324,9 @@ export const servicePagesData: Record<string, ServicePageData> = {
     heading: "Gate Automation in Thiruvananthapuram",
     intro:
       "Upgrade your driveway or commercial entrance with reliable automatic gate systems. Sixth Sense Technologies installs sliding and swing gate automation in Thiruvananthapuram with remote operation, safety accessories, and ongoing maintenance support.",
-    heroImage: "/stitch/gate-automation.png",
+    heroImage: "/media/gate-automation.webp",
     heroImageAlt: "Automatic gate automation system for residential and commercial entrances",
-    secondaryImage: "/images/heavy-duty-swing-sliding-gate-automation-motor.png",
+    secondaryImage: "/images/heavy-duty-swing-sliding-gate-automation-motor.webp",
     secondaryImageAlt: "Heavy duty swing and sliding gate automation motor unit",
     whatsappText:
       "Hi, I would like to inquire about Gate Automation in Thiruvananthapuram and request a quotation.",
@@ -456,7 +456,7 @@ export const servicePagesData: Record<string, ServicePageData> = {
     heading: "Smart Door Lock in Thiruvananthapuram",
     intro:
       "Make home and office entry simpler and more controlled with a professionally installed Smart Door Lock. Sixth Sense Technologies helps you choose, fit, and configure keyless Smart Door Lock models suited to your door type and daily access needs.",
-    heroImage: "/stitch/smart-door-lock.png",
+    heroImage: "/media/smart-door-lock.webp",
     heroImageAlt: "Smart Door Lock keyless entry systems for homes and offices",
     secondaryImage: "/images/biometric-entrance-gateway-access-control-trivandrum.webp",
     secondaryImageAlt: "Installed Smart Door Lock and electronic door entry setup in Thiruvananthapuram",
@@ -577,7 +577,7 @@ export const servicePagesData: Record<string, ServicePageData> = {
     heading: "Video Door Phone in Thiruvananthapuram",
     intro:
       "See and speak with visitors before opening your door or gate. Sixth Sense Technologies installs Video Door Phone systems for apartments, villas, independent houses, and offices across Thiruvananthapuram.",
-    heroImage: "/stitch/video-door-phone.png",
+    heroImage: "/media/video-door-phone.webp",
     heroImageAlt: "Video door phone indoor display monitor and outdoor unit",
     secondaryImage: "/images/smart-intercom-villa-gate-video-door-phone-sasthamangalam.webp",
     secondaryImageAlt: "Video door phone installed at a residential villa gate in Sasthamangalam",
@@ -708,9 +708,9 @@ export const servicePagesData: Record<string, ServicePageData> = {
     heading: "Home Automation in Thiruvananthapuram",
     intro:
       "Bring convenient lighting and appliance control into your home or workplace. Sixth Sense Technologies installs custom home automation solutions in Thiruvananthapuram designed around your rooms, wiring, and everyday routines.",
-    heroImage: "/stitch/home-automation.png",
+    heroImage: "/media/home-automation.webp",
     heroImageAlt: "Smart home automation wall controller panel for lighting and appliance control",
-    secondaryImage: "/images/smart-wifi-outdoor-security-camera-installation.png",
+    secondaryImage: "/images/smart-wifi-outdoor-security-camera-installation.webp",
     secondaryImageAlt: "Connected smart home security and automation device",
     whatsappText:
       "Hi, I would like to inquire about Home Automation in Thiruvananthapuram and request pricing and a quotation.",
@@ -828,7 +828,7 @@ export const servicePagesData: Record<string, ServicePageData> = {
     heading: "Access Control & Biometric Systems in Thiruvananthapuram",
     intro:
       "Manage who enters your premises and keep accurate employee attendance records. Sixth Sense Technologies installs fingerprint, RFID card, PIN, and door access control systems for offices, institutions, and commercial spaces in Thiruvananthapuram.",
-    heroImage: "/stitch/access-control.png",
+    heroImage: "/media/access-control.webp",
     heroImageAlt: "Biometric attendance and access control fingerprint terminal",
     secondaryImage: "/images/biometric-entrance-gateway-access-control-trivandrum.webp",
     secondaryImageAlt: "Commercial biometric entrance gateway in Thiruvananthapuram",
@@ -959,9 +959,9 @@ export const servicePagesData: Record<string, ServicePageData> = {
     heading: "IT Infrastructure Solutions in Thiruvananthapuram",
     intro:
       "Build a clean, dependable network backbone for your office or commercial space. Sixth Sense Technologies handles structured cabling, fiber optic networking, network racks, server setup, and ongoing troubleshooting in Thiruvananthapuram.",
-    heroImage: "/stitch/it-infrastructure.png",
+    heroImage: "/media/it-infrastructure.webp",
     heroImageAlt: "Structured server rack and office network infrastructure",
-    secondaryImage: "/images/structured-networking-cabling-solutions-kerala.png",
+    secondaryImage: "/images/structured-networking-cabling-solutions-kerala.webp",
     secondaryImageAlt: "CAT6 and CAT7 structured network cabling in Kerala",
     whatsappText:
       "Hi, I would like to inquire about IT Infrastructure Solutions in Thiruvananthapuram and request pricing and a quotation.",

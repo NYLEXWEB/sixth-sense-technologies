@@ -8,7 +8,7 @@ import { Phone, ChevronDown, ArrowUpRight, ChevronRight, Home } from "lucide-rea
 import { FaWhatsapp } from "react-icons/fa";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import StitchFloatingActions from "@/components/StitchFloatingActions";
+import FloatingActions from "@/components/FloatingActions";
 import SiteVisitForm from "@/components/SiteVisitForm";
 import BrandButton from "@/components/BrandButton";
 import { servicePagesData } from "@/data/servicePages";
@@ -46,7 +46,7 @@ export default function ServicePageTemplate({ slug }: ServicePageTemplateProps) 
     (item) => item.href !== `/${service.slug}`
   );
 
-  // Stitch uses 4 ultra-clean offering cards in the main bento strip (5 for AI CCTV Alert)
+  // Show 4 offering cards in the main strip (5 for AI CCTV Alert)
   const topOfferings =
     service.slug === "ai-cctv-alert-thiruvananthapuram"
       ? service.offerings
@@ -409,7 +409,7 @@ export default function ServicePageTemplate({ slug }: ServicePageTemplateProps) 
         </section>
       </main>
       <Footer />
-      <StitchFloatingActions />
+      <FloatingActions />
     </>
   );
 }

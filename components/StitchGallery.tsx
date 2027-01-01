@@ -194,11 +194,10 @@ export default function StitchGallery() {
               >
                 {/* Sharp Square-Cornered Borderless Photograph */}
                 <div
-                  className={`relative w-full overflow-hidden rounded-none bg-[#F5F7FA] ${
-                    groupFilter === "All"
-                      ? item.aspectClass
-                      : "aspect-[16/10]"
-                  }`}
+                  className={`relative w-full overflow-hidden rounded-none bg-[#F5F7FA] ${groupFilter === "All"
+                    ? item.aspectClass
+                    : "aspect-[16/10]"
+                    }`}
                 >
                   <Image
                     src={item.src}

@@ -35,7 +35,7 @@ export default function Footer() {
           <div className="md:col-span-4 space-y-3">
             <Link href="/" className="inline-block" aria-label="Sixth Sense Technologies">
               <Image
-                src="/stitch/logo-full.png"
+                src="/media/logo-full.webp"
                 alt="Sixth Sense Technologies"
                 width={176}
                 height={50}

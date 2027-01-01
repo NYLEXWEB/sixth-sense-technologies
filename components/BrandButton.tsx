@@ -126,8 +126,8 @@ export default function BrandButton(props: BrandButtonProps) {
       cap: "text-[#07549E] group-hover:text-[#054482] transition-colors",
     },
     whatsapp: {
-      body: "bg-[#25D366] group-hover:bg-[#20bd5a] text-white font-semibold",
-      cap: "text-[#25D366] group-hover:text-[#20bd5a] transition-colors",
+      body: "bg-[#12803B] group-hover:bg-[#0E6B30] text-white font-semibold",
+      cap: "text-[#12803B] group-hover:text-[#0E6B30] transition-colors",
     },
     dark: {
       body: "bg-[#0B1220] group-hover:bg-[#131F35] text-white font-semibold",

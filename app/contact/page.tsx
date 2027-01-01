@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
-import StitchContactPage from "@/components/StitchContactPage";
+import ContactPage from "@/components/ContactPage";
 import Footer from "@/components/Footer";
-import StitchFloatingActions from "@/components/StitchFloatingActions";
+import FloatingActions from "@/components/FloatingActions";
 
 export const metadata: Metadata = {
   title: {
@@ -28,9 +28,9 @@ export default function ContactRoutePage() {
   return (
     <>
       <Navbar />
-      <StitchContactPage />
+      <ContactPage />
       <Footer />
-      <StitchFloatingActions />
+      <FloatingActions />
     </>
   );
 }

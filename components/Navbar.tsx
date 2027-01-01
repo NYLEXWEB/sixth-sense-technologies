@@ -116,7 +116,7 @@ export default function Navbar() {
             aria-label="Sixth Sense Technologies Home"
           >
             <Image
-              src="/stitch/logo-full.png"
+              src="/media/logo-full.webp"
               alt="Sixth Sense Technologies"
               width={180}
               height={52}
@@ -244,7 +244,7 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-2.5 shrink-0">
             <a
               href={BUSINESS_INFO.indiaPhone.telHref}
-              className="stitch-btn-secondary tabular-nums-clean inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-medium"
+              className="btn-secondary tabular-nums-clean inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-medium"
             >
               <Phone className="w-3.5 h-3.5 text-[#07549E] shrink-0" />
               <span>{BUSINESS_INFO.indiaPhone.display}</span>
