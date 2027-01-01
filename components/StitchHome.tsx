@@ -869,38 +869,54 @@ export default function StitchHome() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <a
                   href={BUSINESS_INFO.indiaPhone.telHref}
-                  className="flex items-center gap-3.5 bg-[#07549E] hover:bg-[#054482] rounded-[20px] px-4 py-4 hover:-translate-y-0.5 transition-all group"
+                  className="flex items-center justify-between gap-2 bg-[#07549E] hover:bg-[#054482] rounded-[20px] px-4 py-4 hover:-translate-y-0.5 transition-all group"
                 >
-                  <div className="w-10 h-10 rounded-full bg-white/15 text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                    <Phone className="w-4 h-4" />
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-10 h-10 rounded-full bg-white/15 text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                      <Phone className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="block text-[11px] font-semibold uppercase tracking-[0.06em] text-white/75">
+                        Call · India
+                      </span>
+                      <span className="block text-[14px] xl:text-[15px] font-semibold text-white tabular-nums-clean truncate mt-0.5">
+                        {BUSINESS_INFO.indiaPhone.display}
+                      </span>
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                    <span className="block text-[11px] font-semibold uppercase tracking-[0.06em] text-white/75">
-                      Call · India
-                    </span>
-                    <span className="block text-[15px] font-semibold text-white tabular-nums-clean truncate mt-0.5">
-                      {BUSINESS_INFO.indiaPhone.display}
-                    </span>
-                  </div>
+                  <span
+                    aria-hidden="true"
+                    className="w-7 h-7 rounded-full bg-[#EBBC02]/15 border border-[#EBBC02]/40 text-[#EBBC02] flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-[#EBBC02] group-hover:text-[#0B1220] group-hover:translate-x-1"
+                  >
+                    <ArrowRight className="w-3.5 h-3.5 stroke-[2.25] transition-transform duration-300 group-hover:translate-x-0.5" />
+                  </span>
                 </a>
 
                 <a
                   href={BUSINESS_INFO.indiaPhone.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3.5 bg-[#E8F8EE] hover:bg-[#D9F3E3] rounded-[20px] px-4 py-4 hover:-translate-y-0.5 transition-all group"
+                  className="flex items-center justify-between gap-2 bg-[#E8F8EE] hover:bg-[#D9F3E3] rounded-[20px] px-4 py-4 hover:-translate-y-0.5 transition-all group"
                 >
-                  <div className="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                    <FaWhatsapp className="w-5 h-5" />
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                      <FaWhatsapp className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="block text-[11px] font-semibold uppercase tracking-[0.06em] text-[#137333]">
+                        WhatsApp · India
+                      </span>
+                      <span className="block text-[14px] xl:text-[15px] font-semibold text-[#111315] tabular-nums-clean truncate mt-0.5">
+                        {BUSINESS_INFO.indiaPhone.display}
+                      </span>
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                    <span className="block text-[11px] font-semibold uppercase tracking-[0.06em] text-[#137333]">
-                      WhatsApp · India
-                    </span>
-                    <span className="block text-[15px] font-semibold text-[#111315] tabular-nums-clean truncate mt-0.5">
-                      {BUSINESS_INFO.indiaPhone.display}
-                    </span>
-                  </div>
+                  <span
+                    aria-hidden="true"
+                    className="w-7 h-7 rounded-full bg-[#EBBC02]/20 border border-[#EBBC02]/60 text-[#A87600] flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-[#EBBC02] group-hover:text-[#111315] group-hover:translate-x-1"
+                  >
+                    <ArrowRight className="w-3.5 h-3.5 stroke-[2.25] transition-transform duration-300 group-hover:translate-x-0.5" />
+                  </span>
                 </a>
               </div>
 
@@ -924,9 +940,17 @@ export default function StitchHome() {
                     </span>
                   </div>
                 </div>
-                <span className="shrink-0 px-3 py-1 rounded-full bg-[#EBBC02]/15 text-[#FCD34D] text-[11px] font-semibold">
-                  WhatsApp Only
-                </span>
+                <div className="flex items-center gap-2.5 shrink-0">
+                  <span className="px-3 py-1 rounded-full bg-[#EBBC02]/15 text-[#FCD34D] text-[11px] font-semibold">
+                    WhatsApp Only
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="w-7 h-7 rounded-full bg-[#EBBC02]/15 border border-[#EBBC02]/40 text-[#EBBC02] flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-[#EBBC02] group-hover:text-[#0B1220] group-hover:translate-x-1"
+                  >
+                    <ArrowRight className="w-3.5 h-3.5 stroke-[2.25] transition-transform duration-300 group-hover:translate-x-0.5" />
+                  </span>
+                </div>
               </a>
             </div>
           </motion.div>

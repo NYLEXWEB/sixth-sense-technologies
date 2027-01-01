@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Phone, MessageSquare, Mail, MapPin } from "lucide-react";
+import { Phone, MessageSquare, Mail, MapPin, ArrowRight } from "lucide-react";
 import { BUSINESS_INFO } from "@/data/business";
 import SiteVisitForm from "@/components/SiteVisitForm";
 
@@ -35,7 +35,7 @@ export default function StitchContactPage() {
           <div className="lg:col-span-5 space-y-3.5">
             <a
               href={BUSINESS_INFO.indiaPhone.telHref}
-              className="flex items-center justify-between gap-4 bg-[#F5F7FA] hover:bg-[#ECEFF4] rounded-[20px] px-6 py-5 transition-colors"
+              className="group flex items-center justify-between gap-4 bg-[#F5F7FA] hover:bg-[#ECEFF4] rounded-[20px] px-6 py-5 transition-colors"
             >
               <div>
                 <span className="block text-[12px] text-[#525866]">
@@ -45,8 +45,16 @@ export default function StitchContactPage() {
                   {BUSINESS_INFO.indiaPhone.display}
                 </span>
               </div>
-              <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#07549E] shrink-0 shadow-xs">
-                <Phone className="w-4.5 h-4.5" />
+              <div className="flex items-center gap-2.5 shrink-0">
+                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#07549E] shrink-0 shadow-xs">
+                  <Phone className="w-4.5 h-4.5" />
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="w-7 h-7 rounded-full bg-[#EBBC02]/20 border border-[#EBBC02]/55 text-[#A87600] flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-[#EBBC02] group-hover:text-[#111315] group-hover:translate-x-1"
+                >
+                  <ArrowRight className="w-3.5 h-3.5 stroke-[2.25] transition-transform duration-300 group-hover:translate-x-0.5" />
+                </span>
               </div>
             </a>
 
@@ -54,7 +62,7 @@ export default function StitchContactPage() {
               href={BUSINESS_INFO.indiaPhone.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between gap-4 bg-[#F5F7FA] hover:bg-[#ECEFF4] rounded-[20px] px-6 py-5 transition-colors"
+              className="group flex items-center justify-between gap-4 bg-[#F5F7FA] hover:bg-[#ECEFF4] rounded-[20px] px-6 py-5 transition-colors"
             >
               <div>
                 <span className="block text-[12px] text-[#525866]">
@@ -64,8 +72,16 @@ export default function StitchContactPage() {
                   {BUSINESS_INFO.indiaPhone.display}
                 </span>
               </div>
-              <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#07549E] shrink-0 shadow-xs">
-                <MessageSquare className="w-4.5 h-4.5" />
+              <div className="flex items-center gap-2.5 shrink-0">
+                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#07549E] shrink-0 shadow-xs">
+                  <MessageSquare className="w-4.5 h-4.5" />
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="w-7 h-7 rounded-full bg-[#EBBC02]/20 border border-[#EBBC02]/55 text-[#A87600] flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-[#EBBC02] group-hover:text-[#111315] group-hover:translate-x-1"
+                >
+                  <ArrowRight className="w-3.5 h-3.5 stroke-[2.25] transition-transform duration-300 group-hover:translate-x-0.5" />
+                </span>
               </div>
             </a>
 
@@ -73,7 +89,7 @@ export default function StitchContactPage() {
               href={BUSINESS_INFO.gulfWhatsApp.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between gap-4 bg-[#F5F7FA] hover:bg-[#ECEFF4] rounded-[20px] px-6 py-5 transition-colors"
+              className="group flex items-center justify-between gap-4 bg-[#F5F7FA] hover:bg-[#ECEFF4] rounded-[20px] px-6 py-5 transition-colors"
             >
               <div>
                 <span className="block text-[12px] text-[#525866]">
@@ -83,8 +99,16 @@ export default function StitchContactPage() {
                   {BUSINESS_INFO.gulfWhatsApp.display}
                 </span>
               </div>
-              <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#07549E] shrink-0 shadow-xs">
-                <MessageSquare className="w-4.5 h-4.5" />
+              <div className="flex items-center gap-2.5 shrink-0">
+                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#07549E] shrink-0 shadow-xs">
+                  <MessageSquare className="w-4.5 h-4.5" />
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="w-7 h-7 rounded-full bg-[#EBBC02]/20 border border-[#EBBC02]/55 text-[#A87600] flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-[#EBBC02] group-hover:text-[#111315] group-hover:translate-x-1"
+                >
+                  <ArrowRight className="w-3.5 h-3.5 stroke-[2.25] transition-transform duration-300 group-hover:translate-x-0.5" />
+                </span>
               </div>
             </a>
 
