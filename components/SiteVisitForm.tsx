@@ -32,36 +32,61 @@ export default function SiteVisitForm({
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [lastWhatsAppUrl, setLastWhatsAppUrl] = useState<string | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
     setStatus("idle");
 
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formState),
-      });
+    const trimmed = {
+      name: formState.name.trim(),
+      phone: formState.phone.trim(),
+      email: formState.email.trim(),
+      service: formState.service.trim(),
+      message: formState.message.trim(),
+    };
 
-      if (response.ok) {
-        setStatus("success");
-        setFormState({
-          name: "",
-          phone: "",
-          email: "",
-          service: defaultService,
-          message: "",
-        });
-      } else {
-        setStatus("error");
-      }
-    } catch {
-      setStatus("error");
-    } finally {
-      setIsSubmitting(false);
-    }
+    const whatsappMessage = [
+      `*New Inquiry — ${BUSINESS_INFO.name}*`,
+      "",
+      `*Name:* ${trimmed.name}`,
+      `*Phone:* ${trimmed.phone}`,
+      `*Email:* ${trimmed.email}`,
+      `*Service:* ${trimmed.service}`,
+      "",
+      `*Project Details:*`,
+      trimmed.message,
+    ].join("\n");
+
+    const whatsappUrl = `${BUSINESS_INFO.indiaPhone.whatsappHref}?text=${encodeURIComponent(
+      whatsappMessage
+    )}`;
+
+    setLastWhatsAppUrl(whatsappUrl);
+
+    // Open WhatsApp synchronously inside the submit gesture so mobile/desktop browsers don't block it
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
+    // Log inquiry to the backend in the background without delaying WhatsApp redirect
+    fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(trimmed),
+      keepalive: true,
+    }).catch(() => {
+      // Backend logging failure should not block the WhatsApp inquiry
+    });
+
+    setStatus("success");
+    setFormState({
+      name: "",
+      phone: "",
+      email: "",
+      service: defaultService,
+      message: "",
+    });
+    setIsSubmitting(false);
   };
 
   return (
@@ -207,9 +232,21 @@ export default function SiteVisitForm({
       </div>
 
       {status === "success" && (
-        <div className="flex items-center gap-2 text-[13px] font-medium text-[#137333] pt-1">
-          <CheckCircle2 className="w-4 h-4 shrink-0" />
-          <span>Request received. Our team will contact you shortly.</span>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-medium text-[#137333] pt-1">
+          <span className="inline-flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span>Opening WhatsApp with your details filled in.</span>
+          </span>
+          {lastWhatsAppUrl && (
+            <a
+              href={lastWhatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 font-semibold hover:text-[#07549E]"
+            >
+              Open WhatsApp manually
+            </a>
+          )}
         </div>
       )}
       {status === "error" && (

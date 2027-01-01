@@ -12,63 +12,65 @@ export default function Contact() {
     name: "",
     email: "",
     phone: "",
-    service: "CCTV Integration",
+    service: "CCTV Installation",
     message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    const clientName = formState.name;
-    const clientPhone = formState.phone;
-    const clientEmail = formState.email;
-    const clientService = formState.service;
-    const clientMessage = formState.message;
-    
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formState),
-      });
+    const trimmed = {
+      name: formState.name.trim(),
+      phone: formState.phone.trim(),
+      email: formState.email.trim(),
+      service: formState.service.trim(),
+      message: formState.message.trim(),
+    };
 
-      if (response.ok) {
-        setSubmitSuccess(true);
-        setFormState({
-          name: "",
-          email: "",
-          phone: "",
-          service: "CCTV Integration",
-          message: "",
-        });
-        setTimeout(() => setSubmitSuccess(false), 5000);
-      } else {
-        const data = await response.json();
-        console.error("Form logging failed:", data.error);
-      }
-    } catch (error) {
+    const whatsappMessage = [
+      `*New Inquiry — ${BUSINESS_INFO.name}*`,
+      "",
+      `*Name:* ${trimmed.name}`,
+      `*Phone:* ${trimmed.phone}`,
+      `*Email:* ${trimmed.email}`,
+      `*Service:* ${trimmed.service}`,
+      "",
+      `*Project Details:*`,
+      trimmed.message,
+    ].join("\n");
+
+    const whatsappUrl = `${BUSINESS_INFO.indiaPhone.whatsappHref}?text=${encodeURIComponent(
+      whatsappMessage
+    )}`;
+
+    // Open WhatsApp synchronously with all form fields pre-filled
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
+    // Log inquiry to backend in the background
+    fetch("/api/contact", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(trimmed),
+      keepalive: true,
+    }).catch((error) => {
       console.error("Error submitting contact form to DB:", error);
-    } finally {
-      // Compose pre-filled email
-      const emailTo = "sixthwords@gmail.com";
-      const emailSubject = `Site Survey Request - ${clientService}`;
-      const emailBody = `Name: ${clientName}
-Phone: ${clientPhone}
-Email: ${clientEmail}
-Service Division: ${clientService}
+    });
 
-Project Description:
-${clientMessage}`;
-
-      // Open mail client
-      window.location.href = `mailto:${emailTo}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
-      setIsSubmitting(false);
-    }
+    setSubmitSuccess(true);
+    setFormState({
+      name: "",
+      email: "",
+      phone: "",
+      service: "CCTV Installation",
+      message: "",
+    });
+    setTimeout(() => setSubmitSuccess(false), 5000);
+    setIsSubmitting(false);
   };
 
   const servicesOptions = [
@@ -374,7 +376,7 @@ ${clientMessage}`;
                   animate={{ opacity: 1, y: 0 }}
                   className="text-xs font-extrabold text-success-green text-center mt-3"
                 >
-                  Request logged successfully. Our technician will contact you shortly.
+                  Opening WhatsApp with your details filled in.
                 </motion.p>
               )}
             </form>
