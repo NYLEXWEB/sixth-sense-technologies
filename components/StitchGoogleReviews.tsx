@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import { Star, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import reviewsFallback from "@/data/google_reviews_cache.json";
 import BrandButton from "@/components/BrandButton";
 
@@ -60,6 +60,40 @@ function GoogleIcon({ className = "w-5 h-5" }: { className?: string }) {
         fill="#EA4335"
       />
     </svg>
+  );
+}
+
+function GoogleStarRow({
+  rating,
+  size = "sm",
+}: {
+  rating: number;
+  size?: "sm" | "md";
+}) {
+  const svgClass = size === "md" ? "w-[18px] h-[18px]" : "w-[15px] h-[15px]";
+
+  return (
+    <div
+      className="flex items-center gap-[3px]"
+      aria-label={`${rating} out of 5 stars`}
+    >
+      {[...Array(5)].map((_, i) => {
+        const filled = i < Math.round(rating);
+        return (
+          <svg
+            key={i}
+            viewBox="0 0 24 24"
+            className={`${svgClass} shrink-0`}
+            aria-hidden="true"
+          >
+            <path
+              d="M12 1.75l3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.52l-6.18 3.24 1.18-6.88-5-4.87 6.91-1L12 1.75z"
+              fill={filled ? "#FBBC04" : "#DFE4EC"}
+            />
+          </svg>
+        );
+      })}
+    </div>
   );
 }
 
@@ -149,18 +183,11 @@ export default function StitchGoogleReviews() {
                 <GoogleIcon className="w-7 h-7" />
               </div>
               <div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2.5">
                   <span className="text-[28px] font-semibold tracking-[-0.03em] text-white leading-none tabular-nums-clean">
                     {data.rating.toFixed(1)}
                   </span>
-                  <div className="flex items-center gap-0.5">
-                    {[...Array(5)].map((_, i) => (
-                      <Star
-                        key={i}
-                        className="w-4 h-4 text-[#EBBC02] fill-[#EBBC02]"
-                      />
-                    ))}
-                  </div>
+                  <GoogleStarRow rating={data.rating} size="md" />
                 </div>
                 <p className="text-[13px] text-slate-300 mt-1 tabular-nums-clean">
                   Based on {data.user_ratings_total} Google Reviews
@@ -196,40 +223,36 @@ export default function StitchGoogleReviews() {
               return (
                 <article
                   key={`${review.author_name}-${idx}`}
-                  className={`bg-[#F5F7FA] rounded-[24px] p-6 w-[300px] sm:w-[350px] lg:w-[376px] shrink-0 flex flex-col justify-between min-h-[250px] border border-[#E3E7EE]/70 shadow-[0_10px_28px_rgba(17,19,21,0.04)] transition-transform duration-300 hover:rotate-0 hover:-translate-y-2 hover:shadow-[0_16px_38px_rgba(17,19,21,0.08)] ${arc}`}
+                  className={`bg-white rounded-[10px] w-[300px] sm:w-[350px] lg:w-[376px] shrink-0 flex flex-col justify-between min-h-[256px] border border-[#E5E9F0] hover:border-[#07549E]/30 shadow-[0_4px_18px_rgba(17,19,21,0.035)] hover:shadow-[0_14px_32px_rgba(7,84,158,0.08)] transition-all duration-300 hover:rotate-0 hover:-translate-y-2 overflow-hidden ${arc}`}
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-4">
-                      <div className="flex items-center gap-0.5">
-                        {[...Array(5)].map((_, i) => (
-                          <Star
-                            key={i}
-                            className={`w-4 h-4 ${
-                              i < review.rating
-                                ? "text-[#EBBC02] fill-[#EBBC02]"
-                                : "text-[#D0D7E2]"
-                            }`}
-                          />
-                        ))}
+                  <div className="p-6 pb-5">
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                      <div className="flex items-center gap-2">
+                        <GoogleStarRow rating={review.rating} size="sm" />
+                        <span className="text-[12px] font-semibold text-[#525866] tabular-nums-clean">
+                          {review.rating.toFixed(1)}
+                        </span>
                       </div>
                       <GoogleIcon className="w-4.5 h-4.5" />
                     </div>
 
-                    <p className="text-[14px] leading-[1.65] text-[#111315] line-clamp-5">
+                    <p className="text-[14px] leading-[1.68] text-[#1F242D] line-clamp-5">
                       &ldquo;{review.text}&rdquo;
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-3 pt-5 mt-5 border-t border-[#E3E7EE]/80">
-                    <div className="w-9 h-9 rounded-full bg-[#EAF2FF] text-[#07549E] flex items-center justify-center text-[12px] font-semibold shrink-0">
-                      {getInitials(review.author_name)}
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-[13px] font-semibold text-[#111315] truncate">
-                        {review.author_name}
+                  <div className="flex items-center justify-between gap-3 px-6 py-4 bg-[#F8FAFC] border-t border-[#ECEFF4]">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-9 h-9 rounded-[8px] bg-[#EAF2FF] text-[#07549E] flex items-center justify-center text-[12px] font-semibold shrink-0">
+                        {getInitials(review.author_name)}
                       </div>
-                      <div className="text-[11px] text-[#525866] truncate">
-                        {review.relative_time_description} · Google
+                      <div className="min-w-0">
+                        <div className="text-[13px] font-semibold text-[#111315] truncate">
+                          {review.author_name}
+                        </div>
+                        <div className="text-[11px] text-[#525866] truncate">
+                          {review.relative_time_description} · Google
+                        </div>
                       </div>
                     </div>
                   </div>
