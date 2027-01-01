@@ -1,9 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Phone, MessageSquare, Mail, MapPin, ArrowRight } from "lucide-react";
+import { Phone, MessageSquare, Mail, MapPin } from "lucide-react";
 import { BUSINESS_INFO } from "@/data/business";
 import SiteVisitForm from "@/components/SiteVisitForm";
+import ContactSwipeArrow from "@/components/ContactSwipeArrow";
 
 const easeCurve = [0.22, 1, 0.36, 1] as const;
 
@@ -45,16 +46,11 @@ export default function StitchContactPage() {
                   {BUSINESS_INFO.indiaPhone.display}
                 </span>
               </div>
-              <div className="flex items-center gap-2.5 shrink-0">
+              <div className="flex items-center gap-3 shrink-0">
                 <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#07549E] shrink-0 shadow-xs">
                   <Phone className="w-4.5 h-4.5" />
                 </div>
-                <span
-                  aria-hidden="true"
-                  className="w-7 h-7 rounded-full bg-[#EBBC02]/20 border border-[#EBBC02]/55 text-[#A87600] flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-[#EBBC02] group-hover:text-[#111315] group-hover:translate-x-1"
-                >
-                  <ArrowRight className="w-3.5 h-3.5 stroke-[2.25] transition-transform duration-300 group-hover:translate-x-0.5" />
-                </span>
+                <ContactSwipeArrow tone="lightBg" />
               </div>
             </a>
 
@@ -72,16 +68,11 @@ export default function StitchContactPage() {
                   {BUSINESS_INFO.indiaPhone.display}
                 </span>
               </div>
-              <div className="flex items-center gap-2.5 shrink-0">
+              <div className="flex items-center gap-3 shrink-0">
                 <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#07549E] shrink-0 shadow-xs">
                   <MessageSquare className="w-4.5 h-4.5" />
                 </div>
-                <span
-                  aria-hidden="true"
-                  className="w-7 h-7 rounded-full bg-[#EBBC02]/20 border border-[#EBBC02]/55 text-[#A87600] flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-[#EBBC02] group-hover:text-[#111315] group-hover:translate-x-1"
-                >
-                  <ArrowRight className="w-3.5 h-3.5 stroke-[2.25] transition-transform duration-300 group-hover:translate-x-0.5" />
-                </span>
+                <ContactSwipeArrow tone="lightBg" />
               </div>
             </a>
 
@@ -99,16 +90,11 @@ export default function StitchContactPage() {
                   {BUSINESS_INFO.gulfWhatsApp.display}
                 </span>
               </div>
-              <div className="flex items-center gap-2.5 shrink-0">
+              <div className="flex items-center gap-3 shrink-0">
                 <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#07549E] shrink-0 shadow-xs">
                   <MessageSquare className="w-4.5 h-4.5" />
                 </div>
-                <span
-                  aria-hidden="true"
-                  className="w-7 h-7 rounded-full bg-[#EBBC02]/20 border border-[#EBBC02]/55 text-[#A87600] flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-[#EBBC02] group-hover:text-[#111315] group-hover:translate-x-1"
-                >
-                  <ArrowRight className="w-3.5 h-3.5 stroke-[2.25] transition-transform duration-300 group-hover:translate-x-0.5" />
-                </span>
+                <ContactSwipeArrow tone="lightBg" />
               </div>
             </a>
 

@@ -20,6 +20,7 @@ import StitchGoogleReviews from "@/components/StitchGoogleReviews";
 import StitchGlobalFootprint from "@/components/StitchGlobalFootprint";
 import StitchFAQ from "@/components/StitchFAQ";
 import BrandButton from "@/components/BrandButton";
+import ContactSwipeArrow from "@/components/ContactSwipeArrow";
 
 const easeCurve = [0.22, 1, 0.36, 1] as const;
 
@@ -737,22 +738,36 @@ export default function StitchHome() {
             </div>
 
             {/* Asymmetric Editorial Spread */}
-            <div className="grid grid-cols-1 lg:grid-cols-12">
-              {/* Left: Inset rounded GCC architecture plate with balanced dark framing */}
-              <div className="lg:col-span-7 p-4 sm:p-5 lg:p-6 flex lg:border-r border-white/12">
-                <div className="relative w-full aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[380px] overflow-hidden rounded-[12px] bg-[#131924]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
+              {/* Left: Seamless dark-studio hardware cluster merged directly into #0B0F17 */}
+              <div className="lg:col-span-7 p-4 sm:p-5 lg:p-6 flex items-center justify-center">
+                <div className="relative w-full aspect-[16/9] overflow-hidden rounded-[12px] bg-[#0B0F17]">
                   <Image
-                    src="/stitch/senixglobal-gcc.png"
-                    alt="Corporate lobby access control and technology standards by Senixglobal"
+                    src="/stitch/senixglobal-hardware-showcase.jpg"
+                    alt="Precision security, gate automation, smart door lock, video intercom, and networking hardware engineered by Senixglobal"
                     fill
-                    sizes="(max-width: 1024px) 100vw, 800px"
-                    className="object-cover object-center"
+                    sizes="(max-width: 1024px) 100vw, 820px"
+                    className="object-contain object-center"
+                  />
+                  {/* Calibrated edge & floor fades matching #0B0F17 so objects float cleanly on the card */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      background: [
+                        "linear-gradient(to top, #0B0F17 0%, rgba(11,15,23,0.92) 4%, rgba(11,15,23,0.42) 7.5%, transparent 11%)",
+                        "linear-gradient(to bottom, #0B0F17 0%, rgba(11,15,23,0.5) 4%, transparent 10%)",
+                        "linear-gradient(to right, #0B0F17 0%, rgba(11,15,23,0.82) 5%, transparent 14%)",
+                        "linear-gradient(to left, #0B0F17 0%, rgba(11,15,23,0.82) 5%, transparent 14%)",
+                        "radial-gradient(ellipse 68% 64% at 50% 50%, transparent 58%, rgba(11,15,23,0.92) 96%, #0B0F17 100%)",
+                      ].join(", "),
+                    }}
                   />
                 </div>
               </div>
 
               {/* Right: Editorial Copy, Hairline Ledger & Direct Gulf Desk */}
-              <div className="lg:col-span-5 flex flex-col justify-between p-5 sm:p-7 lg:p-8 xl:p-9 border-t lg:border-t-0 border-white/12">
+              <div className="lg:col-span-5 flex flex-col justify-between p-5 sm:p-7 lg:p-8 xl:p-9 lg:pl-4 border-t lg:border-t-0 border-white/12">
                 <div>
                   <span className="block font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#7E8A9E]">
                     Engineering Standard · 05 Regions
@@ -884,12 +899,7 @@ export default function StitchHome() {
                       </span>
                     </div>
                   </div>
-                  <span
-                    aria-hidden="true"
-                    className="w-7 h-7 rounded-full bg-[#EBBC02]/15 border border-[#EBBC02]/40 text-[#EBBC02] flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-[#EBBC02] group-hover:text-[#0B1220] group-hover:translate-x-1"
-                  >
-                    <ArrowRight className="w-3.5 h-3.5 stroke-[2.25] transition-transform duration-300 group-hover:translate-x-0.5" />
-                  </span>
+                  <ContactSwipeArrow tone="darkBg" />
                 </a>
 
                 <a
@@ -911,12 +921,7 @@ export default function StitchHome() {
                       </span>
                     </div>
                   </div>
-                  <span
-                    aria-hidden="true"
-                    className="w-7 h-7 rounded-full bg-[#EBBC02]/20 border border-[#EBBC02]/60 text-[#A87600] flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-[#EBBC02] group-hover:text-[#111315] group-hover:translate-x-1"
-                  >
-                    <ArrowRight className="w-3.5 h-3.5 stroke-[2.25] transition-transform duration-300 group-hover:translate-x-0.5" />
-                  </span>
+                  <ContactSwipeArrow tone="lightBg" />
                 </a>
               </div>
 
@@ -944,12 +949,7 @@ export default function StitchHome() {
                   <span className="px-3 py-1 rounded-full bg-[#EBBC02]/15 text-[#FCD34D] text-[11px] font-semibold">
                     WhatsApp Only
                   </span>
-                  <span
-                    aria-hidden="true"
-                    className="w-7 h-7 rounded-full bg-[#EBBC02]/15 border border-[#EBBC02]/40 text-[#EBBC02] flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-[#EBBC02] group-hover:text-[#0B1220] group-hover:translate-x-1"
-                  >
-                    <ArrowRight className="w-3.5 h-3.5 stroke-[2.25] transition-transform duration-300 group-hover:translate-x-0.5" />
-                  </span>
+                  <ContactSwipeArrow tone="darkBg" />
                 </div>
               </a>
             </div>
