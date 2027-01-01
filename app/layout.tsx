@@ -28,6 +28,13 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.sensixglobal.com"),
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+  },
   title: {
     default: "CCTV Installation & Security Systems in Thiruvananthapuram | Sixth Sense Technologies",
     template: "%s | Sixth Sense Technologies",
