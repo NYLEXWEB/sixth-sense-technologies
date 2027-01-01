@@ -48,9 +48,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.sensixglobal.com/",
   },
-  verification: {
-    google: "google-site-verification-placeholder",
-  },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
   robots: {
     index: true,
     follow: true,

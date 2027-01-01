@@ -19,13 +19,13 @@ export default function StitchContactPage() {
           className="max-w-[680px] mb-12 md:mb-14"
         >
           <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#EAF2FF] text-[#07549E] text-[12px] font-semibold mb-5">
-            Contact &amp; Quotation
+            FREE Site Visit &amp; Quotation
           </span>
           <h1 className="text-[36px] sm:text-[48px] md:text-[54px] font-semibold tracking-[-0.03em] leading-[1.08] text-[#111315]">
             Speak with our engineering team.
           </h1>
           <p className="mt-4 text-[15px] md:text-[17px] leading-[1.6] text-[#525866]">
-            Schedule an on-site assessment in Thiruvananthapuram or connect with our Gulf desk on WhatsApp. Open {BUSINESS_INFO.workingHours}.
+            Book a FREE Site Visit &amp; Quotation in Thiruvananthapuram or connect with our Gulf desk on WhatsApp. Open {BUSINESS_INFO.workingHours}.
           </p>
         </motion.div>
 
@@ -137,11 +137,11 @@ export default function StitchContactPage() {
           <div className="lg:col-span-7 space-y-6">
             <div className="bg-[#F5F7FA] rounded-[24px] p-6 md:p-9">
               <h2 className="text-[24px] md:text-[28px] font-semibold tracking-[-0.02em] text-[#111315] mb-6">
-                Request an on-site assessment
+                Book a FREE Site Visit &amp; Quotation
               </h2>
               <SiteVisitForm
                 defaultService="CCTV Installation"
-                submitLabel="Request Quotation"
+                submitLabel="Book Free Site Visit"
                 messagePlaceholder="Property type, location (e.g. Statue, Pattom, Kowdiar, Kazhakkoottam), and requirements"
                 rightMeta="15 Years · 1000+ Customers"
               />

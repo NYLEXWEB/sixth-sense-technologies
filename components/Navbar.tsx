@@ -250,7 +250,7 @@ export default function Navbar() {
               <span>{BUSINESS_INFO.indiaPhone.display}</span>
             </a>
             <BrandButton href="/contact" variant="primary" size="sm">
-              Book Consultation
+              Free Site Visit
             </BrandButton>
           </div>
 

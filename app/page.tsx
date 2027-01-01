@@ -418,22 +418,22 @@ export default function Home() {
       },
       {
         "@type": "BreadcrumbList",
-        "@id": "https://sensixglobal.com/#breadcrumb",
+        "@id": "https://www.sensixglobal.com/#breadcrumb",
         "itemListElement": [
           {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://sensixglobal.com"
+            "item": "https://www.sensixglobal.com/"
           }
         ]
       },
       {
         "@type": "Product",
-        "@id": "https://sensixglobal.com/#product-dome",
+        "@id": "https://www.sensixglobal.com/#product-dome",
         "name": "Hikvision IP Dome Camera",
         "description": "4MP Ultra HD Dome Camera with 30m Infrared Night Vision, IK10 Vandal-Proof resistance, and PoE support. Ideal for indoor/outdoor corporate and residential security setups.",
-        "image": "https://sensixglobal.com/images/best-cctv-dealer-thiruvananthapuram-security-catalog.png",
+        "image": "https://www.sensixglobal.com/images/best-cctv-dealer-thiruvananthapuram-security-catalog.png",
         "brand": {
           "@type": "Brand",
           "name": "Hikvision"
@@ -448,10 +448,10 @@ export default function Home() {
       },
       {
         "@type": "Product",
-        "@id": "https://sensixglobal.com/#product-pt",
+        "@id": "https://www.sensixglobal.com/#product-pt",
         "name": "Hikvision Smart Pan-Tilt (PT)",
         "description": "Smart Pan-Tilt camera featuring 360° Pan / 90° Tilt rotation, AI Human & Vehicle Tracking, two-way talkback audio, and WiFi/Ethernet access ports.",
-        "image": "https://sensixglobal.com/images/smart-wifi-outdoor-security-camera-installation.png",
+        "image": "https://www.sensixglobal.com/images/smart-wifi-outdoor-security-camera-installation.png",
         "brand": {
           "@type": "Brand",
           "name": "Hikvision"
@@ -466,10 +466,10 @@ export default function Home() {
       },
       {
         "@type": "Product",
-        "@id": "https://sensixglobal.com/#product-nvr",
+        "@id": "https://www.sensixglobal.com/#product-nvr",
         "name": "Enterprise Network Video Recorder (NVR)",
         "description": "High performance network recorder supporting 8 / 16 / 32 IP inputs, up to 8K recording resolution, dual-OS protection, and H.265+ compression.",
-        "image": "https://sensixglobal.com/images/enterprise-servers-cabling-network-infrastructure-rack.png",
+        "image": "https://www.sensixglobal.com/images/enterprise-servers-cabling-network-infrastructure-rack.png",
         "brand": {
           "@type": "Brand",
           "name": "Hikvision"
@@ -484,10 +484,10 @@ export default function Home() {
       },
       {
         "@type": "Product",
-        "@id": "https://sensixglobal.com/#product-dvr",
+        "@id": "https://www.sensixglobal.com/#product-dvr",
         "name": "Digital Video Recorder (DVR)",
         "description": "Digital video recorder supporting 4 / 8 / 16 Analog Inputs, 5MP HD Live Feed, HDTVI / AHD / CVI signals, and Smart Event Search.",
-        "image": "https://sensixglobal.com/images/best-cctv-dealer-thiruvananthapuram-security-catalog.png",
+        "image": "https://www.sensixglobal.com/images/best-cctv-dealer-thiruvananthapuram-security-catalog.png",
         "brand": {
           "@type": "Brand",
           "name": "Hikvision"
@@ -502,10 +502,10 @@ export default function Home() {
       },
       {
         "@type": "Product",
-        "@id": "https://sensixglobal.com/#product-access",
+        "@id": "https://www.sensixglobal.com/#product-access",
         "name": "Biometric Access Controller",
         "description": "Advanced physical access gate with storage for 10,000+ fingerprints. Supports Verification via Card, Finger, or PIN with TCP/IP & RS485 protocols.",
-        "image": "https://sensixglobal.com/images/biometric-rfid-access-control-security-terminals.png",
+        "image": "https://www.sensixglobal.com/images/biometric-rfid-access-control-security-terminals.png",
         "brand": {
           "@type": "Brand",
           "name": "Hikvision"
@@ -520,10 +520,10 @@ export default function Home() {
       },
       {
         "@type": "Product",
-        "@id": "https://sensixglobal.com/#product-intercom",
+        "@id": "https://www.sensixglobal.com/#product-intercom",
         "name": "HD Video Door Phone System",
         "description": "Smart villa intercom system featuring a 7-inch touch monitor, 1080p wide view lens angle, WiFi phone app smart links, and electronic relay locks.",
-        "image": "https://sensixglobal.com/images/smart-video-door-phone-intercom-displays.png",
+        "image": "https://www.sensixglobal.com/images/smart-video-door-phone-intercom-displays.png",
         "brand": {
           "@type": "Brand",
           "name": "Hikvision"

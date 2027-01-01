@@ -128,18 +128,40 @@ export default function GoogleReviews() {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "Sixth Sense Technologies",
-    "image": "https://sixthsensetech.in/images/hero.webp",
-    "url": "https://sixthsensetech.in",
+    "image": "https://www.sensixglobal.com/images/cctv-camera-dealer-kerala-hero-showcase.webp",
+    "url": "https://www.sensixglobal.com/",
     "telephone": "+919747168484",
     "priceRange": "$$",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Pulimoodu Junction",
+      "streetAddress": "Gandari Amman Kovil Road, Statue, Pulimood",
       "addressLocality": "Thiruvananthapuram",
       "addressRegion": "Kerala",
       "postalCode": "695001",
       "addressCountry": "IN"
     },
+    "sameAs": [
+      "https://www.instagram.com/sixthsensetechnologies/",
+      "https://www.facebook.com/sstsafj",
+      "https://www.youtube.com/@sixthsensetechnologies1707",
+      "https://x.com/sixthsense_tvm"
+    ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "09:00",
+        "closes": "21:00"
+      }
+    ],
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 8.493188,

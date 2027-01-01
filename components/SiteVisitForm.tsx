@@ -16,7 +16,7 @@ interface SiteVisitFormProps {
 
 export default function SiteVisitForm({
   defaultService = "CCTV Installation",
-  submitLabel = "Request Quotation",
+  submitLabel = "Book Free Site Visit",
   messagePlaceholder = "Property type, location, and requirements",
   showServiceSelect = true,
   compact = false,

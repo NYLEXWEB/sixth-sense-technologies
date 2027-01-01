@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
+  ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
   Phone,
@@ -32,7 +33,7 @@ const revealProps = {
 const processSteps = [
   {
     num: "01",
-    title: "Site Assessment",
+    title: "Free Site Visit",
     description:
       "Physical inspection of entry points, cabling routes, and power availability across Thiruvananthapuram.",
     image: "/stitch/process-01-site-visit.jpg",
@@ -80,7 +81,7 @@ const heroTickerItems = [
   { label: "Home Automation" },
   { label: "Access Control & Biometrics" },
   { label: "IT Infrastructure" },
-  { label: "Consultation & Quotation" },
+  { label: "FREE Site Visit & Quotation" },
   { label: "Thiruvananthapuram & GCC · Senixglobal" },
   { label: "Open 9:00 AM – 9:00 PM" },
 ];
@@ -268,7 +269,7 @@ export default function StitchHome() {
             {/* Signature 6S Brand Buttons */}
             <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
               <BrandButton href="#contact" variant="primary">
-                <span>Get a Quotation</span>
+                <span>Book Free Site Visit</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
               </BrandButton>
 
@@ -691,53 +692,142 @@ export default function StitchHome() {
       {/* 6. GOOGLE REVIEWS */}
       <StitchGoogleReviews />
 
-      {/* 7. SENIXGLOBAL GCC — Floating Dark Showcase Card */}
-      <section id="global" className="py-16 md:py-24 px-5 md:px-8">
+      {/* 7. SENIXGLOBAL GCC — Architectural Editorial Dossier */}
+      <section id="global" className="py-10 md:py-14 px-5 md:px-8">
         <div className="max-w-[1440px] mx-auto">
           <motion.div
             {...revealProps}
-            className="relative overflow-hidden rounded-[32px] bg-[#0B1220] p-6 sm:p-8 lg:p-12 shadow-[0_28px_70px_rgba(11,18,32,0.26)] border border-white/10"
+            className="overflow-hidden rounded-[16px] bg-[#0B0F17] border border-[#1E2533]"
           >
-            {/* Subtle ambient brand-blue glow */}
-            <div className="pointer-events-none absolute -top-28 -right-24 w-[380px] h-[380px] rounded-full bg-[#07549E]/35 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-24 -left-20 w-[280px] h-[280px] rounded-full bg-[#EBBC02]/10 blur-3xl" />
+            {/* Top Editorial Masthead Rail */}
+            <div className="flex flex-wrap items-center justify-between gap-4 px-5 sm:px-7 lg:px-8 py-3 border-b border-white/12">
+              {/* Bespoke Senixglobal Nameplate — echoes the chamfered 6S logo facet */}
+              <div className="inline-flex items-center gap-3">
+                <svg
+                  viewBox="0 0 13 25"
+                  className="w-[9px] h-[17px] shrink-0"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M 5 0 L 13 0 L 13 15 L 6 25 L 0 7 Z"
+                    fill="#EBBC02"
+                  />
+                </svg>
+                <span className="text-[12px] font-semibold uppercase tracking-[0.2em] text-white">
+                  Senixglobal
+                </span>
+                <span className="h-3.5 w-px bg-white/20 shrink-0" aria-hidden="true" />
+                <span className="text-[11px] font-normal tracking-[0.04em] text-[#9AA4B5]">
+                  International Brand
+                </span>
+              </div>
 
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              <div className="lg:col-span-6">
-                <div className="relative aspect-[16/10] rounded-[22px] overflow-hidden bg-white/5 ring-1 ring-white/10 shadow-[0_18px_40px_rgba(0,0,0,0.35)]">
+              {/* Operating Corridor Index */}
+              <div className="hidden md:flex items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#7E8A9E] tabular-nums-clean">
+                <span className="text-white/90">Kerala</span>
+                <span className="text-white/25" aria-hidden="true">—</span>
+                <span>Saudi Arabia</span>
+                <span className="text-white/25" aria-hidden="true">·</span>
+                <span>Oman</span>
+                <span className="text-white/25" aria-hidden="true">·</span>
+                <span>UAE</span>
+                <span className="text-white/25" aria-hidden="true">·</span>
+                <span>Qatar</span>
+              </div>
+            </div>
+
+            {/* Asymmetric Editorial Spread */}
+            <div className="grid grid-cols-1 lg:grid-cols-12">
+              {/* Left: Inset rounded GCC architecture plate with balanced dark framing */}
+              <div className="lg:col-span-7 p-4 sm:p-5 lg:p-6 flex lg:border-r border-white/12">
+                <div className="relative w-full aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[380px] overflow-hidden rounded-[12px] bg-[#131924]">
                   <Image
                     src="/stitch/senixglobal-gcc.png"
                     alt="Corporate lobby access control and technology standards by Senixglobal"
                     fill
-                    sizes="(max-width: 1024px) 100vw, 540px"
-                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 800px"
+                    className="object-cover object-center"
                   />
                 </div>
               </div>
 
-              <div className="lg:col-span-6 space-y-5">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EBBC02]/15 border border-[#EBBC02]/30 text-[#FCD34D] text-[12px] font-semibold">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#EBBC02] shrink-0" />
-                  International Brand · Senixglobal
+              {/* Right: Editorial Copy, Hairline Ledger & Direct Gulf Desk */}
+              <div className="lg:col-span-5 flex flex-col justify-between p-5 sm:p-7 lg:p-8 xl:p-9 border-t lg:border-t-0 border-white/12">
+                <div>
+                  <span className="block font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#7E8A9E]">
+                    Engineering Standard · 05 Regions
+                  </span>
+
+                  <h2 className="mt-3 text-[26px] sm:text-[32px] xl:text-[36px] tracking-[-0.025em] leading-[1.1] text-white">
+                    Engineering standards built for Kerala and the GCC.
+                  </h2>
+
+                  <div className="w-9 h-[2px] bg-[#EBBC02] my-4" aria-hidden="true" />
+
+                  <p className="text-[14px] sm:text-[14.5px] leading-[1.65] text-[#AEB7C7] max-w-[46ch]">
+                    With 15 years of hands-on execution and 1000+ completed residential and commercial installations, Sixth Sense Technologies operates internationally as Senixglobal—supporting projects across Thiruvananthapuram, Saudi Arabia, Oman, UAE, and Qatar.
+                  </p>
                 </div>
-                <h2 className="text-[28px] sm:text-[36px] md:text-[40px] font-semibold tracking-[-0.025em] leading-[1.12] text-white">
-                  Engineering standards built for Kerala and the GCC.
-                </h2>
-                <p className="text-[15px] leading-[1.65] text-slate-300 max-w-[500px]">
-                  With 15 years of hands-on execution and 1000+ completed residential and commercial installations, Sixth Sense Technologies operates internationally as Senixglobal—supporting projects across Thiruvananthapuram, Saudi Arabia, Oman, UAE, and Qatar.
-                </p>
-                <div className="pt-2">
-                  <a
-                    href={BUSINESS_INFO.gulfWhatsApp.whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="tabular-nums-clean inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-[13px] font-semibold hover:scale-[1.02] active:scale-[0.98] transition-all"
-                  >
-                    <FaWhatsapp className="w-4.5 h-4.5 shrink-0" />
-                    <span>
-                      Gulf / Saudi WhatsApp Only ({BUSINESS_INFO.gulfWhatsApp.display})
-                    </span>
-                  </a>
+
+                {/* Hairline Proof Ledger */}
+                <div className="mt-6">
+                  <div className="grid grid-cols-3 border-y border-white/12 divide-x divide-white/12 mb-5">
+                    <div className="py-3 pr-3">
+                      <span className="block text-[20px] sm:text-[24px] font-medium tracking-[-0.03em] leading-none text-white tabular-nums-clean">
+                        15 yrs
+                      </span>
+                      <span className="block text-[11px] text-[#7E8A9E] mt-1 leading-snug">
+                        Field execution
+                      </span>
+                    </div>
+                    <div className="py-3 px-3 sm:px-4">
+                      <span className="block text-[20px] sm:text-[24px] font-medium tracking-[-0.03em] leading-none text-white tabular-nums-clean">
+                        1000+
+                      </span>
+                      <span className="block text-[11px] text-[#7E8A9E] mt-1 leading-snug">
+                        Installations
+                      </span>
+                    </div>
+                    <div className="py-3 pl-3 sm:pl-4">
+                      <span className="block text-[20px] sm:text-[24px] font-medium tracking-[-0.03em] leading-none text-white tabular-nums-clean">
+                        05
+                      </span>
+                      <span className="block text-[11px] text-[#7E8A9E] mt-1 leading-snug">
+                        Active markets
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Direct Gulf / Saudi Desk */}
+                  <div className="flex flex-col gap-2.5">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7E8A9E]">
+                        Gulf / Saudi WhatsApp Only
+                      </span>
+                      <span className="text-[13.5px] font-medium text-white tabular-nums-clean">
+                        {BUSINESS_INFO.gulfWhatsApp.display}
+                      </span>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <BrandButton
+                        href={BUSINESS_INFO.gulfWhatsApp.whatsappHref}
+                        variant="whatsapp"
+                        size="md"
+                      >
+                        <FaWhatsapp className="w-4 h-4 shrink-0" />
+                        <span>Gulf WhatsApp Desk</span>
+                      </BrandButton>
+
+                      <a
+                        href="#countries"
+                        className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#C2CBD9] hover:text-[#EBBC02] transition-colors whitespace-nowrap"
+                      >
+                        <span>View 5 regions</span>
+                        <ArrowDownRight className="w-3.5 h-3.5 shrink-0" />
+                      </a>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -765,7 +855,7 @@ export default function StitchHome() {
                 Book Your Assessment
               </span>
               <h2 className="text-[30px] sm:text-[38px] font-semibold tracking-[-0.025em] leading-[1.1] text-[#111315]">
-                Request a Quotation
+                FREE Site Visit &amp; Quotation
               </h2>
               <p className="mt-3 text-[14px] leading-[1.6] text-[#525866]">
                 Serving Statue, Pulimood, Pattom, Kowdiar, Kazhakkoottam, Vattiyoorkavu, Manacaud, Thiruvananthapuram, and nearby areas.
@@ -849,7 +939,7 @@ export default function StitchHome() {
             <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#07549E] via-[#07549E] to-[#EBBC02]" />
             <SiteVisitForm
               defaultService="CCTV Installation"
-              submitLabel="Request Quotation"
+              submitLabel="Book Free Site Visit"
               rightMeta={BUSINESS_INFO.email}
             />
           </motion.div>
