@@ -865,8 +865,8 @@ export default function StitchHome() {
           {/* Left info & color-coded contact cards */}
           <motion.div {...revealProps} className="lg:col-span-5 space-y-6">
             <div>
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAF2FF] border border-[#07549E]/15 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#07549E] mb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#EBBC02] shrink-0" />
+              <span className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#07549E] whitespace-nowrap mb-3">
+                <span className="w-7 h-[2px] bg-[#EBBC02] rounded-full shrink-0" />
                 Book Your Assessment
               </span>
               <h2 className="text-[30px] sm:text-[38px] font-semibold tracking-[-0.025em] leading-[1.1] text-[#111315]">
